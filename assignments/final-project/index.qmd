@@ -1,0 +1,77 @@
+---
+title: "Beyond Requests"
+subtitle: "Predicting high-risk, traffic-calming-eligible streets outside Philadelphia's public project pipeline"
+author: "MUSA 5080 Final Project Team"
+format:
+  html:
+    toc: true
+    code-fold: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Executive summary
+
+Philadelphia's Traffic Calming Program publicly identifies which street segments are eligible and which have entered review, petition, scheduling, or construction stages. This project adds a proactive layer: predict future injury-crash risk, then identify officially eligible segments that remain unactivated in the public workflow snapshot.
+
+## Decision and product
+
+The decision is which eligible street segments should receive proactive safety review in addition to the existing request-driven pipeline. The proposed product is a ranked list of high-risk, eligible segments for field review during each program cycle.
+
+## Research questions
+
+1. Which eligible street segments face the highest future injury-crash risk?
+2. Which high-risk segments remain `Eligible for review` rather than appearing in an activated or completed workflow state?
+3. After accounting for predicted risk, are activation gaps associated with neighborhood income, renter share, vehicle access, age, or race and ethnicity?
+4. Where does the crash-risk model underpredict, and are its errors distributed equitably?
+
+## Data
+
+The pinned starter-data release contains:
+
+- Philadelphia crash records for 2020-2024.
+- Traffic-calming workflow status for 41,444 street segments.
+- Traffic-calming device locations.
+- A status-count verification table.
+
+Additional model features will be derived from ACS and public location or street-network data.
+
+## Outcome and unit of analysis
+
+The intended unit is the street segment-year. Candidate outcomes are the next-year injury-crash count (Poisson regression) and whether at least one injury crash occurs in the next year (logistic regression).
+
+## Data preparation
+
+This section will document geocoding checks, crash-to-segment assignment, temporal lags, spatial buffers, missingness, and exclusions.
+
+## Exploratory analysis
+
+This section will describe the outcome distribution, spatial concentration, vulnerable road users, and variation over time.
+
+## Model development
+
+This section will compare a simple baseline with models using permitted feature engineering, temporal lags, and fixed effects.
+
+## Validation
+
+Validation will prioritize out-of-time testing and spatially grouped checks. Metrics will be selected to match the final outcome and decision threshold.
+
+## Policy activation and equity
+
+For the policy audit:
+
+- `Eligible for review` means officially eligible but not visibly activated in the public workflow snapshot.
+- Activated or previously processed states include `In Review`, `Awaiting Petition`, `In Queue`, `Scheduled`, `Complete`, and `Not Warranted`.
+- `Potentially eligible` and missing statuses are analyzed separately.
+
+The analysis will compare activation within predicted-risk groups and report model errors by neighborhood group.
+
+## Limitations and safeguards
+
+The public status layer does not expose request IDs, submission dates, or status-change dates. Results therefore identify public workflow gaps, not proof that residents never submitted requests. Model rankings should trigger field review, not automatic construction or enforcement.
+
+## Contributions
+
+Team contributions will be summarized here in the final submission.
