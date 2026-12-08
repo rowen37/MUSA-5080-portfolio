@@ -1,0 +1,132 @@
+---
+title: "Week 9: Predictive Policing, Fishnets, and Count Models"
+description: "Modeling residential burglary counts on a 500-ft fishnet grid with Poisson regression, 311 disorder indicators, LISA hotspots, KDE baselines, and critical evaluation of dirty data and feedback loops."
+date: 2026-10-30
+---
+
+## What We Did
+
+1. Started with a critical framing before writing any code: **before asking how to build a predictive policing system, ask whether we should**, because a statistically "good" model can still be socially harmful. Reviewed the four generations of predictive policing:
+
+   - **1st generation (Hotspots):** Kernel Density Estimation (KDE) maps of past crime locations.
+   - **2nd generation (Risk Terrain Modeling):** regression combining crime with spatial features.
+   - **3rd generation (Machine Learning):** random forests and neural nets (e.g., PredPol, Palantir).
+   - **4th generation (Person-Based):** social network scores (e.g., Chicago's Strategic Subject List).
+
+2. Examined the **dirty data** problem (Richardson, Schultz & Crawford 2019), based on 13 jurisdictions that built or used predictive policing while under federal investigation or court-monitored reform (including Chicago, New Orleans, and Maricopa County). Dirty data extends beyond missing values to include fabricated or downgraded records ("juking the stats"), systematically biased enforcement, under-reporting in communities with low trust in police, and proxy errors (arrests $\neq$ crimes committed; calls for service $\neq$ actual need).
+
+3. Traced how crime records are generated and how feedback loops form:
+
+$$
+\text{recorded} = \text{actual} \times P(\text{reported}) \times P(\text{recorded} \mid \text{reported})
+$$
+
+   Unlike house sales, where almost every transaction enters the data, two of the three terms in crime records are human decisions that vary across neighborhoods. National Crime Victimization Survey (NCVS) reporting rates differ sharply by offense (~75% for motor vehicle theft, ~41% for burglary/trespassing, ~25% for other theft), while officer-generated records like drug possession close the confirmation bias loop directly: more patrol produces more arrests, which "confirms" the model's prediction.
+
+4. Replaced irregular polygons (census tracts or community areas) with a uniform **500-ft × 500-ft fishnet grid** so every row has the same area and shape, avoiding arbitrary population-based boundaries and reducing MAUP distortion. Used projected coordinates in feet (`EPSG:2272` for Philadelphia in lecture; `EPSG:3435` for Chicago in Lab 9) and separated years on purpose—**2024** for features and **2025** for the outcome:
+
+```{r}
+#| eval: false
+fishnet <- st_make_grid(philly, cellsize = 500, square = TRUE) %>%
+  st_sf() %>%
+  st_filter(philly) %>%
+  mutate(cell_id = row_number())
+
+fishnet <- fishnet %>%
+  mutate(burglaries = lengths(st_intersects(., burg_2025)))
+```
+
+   Using `cellsize = 500` only means 500 feet in a projected CRS measured in feet; in `EPSG:4326`, 500 would mean 500 degrees.
+
+5. Inspected the burglary count distribution before fitting any model. Most cells had zero burglaries (87.4% in Philadelphia; 77.8% in Chicago), and the sample variance exceeded the mean (Philadelphia: mean `0.18`, variance `0.34`; Chicago: mean `0.36`, variance `0.88`). Reviewed three reasons OLS breaks on count outcomes:
+
+   - OLS predicts **negative counts** (3,277 negative cell predictions in Philadelphia).
+   - **Variance grows with the mean**, so busy cells dominate RMSE while quiet cells barely vary.
+   - Counts are **non-negative integers**, and taking `log(y + 1)` is an arbitrary workaround because `log(0)` is undefined.
+
+6. Fit a **Poisson regression** to model the log of the *expected count* $\lambda$ rather than transforming the raw observations:
+
+$$
+Y \sim \text{Poisson}(\lambda), \qquad \log(\lambda) = \beta_0 + \beta_1 x_1 + \dots, \qquad \lambda = e^{\beta_0 + \beta_1 x_1 + \dots} > 0
+$$
+
+```{r}
+#| eval: false
+f <- burglaries ~ cars_cnt + log_light_nn1 + log_graffiti_nn3 +
+                  cityhall_mi + hotspot_dist_mi
+
+ols  <- lm(f, data = fishnet)
+pois <- glm(f, family = "poisson", data = fishnet)
+
+fishnet <- fishnet %>%
+  mutate(
+    pred_ols  = predict(ols),
+    pred_pois = predict(pois, type = "response") # counts, not log-counts
+  )
+```
+
+   Exponentiating a coefficient (`exp(coef(pois))`) gives the multiplicative change in expected count per one-unit increase in $x$ (for example, `exp(0.20) ≈ 1.22` means 22% more expected burglaries). Forgetting `type = "response"` returns log-counts and breaks RMSE. When conditional variance is much larger than the mean (**overdispersion**), Negative Binomial regression (`MASS::glm.nb()`) adds an extra spread parameter.
+
+7. Built four spatial feature types from **2024** 311 requests (abandoned vehicles, street light outages, graffiti removal) plus distance to City Hall (or the Loop in Chicago): count in cell (`cars_cnt`), nearest distance (`light_nn1`), kNN mean distance (`graffiti_nn3`), and distance to a fixed landmark (`cityhall_mi`). Logged the skewed distances (`log_light_nn1`, `log_graffiti_nn3`) while keeping `cars_cnt` on its raw scale so zero counts remain valid.
+
+8. Built a **LISA hotspot feature** from **2024** burglaries using 8 nearest neighbors (`k = 8`, approximating queen contiguity on a grid), kept statistically significant High-High cells ($p < 0.05$), and computed each cell's distance in miles to the nearest 2024 hotspot:
+
+```{r}
+#| eval: false
+nb <- knn2nb(knearneigh(st_coordinates(centroids), k = 8))
+lw <- nb2listw(nb, style = "W")
+
+set.seed(5080)
+lisa <- localmoran_perm(fishnet$burg_2024, lw, nsim = 999)
+
+fishnet <- fishnet %>%
+  mutate(
+    quadrant = attr(lisa, "quadr")$mean,
+    p_value  = lisa[, "Pr(folded) Sim"],
+    hotspot  = quadrant == "High-High" & p_value < 0.05
+  )
+
+hot_pts <- centroids[fishnet$hotspot, ]
+fishnet <- fishnet %>%
+  mutate(hotspot_dist_mi = knn_dist(centroids, hot_pts, k = 1) / 5280)
+```
+
+   Applied the leakage test: *"Would I have this number at the moment of prediction?"* Building hotspots from 2025 burglaries to predict 2025 burglaries is leakage; building them from 2024 to predict 2025 is valid.
+
+9. Benchmarked the Poisson model against a traditional **Kernel Density Estimation (KDE)** hotspot map smoothed from 2024 burglaries (`sigma = 1000` ft) using `spatstat.geom` and `spatstat.explore`, comparing the share of 2025 burglaries captured inside each method's top 10% of cells:
+
+```{r}
+#| eval: false
+bb  <- st_bbox(fishnet)
+win <- owin(xrange = c(bb["xmin"], bb["xmax"]), yrange = c(bb["ymin"], bb["ymax"]))
+
+xy_2024  <- st_coordinates(st_filter(burg_2024, philly))
+kde_2024 <- density(ppp(xy_2024[, 1], xy_2024[, 2], window = win), sigma = 1000)
+
+xy_cent <- st_coordinates(centroids)
+fishnet$kde_2024 <- safelookup(kde_2024, ppp(xy_cent[, 1], xy_cent[, 2], window = win))
+```
+
+   In both Philadelphia (KDE 46.0% vs. Poisson 39.7%) and my Chicago lab (KDE 30.5% vs. Poisson 26.7%), the simpler 2024 KDE captured more of 2025's burglaries—even though the comparison favored the Poisson model, which was fit on 2025 while KDE never saw 2025.
+
+10. Added a new row to the $\hat{y}$ vs. $\hat{\beta}$ diagnostic table: **biased outcome measurement hurts both $\hat{\beta}$ and $\hat{y}$, and cross-validation will not show it**, because the held-out fold comes from the same recorded police data. Also recognized that selecting 311 disorder indicators (abandoned cars, broken streetlights, graffiti) embeds **broken windows theory**—and uneven 311 reporting behavior—directly into the model's feature set.
+
+## Key Concepts
+
+Point-level events like burglaries do not come with natural rows, so we aggregate them onto a regular **fishnet grid** in a projected CRS before modeling. Because grid counts are non-negative integers dominated by zeros, **Poisson regression** replaces OLS by modeling $\log(\lambda)$ as a linear function of predictors, keeping predictions positive (`type = "response"`) and expressing effects as multiplicative rate ratios (`exp(beta)`). Comparing the sample mean and variance provides an initial check for **overdispersion**, which motivates Negative Binomial models when variance greatly exceeds the mean.
+
+The core workflow for temporal and spatial honesty is:
+
+1. Build predictors and LISA hotspots strictly from earlier years (2024) to predict later outcomes (2025).
+2. Always compare a complex model against a simple baseline such as last year's **KDE** map on unseen data.
+3. Interrogate where both the outcome ($Y$) and the predictors ($X$) come from before deploying predictions.
+
+Most importantly, **cross-validation cannot detect bias that lives in the outcome itself**. A low RMSE only proves that a model predicts *police records* well, not actual crime. When a hotspot feature is also built from past recorded crime, historical reporting and enforcement bias enters the model twice—once in $Y$ and once in $X$.
+
+## Reflection
+
+This week shifted how I think about model evaluation. Earlier in the semester, cross-validation felt like the ultimate reality check because a house's sale price in the held-out fold tells us when the model missed. With crime data, that anchor disappears: if one neighborhood is over-policed or under-reported in both training and test folds, CV will happily reward a model for reproducing the same skew. Rebuilding the workflow for Chicago in Lab 9 made the baseline lesson especially concrete—seeing 2024 KDE outperform my Poisson model in top-10% burglary capture (30.5% vs. 26.7%), even with the Poisson model evaluated in-sample on 2025, made it hard to justify the extra complexity and 311 reporting bias.
+
+## Questions I Still Have
+
+When we compare a Poisson model against KDE using a truly held-out spatial or temporal split, under what conditions does adding 311 or built-environment features actually beat simple density smoothing? And when fitting a Negative Binomial model for overdispersed grid counts, how much do the risk rankings change compared to Poisson, or does the correction mostly affect standard errors?

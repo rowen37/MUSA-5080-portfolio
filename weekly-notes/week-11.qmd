@@ -1,0 +1,118 @@
+---
+title: "Week 11: ROC Curves, Algorithmic Fairness, and Recidivism Auditing"
+description: "Evaluating binary classifiers across all thresholds with ROC curves and AUC, auditing race-blind recidivism models for disparate false positive rates, proxy variables, calibration versus error-rate parity, and temporal leakage."
+date: 2026-11-13
+---
+
+## What We Did
+
+1. Built a complete end-to-end logistic regression evaluation workflow on ProPublica's Broward County COMPAS data (`week11_lab.qmd`), starting by writing a reusable `rates_at()` helper function to sweep thresholds instead of computing one confusion matrix at a time:
+
+```{r}
+#| eval: false
+rates_at <- function(data, threshold) {
+  data %>%
+    mutate(flag = as.integer(pred >= threshold)) %>%
+    summarize(
+      threshold   = threshold,
+      sensitivity = sum(flag == 1 & two_year_recid == 1) / sum(two_year_recid == 1),
+      specificity = sum(flag == 0 & two_year_recid == 0) / sum(two_year_recid == 0),
+      accuracy    = mean(flag == two_year_recid)
+    )
+}
+
+bind_rows(
+  rates_at(compas, 0.3),
+  rates_at(compas, 0.5),
+  rates_at(compas, 0.7)
+)
+```
+
+   In Assignment 6 on Georgia parole data, scaled this pattern across eleven cutoffs (`seq(0.30, 0.80, by = 0.05)`) with `map_dfr()` and plotted sensitivity and specificity on the same chart to visualize the trade-off directly.
+
+2. Evaluated every threshold simultaneously using **ROC curves and AUC** via the `pROC` package:
+
+```{r}
+#| eval: false
+library(pROC)
+
+roc_obj    <- roc(compas$two_year_recid, compas$pred)
+roc_compas <- roc(compas$two_year_recid, compas$decile_score)
+
+auc(roc_obj)
+auc(roc_compas)
+
+ggroc(list(`Our model` = roc_obj, `COMPAS` = roc_compas), legacy.axes = TRUE) +
+  geom_abline(linetype = "dashed", color = "grey50") +
+  labs(x = "False positive rate (1 - specificity)",
+       y = "True positive rate (sensitivity)",
+       color = NULL) +
+  theme_minimal()
+```
+
+   Using `legacy.axes = TRUE` puts the false positive rate (`1 − specificity`) on a standard left-to-right x-axis instead of plotting specificity backwards. Our five-variable logistic model achieved **AUC = 0.73**, slightly ahead of the commercial COMPAS `decile_score` (**AUC = 0.71**). Clarified what AUC measures—the probability that a randomly chosen rearrested person is ranked above a randomly chosen non-rearrested person—and what it does *not* tell us (which cutoff to use or whether errors fall evenly across groups).
+
+3. Tested last week's core question: **we left `race` out of the model, so is it race-blind?** Computed group-specific false positive rates (FPR) and false negative rates (FNR) at the 0.50 cutoff:
+
+```{r}
+#| eval: false
+compas %>%
+  filter(race %in% c("African-American", "Caucasian")) %>%
+  mutate(flag = as.integer(pred >= 0.5)) %>%
+  group_by(race) %>%
+  summarize(
+    n         = n(),
+    base_rate = mean(two_year_recid),
+    fpr       = sum(flag == 1 & two_year_recid == 0) / sum(two_year_recid == 0),
+    fnr       = sum(flag == 0 & two_year_recid == 1) / sum(two_year_recid == 1),
+    accuracy  = mean(flag == two_year_recid)
+  )
+```
+
+   Even with `race` excluded and **identical overall accuracy (`0.68`)** for both groups, Black defendants had more than double the false positive rate of white defendants (**0.29 vs. 0.14**), while white defendants had a much higher false negative rate (**0.60 vs. 0.34**).
+
+4. Investigated **how race entered through proxy predictors**. Comparing the inputs by race showed large gaps in `priors_count` (mean `4.2` for Black defendants vs. `2.3` for white defendants) and `age` (mean `32` vs. `38`). Because prior arrest counts reflect policing and stop practices, excluding the race column does not insulate the model from racial disparities carried by correlated variables.
+
+5. Ran two controlled experiments to test naive "fairness fixes":
+
+   - **Putting `race` back into the model:** AUC stayed at **0.73**, and the FPR gap widened only slightly (**0.33 vs. 0.12**), showing that omitting `race` had bought very little because `priors_count` and `age` already carried most of that signal.
+   - **Dropping `priors_count`:** narrowed the FPR gap (to about **0.31 vs. 0.21**), but reduced ranking accuracy noticeably (AUC fell to **~0.65**).
+
+6. Checked **calibration by race** by binning predicted probabilities (`[0, 0.3)`, `[0.3, 0.4)`, `[0.4, 0.5)`, `[0.5, 0.6)`, `[0.6, 0.7)`, `[0.7, 1)`) and comparing actual rearrest rates within each bin:
+
+```{r}
+#| eval: false
+compas %>%
+  filter(race %in% c("African-American", "Caucasian")) %>%
+  mutate(pred_bin = cut(pred, breaks = c(0, .3, .4, .5, .6, .7, 1), right = FALSE)) %>%
+  group_by(pred_bin, race) %>%
+  summarize(n = n(), actual_rate = mean(two_year_recid), .groups = "drop") %>%
+  select(-n) %>%
+  pivot_wider(names_from = race, values_from = actual_rate)
+```
+
+   Within each risk bin, actual rearrest rates were nearly identical across groups (for example, `0.44` vs. `0.42` in `[0.4, 0.5)` and `0.73` vs. `0.76` in `[0.6, 0.7)`). This illustrated the fundamental fairness tension: **when two groups have different recorded base rates (`0.52` vs. `0.39`), a model cannot simultaneously be well-calibrated across groups and have equal false positive and false negative rates at a shared threshold.**
+
+7. Applied the full auditing pipeline to the National Institute of Justice (NIJ) Georgia parole dataset (`A6_parole_reform.qmd`, 18,028 training / 7,807 test parolees, ~57.4% three-year rearrest rate), adding three real-world modeling checks:
+
+   - **Missing-data audit:** `Gang_Affiliated` was missing for all 3,167 women and zero men; adding it directly would cause `glm()` to silently drop women from training and leave them unpredicted in `test`.
+   - **Temporal leakage check:** separated variables known *at release* (demographics, education, prison term, prior arrest/conviction history) from variables recorded *during supervision* (`Violations_*`, drug test outcomes, `Percent_Days_Employed`, `Program_Attendances`) that would leak future outcomes if included.
+   - **Geographic CV by `Residence_PUMA`:** ran Leave-One-PUMA-Out CV across Georgia's 25 privacy-grouped PUMA regions and plotted held-out FPR against each area's share of Black parolees, finding FPR ranging from `42.3%` to `60.5%` with a positive correlation ($r = 0.40$).
+
+8. Translated the statistical findings into a policy memo comparing **Use A** (more restrictive supervision, recommending a high `0.70` evaluation threshold—or refusing deployment without independent safety and equity standards) against **Use B** (voluntary reentry outreach, using a lower `0.40` cutoff to maximize recall of people who may need support).
+
+## Key Concepts
+
+**ROC curves and AUC** summarize a binary classifier's ranking ability across every possible threshold in one plot and one number (0.5 = random guessing, 1.0 = perfect separation). However, AUC is threshold-agnostic and blind to how errors are distributed across people.
+
+**"Fairness through unawareness" fails in practice.** Simply omitting a protected attribute like `race` from `glm()` does not produce equal error rates when remaining predictors—especially prior arrests, age, or geography (`puma`)—act as proxies correlated with both race and historical policing patterns.
+
+Finally, fairness is not a single metric. Two intuitive standards—**calibration** (a 60% score means a 60% rearrest rate for both groups) and **error-rate parity** (equal FPR and FNR across groups)—mathematically conflict whenever recorded base rates differ between groups. Responsible auditing therefore requires checking missingness, blocking temporal leakage, testing geographic generalization, reporting disaggregated FPR/FNR across thresholds, and matching deployment rules to the asymmetric harms of each policy use.
+
+## Reflection
+
+The most striking result this week was seeing Step 7 and Step 9 side by side on the COMPAS data. At first, a 29% versus 14% false positive rate gap looks like a bug you should be able to fix by tweaking the formula—until Step 9 shows that the exact same model is already calibrated across Black and white defendants within each probability bin. Realizing that two reasonable definitions of fairness pull directly against each other when base rates differ changed how I read algorithmic bias debates. Working on the Georgia NIJ data reinforced how easily technical shortcuts can cause quiet harm too: if I hadn't cross-tabulated missingness in `Gang_Affiliated` by gender, `glm()` would have silently excluded every woman in the dataset without throwing an error.
+
+## Questions I Still Have
+
+If group-specific thresholds were used to equalize false positive rates between groups, what legal and ethical objections arise from treating two people with the same predicted score differently? And when a risk score predicts *rearrest* rather than *service need*, how can agencies evaluate whether targeting reentry support by recidivism risk actually reaches the people who benefit most from housing or employment programs?

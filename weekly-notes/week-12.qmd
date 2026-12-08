@@ -1,0 +1,130 @@
+---
+title: "Week 12: Space-Time Prediction with Indego Bike Share"
+description: "Building an hourly station-level panel for Philadelphia Indego bike share, engineering forecast-valid temporal lags, comparing Poisson models with fixed effects and weather against simple baselines, and diagnosing spatial skill and censored demand."
+date: 2026-11-20
+---
+
+## What We Did
+
+1. Framed an operational space-time forecasting problem: at **6:00 AM** on a weekday morning, Indego rebalancing crews need to forecast trip demand between **7:00 and 9:59 AM** at each bike-share station. Shifted from cross-sectional data (one row per house or grid cell) to **panel data**, where every row is one **station × hour**.
+
+2. Cleaned Q1 2025 Indego trip records (`indego-trips-2025-q1.csv`) by removing virtual station `3000` and trips without coordinates (201,582 trips across 264 stations), binned timestamps to the start of each hour with `floor_date(start_datetime, unit = "hour")`, and expanded the data into a **complete station-hour panel**:
+
+```{r}
+#| eval: false
+all_hours <- seq(ymd_hm("2025-01-01 00:00"), ymd_hm("2025-03-31 23:00"), by = "hour")
+
+study_panel <- indego %>%
+  count(start_station, interval60, name = "Trip_Count") %>%
+  complete(
+    start_station,
+    interval60 = all_hours,
+    fill = list(Trip_Count = 0)
+  )
+```
+
+   The full panel has `570,240` rows (`264 × 2,160`), whereas only `122,503` station-hours appear in the raw trip file—meaning **78.5% of the panel consists of zero-trip hours that we must create explicitly**. Without those zero rows, the model never sees quiet hours, and `lag(Trip_Count, 1)` silently grabs the previous *active* hour (possibly 3+ hours earlier) instead of 1 hour ago.
+
+3. Engineered calendar, temporal lag, and spatial features while watching for two subtle traps:
+
+   - `wday(interval60, label = TRUE)` returns an **ordered factor**, which makes `glm()` fit polynomial contrasts (`dotw.L`, `dotw.Q`). Converted it to a plain unordered factor with Monday as reference: `relevel(factor(wday(interval60, label = TRUE), ordered = FALSE), ref = "Mon")`.
+   - Sorted by `(start_station, interval60)` and grouped by `start_station` before computing lags (`lag1`, `lag3`, `lag24` for the same hour yesterday, and `lag168` for the same hour last week):
+
+```{r}
+#| eval: false
+study_panel <- study_panel %>%
+  arrange(start_station, interval60) %>%
+  group_by(start_station) %>%
+  mutate(
+    lag1   = lag(Trip_Count, 1),
+    lag3   = lag(Trip_Count, 3),
+    lag24  = lag(Trip_Count, 24),
+    lag168 = lag(Trip_Count, 168)
+  ) %>%
+  ungroup()
+```
+
+   Enforced the **forecast horizon** check: at 6:00 AM predicting the 8:00 AM hour, `lag1` (7 AM) and `lag2` (6 AM, still underway) are not yet known; only `lag3` (5 AM), `lag24`, and `lag168` are operationally available. Also added a spatial feature—station distance to City Hall in miles (`EPSG:2272`).
+
+4. Split the panel strictly **by time**—training on the past (`week < 10`, Jan 8 – Mar 4, `345,408` rows after dropping week 1 where `lag168` is `NA`) and testing on the future (`week >= 10`, Mar 5 – Mar 31, `166,536` rows), never the reverse. Found that `257` stations appeared in both periods, while **7 new stations opened only in March** (highlighting the cold-start problem for station fixed effects).
+
+5. Built three **simple baselines** before fitting any regression and compared all models with a shared `scoreboard()` function reporting MAE and RMSE:
+
+   - **Predict zero (`pred_zero`):** MAE `0.487`, RMSE `1.160`.
+   - **Same hour last week (`pred_lastweek = lag168`):** MAE `0.509`, RMSE `1.047`.
+   - **Historical lookup table (`pred_lookup` = training mean by `start_station × dotw × hour`):** MAE `0.434`, RMSE `0.860`.
+
+   Noted why `"predict 0"` beat `pred_lastweek` and several Poisson models on MAE: **72.5% of test station-hours are zero**, so predicting zero is exact on most rows. Yet predicting zero would never send a truck anywhere. Because **RMSE** squares large errors at busy rush-hour stations (where empty docks hurt riders most), RMSE aligns much better with Indego's operational goal.
+
+6. Compared OLS and progressive **Poisson regression** specifications on the March test period:
+
+   - **OLS** produced negative trip forecasts (`5.6%` with `hour + dotw`, rising to `18.4%` with lags and station fixed effects).
+   - **Time-only Poisson (`m_time`):** kept all predictions positive and yielded clear rate ratios against Monday midnight (8 AM = `6.6×`, 5 PM = `8.8×`, Saturday = `0.73×`, or 27% fewer trips).
+   - **Raw lags vs. `log1p()` lags:** putting raw lagged counts into a Poisson log-link caused predictions at busy stations to explode exponentially (RMSE jumped from `1.018` to **`1.804`**). Applying `log1p()` made the relationship concave and cut RMSE to **`0.907`**.
+   - **Distance to City Hall vs. station fixed effects:** `m_fe` (using `factor(start_station)`, or `fixest::fepois()` for speed) achieved the lowest non-weather RMSE (**`0.853`**, edging out the lookup table's `0.860`), whereas `m_dist` (`0.882`) was less accurate on existing stations but is the only one of the two that can predict for the **7 new March stations**. Adding illegal `lag1` (`m_fe_lag1`) actually performed slightly worse (`0.860`).
+
+```{r}
+#| eval: false
+m_loglag <- glm(
+  Trip_Count ~ factor(hour) + dotw + log1p(lag3) + log1p(lag24) + log1p(lag168),
+  family = poisson, data = train
+)
+
+m_fe <- glm(
+  Trip_Count ~ factor(hour) + dotw + log1p(lag3) + log1p(lag24) + log1p(lag168) +
+    factor(start_station),
+  family = poisson, data = train
+)
+```
+
+7. Diagnosed **seasonal drift and rare events**:
+
+   - Average daily trips rose steadily through the quarter (~1,644/day in Jan → ~2,153 in Feb → ~2,915 in Mar), causing `m_fe` to **under-predict 25 of 27 test days** (93%), including March 29 (~1,800 predicted vs. 4,155 actual).
+   - The **February 14 Eagles Super Bowl parade** spiked daily trips to `4,192` vs. `2,319` on typical Fridays (a parade dummy gives $e^{0.65} \approx 1.9\times$). While a model can *learn* a rare event in training, a temporal split cannot *evaluate* it when no parade occurs in the test period.
+
+8. Added hourly **weather** from Philadelphia International Airport via `riem::riem_measures(station = "PHL")`, resolving two data-alignment pitfalls before joining: converting `riem` timestamps from **UTC to local Eastern time**, and collapsing multiple sub-hourly airport readings to **one row per hour** (then filling gaps with `complete()` + `fill()`) so the `left_join()` does not duplicate panel rows:
+
+```{r}
+#| eval: false
+weather <- weather_raw %>%
+  mutate(
+    local      = with_tz(valid, "America/New_York"),
+    interval60 = floor_date(force_tz(local, "UTC"), "hour")
+  ) %>%
+  group_by(interval60) %>%
+  summarize(
+    temp = first(na.omit(tmpf)),
+    rain = as.integer(any(p01i > 0, na.rm = TRUE)),
+    .groups = "drop"
+  ) %>%
+  complete(interval60 = all_hours) %>%
+  arrange(interval60) %>%
+  fill(temp, rain, .direction = "downup") %>%
+  filter(interval60 %in% all_hours)
+```
+
+   Also noted a practical horizon caveat: in real operations at 6:00 AM, Indego would use forecasted 8:00 AM temperature and precipitation rather than realized airport observations.
+
+9. Audited test errors by **time of day** and **station**. `mean_error` (`actual − predicted`) was mostly positive, confirming under-prediction during rush hour. Across stations, raw `MAE_model` correlated at **$r = 0.97$** with `avg_trips`—meaning a map of MAE mostly just maps station busyness. Computed **skill** relative to the lookup baseline (`skill = 1 - MAE_model / MAE_lookup`) and found that only about `25` of `257` stations had `skill > 0`, making the skill map a far better diagnostic for judging whether some neighborhoods are poorly served by the model.
+
+10. Examined the **trips vs. demand** feedback loop: an empty dock records zero trips even when riders want bikes. If Indego dispatches rebalancing trucks solely from a forecast trained on completed trips, empty stations get low forecasts, stay empty, and keep recording zeros. Breaking that loop requires demand-side telemetry—such as failed unlock attempts, app searches, and dock-empty timestamps—rather than completed rides alone.
+
+## Key Concepts
+
+**Space-time panel forecasting** requires representing every `place × time` unit explicitly, including zero-count intervals (`complete()`), so temporal lags refer to true clock offsets rather than irregular past events. Features must respect the **forecast horizon** (only values already finalized at prediction time), and validation must split **past → future** rather than randomly across time.
+
+Inside a **Poisson log-link model**, raw count predictors enter exponentially and can blow up high-volume predictions; taking `log1p()` stabilizes lagged counts dramatically. Choosing between spatial features and **station fixed effects** introduces a clear trade-off between accuracy on existing stations and the ability to score newly opened stations.
+
+Evaluation requires matching the metric and baseline to the operational decision:
+
+1. Always benchmark against simple non-model forecasts (`predict 0`, last week, and a historical lookup table).
+2. Choose between **MAE** and **RMSE** based on what errors matter in practice (here, large rush-hour misses rather than zero-trip hours).
+3. Control for station volume with a relative metric like **skill** (`1 - MAE_model / MAE_lookup`) before mapping spatial performance, and remember that completed trips are a **censored** proxy for unmet demand whenever docks run dry.
+
+## Reflection
+
+What surprised me most in Week 12 was how stubbornly competitive the simple lookup table was—and how misleading raw MAE can be on sparse panel data. Seeing `"predict 0 everywhere"` beat my lag-based Poisson models on MAE forced me to stop treating error metrics as automatic leaderboards and ask what a miss actually means for a rebalancing truck at 8 AM. The $r = 0.97$ correlation between station MAE and average trip volume was another eye-opener: without dividing by the lookup baseline to compute `skill`, a map of "model error" would just mislead someone into thinking the model fails mainly in Center City when those stations are simply busiest. Finally, connecting empty bike docks back to Week 9's predictive policing feedback loop showed how widespread censored-record bias is across urban data systems.
+
+## Questions I Still Have
+
+When ridership has a clear seasonal trend from winter to spring, how should we include recent rolling averages or trend terms without overfitting short-term weather swings? And if Indego wants to predict demand for brand-new stations while keeping fixed-effect accuracy at established ones, would a hierarchical (mixed-effects) Poisson model bridge `m_dist` and `m_fe`?
