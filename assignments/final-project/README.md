@@ -10,6 +10,9 @@ This shared project predicts future injury-crash risk at the street-segment leve
 
 - `index.qmd`: collaborative Quarto report.
 - `R/00_get_release_data.R`: downloads and unpacks the pinned starter-data release.
+- `R/01_clean_data.R`: cleans crashes and segments, assigns crashes to segments, and writes the segment-year outcome panel to `data/derived/`.
+- `R/02_build_features.R`: adds temporal and spatial lags, street-centerline, ACS, SEPTA-station and planning-district features, and writes `data/derived/model_panel.csv` with `feature_dictionary.csv`. Requires a Census API key and the `tidycensus` and `FNN` packages; downloaded layers are cached in `data/external/`.
+- `R/03_validate_data.R`: checks counts, panel keys, lag dates and predictor roles, then independently verifies sampled crash assignments and spatial features.
 - `data/README.md`: data instructions; large files are not committed.
 
 ## Data
@@ -18,9 +21,12 @@ Run:
 
 ```r
 source("assignments/final-project/R/00_get_release_data.R")
+source("assignments/final-project/R/01_clean_data.R")
+source("assignments/final-project/R/02_build_features.R")
+source("assignments/final-project/R/03_validate_data.R")
 ```
 
-The script downloads [Final Project Starter Data v0.1.0](https://github.com/rowen37/MUSA-5080-portfolio/releases/tag/final-project-data-v0.1.0).
+The first script downloads [Final Project Starter Data v0.1.0](https://github.com/rowen37/MUSA-5080-portfolio/releases/tag/final-project-data-v0.1.0).
 
 ## Collaboration
 
@@ -29,3 +35,53 @@ Contributors may edit through branches and pull requests or coordinate direct co
 ## Reproducibility rule
 
 The current Layer 20 status is a policy-audit overlay, not a historical predictor. Do not use the 2026 workflow snapshot to predict crashes that occurred before the snapshot.
+
+## Completed data-processing handoff
+
+The cleaning and feature scripts have been run on the pinned starter release. The main
+handoff is `data/derived/model_panel.csv`; its unit is `SEG_ID` x target year (2021–2024).
+The completed table has **165,008 rows and 41 columns**, with **41,252 segments**.
+Centerline matching succeeded for **41,213 segments (99.905%)**. All **23 data-validation
+checks passed**; see `output/validation_checks.csv` and `output/RUN_SUMMARY.md`.
+Use `data/derived/feature_dictionary.csv` and `data/derived/model_spec.json` when choosing
+predictors. All same-year outcomes, segment IDs and `audit_` fields must be excluded from
+the right-hand side of a prediction formula. Never fit a target against `.` on this table.
+The historical predictor list is an allowlist, not a requirement to put every candidate
+in the same model; select a sensible subset, encode grouping fields intentionally, and
+check overlapping cumulative/lag features when fitting the final model.
+
+### Time and snapshot limits
+
+- ACS is the **2015–2019 five-year release**, published 10 December 2020, with its matching
+  2019 tract geometry. The proposed 2019–2023 ACS vintage was replaced because it was only
+  released in December 2024. Both release dates are linked in `index.qmd`.
+- Crash features use only years before the target. `inj_lag2` is intentionally missing for
+  2021; the default list excludes it. A two-lag model must start in 2022.
+- Current road attributes, segment length and SEPTA locations are preserved as optional
+  snapshot covariates, separate from the default historical list. The segment universe
+  itself is current: this is a retrospective analysis on that network, not historical
+  reconstruction. Station access is a proxy, not observed pedestrian volume.
+- The pinned crash release lacks original reporting/publication dates. Prior-year lags
+  therefore assume records have become available; deployment must account for reporting lag.
+- Keep `n_tied_segments` in the cleaned crash layer for intersection-assignment sensitivity.
+  `snap_dist_ft` is the selected segment's distance; `nearest_dist_ft` is the closest distance.
+- Unknown crash severity is retained as `n_severity_unknown` for outcome auditing.
+
+### Reproduction
+
+From the repository root, with R packages `sf`, `dplyr`, `tidyr`, `readr`, `tidycensus`,
+`FNN`, `jsonlite`, `units`, `knitr` and `rmarkdown` installed, run the scripts above in order.
+Census authentication is only needed when the historical ACS cache is absent; never commit
+a key or `.Renviron`. Public downloads are cached under `data/external/`.
+
+To verify the data sections of the Quarto report after processing:
+
+```sh
+quarto render assignments/final-project/index.qmd --to html
+```
+
+`output/logs/` contains the actual run logs. Generated raw, external and derived data stay
+outside Git history according to the existing `.gitignore`; share the data handoff ZIP
+with the modeling lead or attach it to an appropriate data release. The code update ZIP
+contains source files and small logs only. No model has been trained by these two processing
+scripts; the team's modeling, validation and policy sections remain to be completed.

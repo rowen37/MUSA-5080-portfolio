@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "checks": 23,
+  "model_rows": 165008,
+  "model_columns": 41,
+  "segments": 41252,
+  "cleaned_crashes": 34327,
+  "tied_crashes": 3881,
+  "centerline_matched": 41213,
+  "centerline_match_rate": 0.9990545912925,
+  "injury_segment_year_share": 0.08223843692427,
+  "default_historical_predictors": 19,
+  "optional_snapshot_covariates": 9,
+  "lag2_missing_2021": 41252,
+  "yearly": [
+    {
+      "year": 2021,
+      "n_rows": 41252,
+      "n_segments": 41252,
+      "injury_crashes": 5404,
+      "all_crashes": 8033,
+      "ksi_crashes": 482,
+      "unknown_severity_crashes": 579,
+      "positive_segment_years": 3759,
+      "positive_share": 0.09112285464947
+    },
+    {
+      "year": 2022,
+      "n_rows": 41252,
+      "n_segments": 41252,
+      "injury_crashes": 4541,
+      "all_crashes": 6484,
+      "ksi_crashes": 447,
+      "unknown_severity_crashes": 490,
+      "positive_segment_years": 3301,
+      "positive_share": 0.08002036264908
+    },
+    {
+      "year": 2023,
+      "n_rows": 41252,
+      "n_segments": 41252,
+      "injury_crashes": 4634,
+      "all_crashes": 6492,
+      "ksi_crashes": 464,
+      "unknown_severity_crashes": 579,
+      "positive_segment_years": 3405,
+      "positive_share": 0.08254145253563
+    },
+    {
+      "year": 2024,
+      "n_rows": 41252,
+      "n_segments": 41252,
+      "injury_crashes": 4212,
+      "all_crashes": 5630,
+      "ksi_crashes": 418,
+      "unknown_severity_crashes": 405,
+      "positive_segment_years": 3105,
+      "positive_share": 0.07526907786289
+    }
+  ]
+}

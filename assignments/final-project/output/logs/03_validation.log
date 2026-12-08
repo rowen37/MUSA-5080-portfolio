@@ -1,0 +1,33 @@
+PASS panel dimensions
+PASS unique segment-year keys
+PASS complete target-year grid
+PASS outcomes agree with cleaned crash count
+PASS all target-year outcomes unchanged
+PASS binary target consistent
+PASS outcome counts nested and nonnegative
+PASS all first-year lags use t minus 1
+PASS two-year lag missing only in 2021
+PASS cumulative history excludes the target year
+PASS historical predictors are complete and finite
+PASS forbidden predictors excluded
+PASS dictionary matches every column and allowlist
+PASS historical ACS vintage
+PASS 2019 tract identifiers preserved
+PASS ACS percentage ranges
+PASS all 18 planning districts assigned
+PASS centerline match above 95 percent
+PASS optional snapshot missingness remains explicit
+PASS state roads and intersections are valid
+PASS selected crash snap distances are exact
+PASS sampled nearest-line and minimum-ID tie rules
+PASS sampled 500-foot and kNN spatial features
+# A tibble: 4 × 9
+   year n_rows n_segments injury_crashes all_crashes ksi_crashes
+  <dbl>  <int>      <int>          <dbl>       <dbl>       <dbl>
+1  2021  41252      41252           5404        8033         482
+2  2022  41252      41252           4541        6484         447
+3  2023  41252      41252           4634        6492         464
+4  2024  41252      41252           4212        5630         418
+# ℹ 3 more variables: unknown_severity_crashes <dbl>,
+#   positive_segment_years <dbl>, positive_share <dbl>
+All 23 validation checks passed.

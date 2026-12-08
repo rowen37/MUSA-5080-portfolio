@@ -1,0 +1,7 @@
+dataset,step,n_in,n_out,n_removed,rule
+segments,one row per SEG_ID,41444,41252,192,Duplicate SEG_ID records merged; statuses kept in status_raw
+crashes,Philadelphia County only,36303,35454,849,"county == 67; drops crashes coded to Montgomery, Delaware and Bucks"
+crashes,on the trafficway,35454,34414,1040,relation_to_road != 5 (outside trafficway)
+crashes,matched to a street segment,34414,34327,87,selected segment within 75 ft; unmatched records excluded
+devices,"mapped, not planned",1925,1924,1,empty geometry and TYPE == PLANNED removed
+devices,matched to a street segment,1924,1922,2,nearest segment within 50 ft

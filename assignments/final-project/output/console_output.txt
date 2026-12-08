@@ -1,0 +1,122 @@
+MUSA 5080 FINAL — DATA PROCESSING — 2026-12-07
+Successful final runs of 00, 01, 02, validation and report rendering.
+
+====================== 00_download.log ======================
+trying URL 'https://github.com/rowen37/MUSA-5080-portfolio/releases/download/final-project-data-v0.1.0/final-project-data-v0.1.0.zip'
+Content type 'application/octet-stream' length 5497364 bytes (5.2 MB)
+==================================================
+downloaded 5.2 MB
+
+Starter data ready in /Users/frankietotalbest/Documents/Codex/2026-10-13/zh/work/musa5080_final_processing_20261207/repo/assignments/final-project/data
+
+====================== 01_cleaning.log ======================
+Warning message:
+In CPL_read_ogr(dsn, layer, query, as.character(options), quiet,  :
+  GDAL Message 1: Several features with id = 712 have been found. Altering it to be unique. This warning will not be emitted anymore for this layer
+   dataset                        step  n_in n_out n_removed
+1 segments          one row per SEG_ID 41444 41252       192
+2  crashes    Philadelphia County only 36303 35454       849
+3  crashes           on the trafficway 35454 34414      1040
+4  crashes matched to a street segment 34414 34327        87
+5  devices         mapped, not planned  1925  1924         1
+6  devices matched to a street segment  1924  1922         2
+                                                                 rule
+1        Duplicate SEG_ID records merged; statuses kept in status_raw
+2 county == 67; drops crashes coded to Montgomery, Delaware and Bucks
+3                          relation_to_road != 5 (outside trafficway)
+4           selected segment within 75 ft; unmatched records excluded
+5                          empty geometry and TYPE == PLANNED removed
+6                                        nearest segment within 50 ft
+Kept 34327 crashes on 41252 segments; 3881 crashes tied at intersections; panel 206260 rows.
+
+====================== 02_features.log ======================
+Centerline match rate: 99.9%
+ACS 2019: 384 tracts; 9 low-population, 10 with missing/invalid values; 10 imputed.
+SEPTA: 290 records, 290 distinct coordinate locations after exact-geometry deduplication.
+Building spatial features for target 2021 using 2020 crashes...
+Building spatial features for target 2022 using 2021 crashes...
+Building spatial features for target 2023 using 2022 crashes...
+Building spatial features for target 2024 using 2023 crashes...
+model_panel: 165008 rows (41252 segments x 4 years); 8.2% of segment-years have an injury crash.
+Model handoff: 19 default historical predictors; 9 optional snapshot covariates; inj_lag2 missing only for 2021.
+
+====================== 03_validation.log ======================
+PASS panel dimensions
+PASS unique segment-year keys
+PASS complete target-year grid
+PASS outcomes agree with cleaned crash count
+PASS all target-year outcomes unchanged
+PASS binary target consistent
+PASS outcome counts nested and nonnegative
+PASS all first-year lags use t minus 1
+PASS two-year lag missing only in 2021
+PASS cumulative history excludes the target year
+PASS historical predictors are complete and finite
+PASS forbidden predictors excluded
+PASS dictionary matches every column and allowlist
+PASS historical ACS vintage
+PASS 2019 tract identifiers preserved
+PASS ACS percentage ranges
+PASS all 18 planning districts assigned
+PASS centerline match above 95 percent
+PASS optional snapshot missingness remains explicit
+PASS state roads and intersections are valid
+PASS selected crash snap distances are exact
+PASS sampled nearest-line and minimum-ID tie rules
+PASS sampled 500-foot and kNN spatial features
+# A tibble: 4 × 9
+   year n_rows n_segments injury_crashes all_crashes ksi_crashes
+  <dbl>  <int>      <int>          <dbl>       <dbl>       <dbl>
+1  2021  41252      41252           5404        8033         482
+2  2022  41252      41252           4541        6484         447
+3  2023  41252      41252           4634        6492         464
+4  2024  41252      41252           4212        5630         418
+# ℹ 3 more variables: unknown_severity_crashes <dbl>,
+#   positive_segment_years <dbl>, positive_share <dbl>
+All 23 validation checks passed.
+
+====================== 04_render.log ======================
+
+
+processing file: index.qmd
+1/11                   
+2/11 [load-cleaning]   
+3/11                   
+4/11 [tbl-cleaning-log]
+5/11                   
+6/11 [load-features]   
+7/11                   
+8/11 [tbl-features]    
+9/11                   
+10/11 [tbl-data-handoff]
+11/11                   
+output file: index.knit.md
+
+pandoc 
+  to: html
+  output-file: index.html
+  standalone: true
+  embed-resources: true
+  title-prefix: Qiwen Bian - MUSA 5080 Portfolio
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  variables: {}
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  engines:
+    - path: /Applications/RStudio.app/Contents/Resources/app/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  theme: cosmo
+  title: Beyond Requests
+  subtitle: Predicting high-risk, traffic-calming-eligible streets outside Philadelphia's public project pipeline
+  author: MUSA 5080 Final Project Team
+  embed-resources: true
+  
+Output created: ../../docs/assignments/final-project/index.html
+

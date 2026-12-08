@@ -32,11 +32,11 @@ The decision is which eligible street segments should receive proactive safety r
 The pinned starter-data release contains:
 
 - Philadelphia crash records for 2020-2024.
-- Traffic-calming workflow status for 41,444 street segments.
+- Traffic-calming workflow status in 41,444 source records (including repeated segment IDs).
 - Traffic-calming device locations.
 - A status-count verification table.
 
-Additional model features will be derived from ACS and public location or street-network data.
+Additional model features are derived from historical ACS and public location or street-network data.
 
 ## Outcome and unit of analysis
 
@@ -44,7 +44,107 @@ The intended unit is the street segment-year. Candidate outcomes are the next-ye
 
 ## Data preparation
 
-This section will document geocoding checks, crash-to-segment assignment, temporal lags, spatial buffers, missingness, and exclusions.
+```{r}
+#| label: load-cleaning
+#| include: false
+library(dplyr)
+library(readr)
+prep_dir <- file.path("assignments", "final-project", "data", "derived")
+if (!file.exists(file.path(prep_dir, "cleaning_log.csv")))
+  source(file.path("assignments", "final-project", "R", "01_clean_data.R"))
+cleaning_log <- read_csv(file.path(prep_dir, "cleaning_log.csv"), show_col_types = FALSE)
+panel <- read_csv(file.path(prep_dir, "segment_year_outcomes.csv"), show_col_types = FALSE)
+crashes <- sf::st_read(file.path(prep_dir, "crashes_clean.gpkg"), quiet = TRUE)
+segments <- sf::st_read(file.path(prep_dir, "segments_clean.gpkg"), quiet = TRUE)
+step <- function(ds, name) cleaning_log[cleaning_log$dataset == ds & cleaning_log$step == name, ]
+```
+
+All cleaning is done by `R/01_clean_data.R`, which reads the pinned starter-data release and writes cleaned layers, outcome counts and an exclusion log to `data/derived/`. Every number below is read from those files.
+
+**Street segments.** The traffic-calming status layer has 41,444 records but only `r nrow(segments)` distinct `SEG_ID`s. Each repeated `SEG_ID` appears twice with the same geometry and block label, and `r sum(segments$status_conflict)` of them carry two different statuses, such as *Awaiting Petition* and *Not Warranted*. Every such pair falls within the activated group, so we keep one row per segment, store both statuses in `status_raw`, and flag the conflict. Statuses are grouped as `eligible_not_activated` (*Eligible for review*), `activated` (*In Review*, *Awaiting Petition*, *In Queue*, *Scheduled*, *Complete*, *Not Warranted*), `potentially_eligible`, `ineligible` and `missing`. Segments are projected to Pennsylvania State Plane South (EPSG:2272, feet) for all distance calculations.
+
+**Crashes.** The crash file has 36,303 records with unique crash record numbers and coordinates for every record. We apply three rules in order:
+
+1. Keep crashes PennDOT codes to Philadelphia County (`county == 67`). This removes `r step("crashes", "Philadelphia County only")$n_removed` crashes coded to neighboring counties.
+2. Remove crashes whose first harmful event was outside the trafficway (`relation_to_road == 5`, private property): `r step("crashes", "on the trafficway")$n_removed` records. A street-segment product cannot act on them.
+3. Assign each crash to the nearest street segment within 75 feet. `r step("crashes", "matched to a street segment")$n_removed` crashes have no segment that close, including one record placed at the default coordinate (-74, 39).
+
+When the nearest segments are tied within one foot, usually the legs of an intersection, the crash goes to the segment with the smallest `SEG_ID` so the assignment is reproducible. `r sum(crashes$n_tied_segments > 1)` crashes (`r round(mean(crashes$n_tied_segments > 1) * 100, 1)`%) were tied; `n_tied_segments` keeps this information for sensitivity checks. `snap_dist_ft` is the distance to the selected segment; `nearest_dist_ft` separately records the closest candidate distance.
+
+```{r}
+#| label: tbl-cleaning-log
+#| tbl-cap: "Records removed at each cleaning step"
+knitr::kable(cleaning_log, format.args = list(big.mark = ","))
+```
+
+**Outcome definitions.** An injury crash is one PennDOT flags `injury_or_fatal`: at least one death or injury of any severity, including injuries of unknown severity (`max_severity_level` 8). Crashes whose highest severity is entirely unknown (level 9, `r round(mean(crashes$severity_unknown) * 100, 1)`% of kept crashes) are not counted as injury crashes, so the injury outcome is a lower bound. We use injury crashes rather than all crashes because property-damage-only crashes are reportable in Pennsylvania only when a vehicle is towed, so many are never recorded. Killed-or-seriously-injured (KSI) and vulnerable-road-user injury crashes are kept as secondary outcomes.
+
+**Segment-year panel.** `segment_year_outcomes.csv` has one row for every segment and year from 2020 to 2024 (`r format(nrow(panel), big.mark = ",")` rows), with zeros where no retained, recorded crash was assigned to that segment-year; zero does not prove that no incident occurred. It holds counts of all crashes, injury crashes, KSI crashes, vulnerable-road-user injury crashes, pedestrian crashes and bicycle crashes. `r round(mean(panel$n_inj == 0) * 100, 1)`% of segment-years have no injury crash.
+
+**Snapshot-only fields.** The workflow status and the `r sum(segments$n_devices_2026)` mapped traffic-calming devices describe the 2026 snapshot and have no dates. They are used only for the policy audit, never as predictors of 2020–2024 crashes.
+
+### Features
+
+```{r}
+#| label: load-features
+#| include: false
+if (!file.exists(file.path(prep_dir, "model_panel.csv")))
+  source(file.path("assignments", "final-project", "R", "02_build_features.R"))
+model_panel <- read_csv(file.path(prep_dir, "model_panel.csv"), show_col_types = FALSE)
+feature_dictionary <- read_csv(file.path(prep_dir, "feature_dictionary.csv"), show_col_types = FALSE)
+```
+
+`R/02_build_features.R` turns the segment-year counts into the modeling table `model_panel.csv`: one row per segment and target year from 2021 to 2024 (`r format(nrow(model_panel), big.mark = ",")` rows). 2020 serves only as the first lag year. Every crash-based feature for year *t* uses crashes from earlier years, so no information from the year being predicted enters the predictors.
+
+- **Temporal lags.** The segment's own injury crashes one and two years earlier, its all-crash, KSI and vulnerable-road-user injury counts in the previous year, and its total and yearly mean of injury crashes since 2020.
+- **Spatial lags.** Injury crashes within 500 feet of the segment in the previous year, excluding the segment's own, and the mean distance from the segment midpoint to the three nearest injury crashes in the previous year.
+- **Street design.** Street class, travel direction and state responsibility from the city's street centerline (joined by `SEG_ID`), segment length, and the number of segment ends that are intersections of three or more drivable streets.
+- **Neighborhood context.** ACS 2015–2019 tract population density, median household income, and shares of renters, households without a vehicle, transit and walking commuters, residents in poverty, children and residents other than non-Hispanic White alone. Tracts with fewer than 100 residents receive pre-period citywide tract-median replacements for income and rates; their genuine low population density is retained. Missing or invalid context values are also replaced with historical medians, with separate low-population, missing-data and imputation flags. These fixed baseline characteristics were published in December 2020, before the first target year; the original 2019–2023 ACS proposal was removed because those estimates were not published until December 2024.
+- **Transit-access proxy.** Distance to the nearest SEPTA station and the number of unique mapped station locations within a quarter mile. These do not directly measure pedestrian volumes.
+- **Grouping.** Census tract and planning district (18 districts), available for fixed effects and leave-one-district-out cross-validation.
+
+ACS is a fixed **pre-period** baseline, not a year-specific estimate. Current centerlines, station locations, and the current traffic-calming segment universe remain snapshot inputs; slow change does not establish that they existed in identical form in every historical year. The default historical predictor list excludes current road and station covariates. An expanded analysis may include them only with the explicit limitation that it is a retrospective comparison on today's network, not a reconstruction of real-time historical forecasts.
+
+`model_spec.json` lists the permitted baseline predictors, optional snapshot covariates, targets and excluded fields. Do **not** fit `n_inj ~ .`: same-year `n_crash`, `n_ksi`, `n_vru_inj`, `any_inj`, and unknown-severity counts are outcomes or audit measures, not predictors. `audit_` fields are reserved for the 2026 policy audit. `inj_lag2` is missing for 2021 because 2019 crash data are unavailable; the default predictor list omits it, and a model that uses it must start in 2022. The spatial kNN feature includes crashes assigned to the segment itself; only the 500-foot neighbor count excludes them.
+
+Even lagged crashes are a retrospective as-of-year construct: the pinned release does not contain original record-publication dates, so it cannot prove that all prior-year records were available on January 1. Future deployment needs a reporting-lag policy. Use rolling one-year-ahead evaluation: for target 2024, the 2023 outcome can be used as history, without using any 2024 crash feature. Fit any learned preprocessing on training folds only.
+
+Sources for the ACS time cutoff: [2015–2019 release](https://www.census.gov/newsroom/press-kits/2020/acs-5-year.html) and [2019–2023 release](https://www.census.gov/newsroom/press-releases/2024/embargo-acs-5-year.html).
+
+```{r}
+#| label: tbl-features
+#| tbl-cap: "Columns of the modeling table"
+knitr::kable(feature_dictionary)
+```
+
+### Data validation and handoff
+
+`R/03_validate_data.R` checks the panel keys, target counts, lag years, missing values,
+predictor exclusions and dictionary coverage. It independently recalculates distances
+for sampled crash assignments and spatial features. These are data checks; they do not
+replace the team's predictive-model validation.
+
+```{r}
+#| label: tbl-data-handoff
+#| tbl-cap: "Executed data-processing results"
+spec <- jsonlite::read_json(file.path(prep_dir, "model_spec.json"), simplifyVector = TRUE)
+static <- sf::st_read(file.path(prep_dir, "segment_features.gpkg"), quiet = TRUE)
+knitr::kable(data.frame(
+  Item = c("Model rows", "Columns", "Unique segments", "Target years",
+           "Centerline matches", "Default historical predictor candidates"),
+  Result = c(format(nrow(model_panel), big.mark = ","), ncol(model_panel),
+             format(nrow(static), big.mark = ","), "2021–2024",
+             sprintf("%s / %s (%.3f%%)", format(sum(static$centerline_matched), big.mark = ","),
+                     format(nrow(static), big.mark = ","), 100 * mean(static$centerline_matched)),
+             length(spec$default_historical_predictors))
+))
+```
+
+The modeling lead should read `model_panel.csv` together with `feature_dictionary.csv`
+and `model_spec.json`. The default list contains candidate predictors, not a prescribed
+model formula. For example, cumulative counts and their yearly means overlap strongly;
+the modeling stage should choose a defensible subset. Complete run logs and validation
+results are saved under `output/`.
 
 ## Exploratory analysis
 
@@ -74,4 +174,4 @@ The public status layer does not expose request IDs, submission dates, or status
 
 ## Contributions
 
-Team contributions will be summarized here in the final submission.
+Frankie: data cleaning, crash-to-segment linkage, outcome panel construction, feature engineering and data handoff. Modeling, validation, policy interpretation and other team contributions will be completed by the group.

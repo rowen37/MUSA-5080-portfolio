@@ -1,0 +1,44 @@
+
+
+processing file: index.qmd
+1/11                   
+2/11 [load-cleaning]   
+3/11                   
+4/11 [tbl-cleaning-log]
+5/11                   
+6/11 [load-features]   
+7/11                   
+8/11 [tbl-features]    
+9/11                   
+10/11 [tbl-data-handoff]
+11/11                   
+output file: index.knit.md
+
+pandoc 
+  to: html
+  output-file: index.html
+  standalone: true
+  embed-resources: true
+  title-prefix: Qiwen Bian - MUSA 5080 Portfolio
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  toc: true
+  variables: {}
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  engines:
+    - path: /Applications/RStudio.app/Contents/Resources/app/quarto/share/extension-subtrees/julia-engine/_extensions/julia-engine/julia-engine.js
+  theme: cosmo
+  title: Beyond Requests
+  subtitle: Predicting high-risk, traffic-calming-eligible streets outside Philadelphia's public project pipeline
+  author: MUSA 5080 Final Project Team
+  embed-resources: true
+  
+Output created: ../../docs/assignments/final-project/index.html
+

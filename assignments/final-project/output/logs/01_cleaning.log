@@ -1,0 +1,18 @@
+Warning message:
+In CPL_read_ogr(dsn, layer, query, as.character(options), quiet,  :
+  GDAL Message 1: Several features with id = 712 have been found. Altering it to be unique. This warning will not be emitted anymore for this layer
+   dataset                        step  n_in n_out n_removed
+1 segments          one row per SEG_ID 41444 41252       192
+2  crashes    Philadelphia County only 36303 35454       849
+3  crashes           on the trafficway 35454 34414      1040
+4  crashes matched to a street segment 34414 34327        87
+5  devices         mapped, not planned  1925  1924         1
+6  devices matched to a street segment  1924  1922         2
+                                                                 rule
+1        Duplicate SEG_ID records merged; statuses kept in status_raw
+2 county == 67; drops crashes coded to Montgomery, Delaware and Bucks
+3                          relation_to_road != 5 (outside trafficway)
+4           selected segment within 75 ft; unmatched records excluded
+5                          empty geometry and TYPE == PLANNED removed
+6                                        nearest segment within 50 ft
+Kept 34327 crashes on 41252 segments; 3881 crashes tied at intersections; panel 206260 rows.
