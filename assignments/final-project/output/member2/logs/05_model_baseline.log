@@ -1,0 +1,20 @@
+train rows: 123756  (years 2021-2023)
+test  rows: 41252  (year 2024)
+test positive rate: 0.0753 
+
+logistic coefficients (any_inj ~ inj_lag1):
+             Estimate Std. Error    z value Pr(>|z|)
+(Intercept) -2.709262 0.01201361 -225.51606        0
+inj_lag1     1.384826 0.01739072   79.63016        0
+odds ratio for one extra prior-year injury crash: 3.99 
+
+
+=== Baseline results on held-out year 2024 ===
+                                         model    auc capture_top10pct
+ naive rule (last-year crash -> predict crash) 0.6527           0.3765
+                   logistic any_inj ~ inj_lag1 0.6551           0.3765
+ capture_top25pct   tp   fp   fn    tn accuracy precision recall
+           0.4741 1133 2272 1972 35875   0.8971    0.3327 0.3649
+           0.4741  427  368 2678 37779   0.9262    0.5371 0.1375
+
+saved: assignments/final-project/output/baseline_results_2024.csv 

@@ -1,0 +1,3 @@
+"model","auc","capture_top10pct","capture_top25pct","tp","fp","fn","tn","accuracy","precision","recall"
+"naive rule (last-year crash -> predict crash)",0.6527,0.3765,0.4741,1133,2272,1972,35875,0.8971,0.3327,0.3649
+"logistic any_inj ~ inj_lag1",0.6551,0.3765,0.4741,427,368,2678,37779,0.9262,0.5371,0.1375
