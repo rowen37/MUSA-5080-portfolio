@@ -234,3 +234,25 @@ rolling_compare <- map_dfr(list(2022, 2023, 2024), function(ty) {
 })
 rolling_compare
 write_csv(rolling_compare, "assignments/final-project/output/member2/rolling_validation.csv")
+
+## Poisson as the primary ranker: tested and rejected
+# Same predictors, count outcome. Scored against any_inj on the 2024 backtest
+# so it is directly comparable with the m3 logistic row. AUC and capture are
+# the comparison metrics; the Brier column is NOT comparable across a
+# probability scale (logistic) and a count scale (Poisson lambda).
+fit_pois <- glm(n_inj ~ inj_lag1 + crash_lag1 + ksi_lag1 + vru_inj_lag1 +
+                  inj_prior_sum + inj_prior_mean + nbr_inj_500ft_lag1 +
+                  knn_inj_dist_lag1 + pop_density_sqmi + med_inc + pct_renter +
+                  pct_no_vehicle + pct_transit_walk + pct_poverty + pct_under18 +
+                  pct_nonwhite + acs_imputed + acs_low_population,
+                family = poisson, data = train)
+
+poisson_primary_compare <- bind_rows(
+  # `pred` is the m3 logistic prediction on 2024 (from the coverage-curve block)
+  score_model(test %>% select(any_inj, pred), "m3 logistic (primary)"),
+  score_model(test %>% mutate(pred = predict(fit_pois, test, type = "response")) %>%
+                select(any_inj, pred), "poisson (tested as primary)")
+)
+poisson_primary_compare
+write_csv(poisson_primary_compare,
+          "assignments/final-project/output/member2/poisson_primary_test_2024.csv")

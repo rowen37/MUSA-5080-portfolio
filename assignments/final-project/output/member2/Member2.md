@@ -16,7 +16,7 @@ Two scripts, each run end-to-end from the repository root (fresh R process):
 
 | Script | What it does | Key outputs |
 |---|---|---|
-| `R/04_model.R` | Naive rule + m0–m3 progression, out-of-time and leave-district-out validation, residual Moran's I, collinearity ablation, rolling-origin validation, 2024 risk ranking, review-capacity curve | `model_comparison_2024.csv`, `ldo_cv_results.csv`, `moran_residual_2024.csv`, `collinearity_ablation_2024.csv`, `rolling_validation.csv`, `risk_ranking_2024.csv`, `review_capacity_curve.csv` |
+| `R/04_model.R` | Naive rule + m0–m3 progression, out-of-time and leave-district-out validation, residual Moran's I, collinearity ablation, rolling-origin validation, Poisson-as-primary test, 2024 risk ranking, review-capacity curve | `model_comparison_2024.csv`, `ldo_cv_results.csv`, `moran_residual_2024.csv`, `collinearity_ablation_2024.csv`, `rolling_validation.csv`, `poisson_primary_test_2024.csv`, `risk_ranking_2024.csv`, `review_capacity_curve.csv` |
 | `R/05_predict_2025.R` | Full-data refit, 2025 forward scores with spatial features recomputed from 2024 crash locations, capacity menu, Poisson secondary ordering of the flagged set | `risk_ranking_2025.csv`, `review_order_2025.csv` |
 
 (`baseline_results_2024.csv` records the earlier standalone baseline run.)
@@ -113,14 +113,17 @@ m2, never from m3, and `target ~ .` is never fitted.
 ### Poisson count model: secondary role, by measurement
 
 A Poisson model on the same predictors was tested as the **primary** ranker and
-rejected by measurement: AUC 0.7499 and top-10% capture 0.388 on `any_inj` —
-worse than the logistic m3 (0.8037 / 0.4773). It is retained only as a
+rejected by measurement (`poisson_primary_test_2024.csv`): AUC 0.7499 and
+top-10% capture 0.388 on `any_inj` — worse than the logistic m3
+(0.8037 / 0.4773). It is retained only as a
 **secondary** ordering inside the already-flagged set, where its continuous
 expected-count output breaks the logistic ties. Two calibration notes: the model
 is well calibrated overall (2024 predicted 4,458 injuries vs 4,212 actual) but
 **under-predicts the extreme top end** (top-1,000 predicted 632 vs 1,037 actual —
 a fat-tail effect), so expected-injury figures are reported as conservative
-lower bounds, not point forecasts.
+lower bounds, not point forecasts. (The Brier column in the test CSV is not
+comparable across the probability and count scales; AUC and capture are the
+comparison metrics.)
 
 ### Premise check (motivates the project)
 
