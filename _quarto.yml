@@ -2,6 +2,8 @@ project:
   type: website
   output-dir: docs
   execute-dir: project
+  resources:
+    - assignments/final-project/pitch/index.html
 
 website:
   title: "Qiwen Bian - MUSA 5080 Portfolio"        # <-- CHANGE THIS
