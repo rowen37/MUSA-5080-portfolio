@@ -1,0 +1,5 @@
+reviewed,a_eligible_not_activated,a_activated,a_ineligible,a_other,b_eligible_not_activated,b_lowest_citywide_pctile,b_n_districts
+100,5,14,80,1,100,0.9834432269950548,16
+250,20,44,185,1,250,0.963589644138466,17
+500,67,92,340,1,500,0.9332880830020364,18
+1000,159,192,646,3,1000,0.8852176864152042,18

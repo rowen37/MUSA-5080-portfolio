@@ -1,0 +1,6 @@
+status,n_segments,share_of_all_segments
+Activated or processed,8825,0.21392902162319402
+"Eligible, not activated",12931,0.31346358964413845
+Potentially eligible,220,0.005333074760011635
+Ineligible,19092,0.4628139241733734
+Missing status,184,0.004460389799282459

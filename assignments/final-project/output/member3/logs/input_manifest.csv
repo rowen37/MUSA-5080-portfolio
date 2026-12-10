@@ -1,0 +1,5 @@
+file,source,bytes,md5
+assignments/final-project/output/member2/risk_ranking_2024.csv,"Member B, repository (output/member2)",4896119,13c92b347ef4a25679a755654040397a
+assignments/final-project/output/member2/risk_ranking_2025.csv,"Member B, repository (output/member2)",4488683,72c14a3692f4ed630ceaf7d75cf1ab12
+assignments/final-project/data/derived/model_panel.csv,"Member A data handoff (Member_C_required_data.zip, file dated 2026-12-07)",51930930,aba2da0dc146d2b2d81d335ffcdcd190
+assignments/final-project/data/derived/segments_clean.gpkg,"Member A data handoff (Member_C_required_data.zip, file dated 2026-12-07)",9809920,5cf354ea8edcb5a6a228ae8e55e3da4c
