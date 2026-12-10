@@ -43,7 +43,7 @@ Additional model features are derived from historical ACS and public location or
 
 ## Outcome and unit of analysis
 
-The intended unit is the street segment-year. Candidate outcomes are the next-year injury-crash count (Poisson regression) and whether at least one injury crash occurs in the next year (logistic regression).
+The unit of analysis is the street segment-year. The primary outcome is whether at least one injury crash occurs in the target year (logistic regression); the injury-crash count (Poisson regression) provides a secondary review order within the flagged segments.
 
 ## Data preparation
 
@@ -102,7 +102,7 @@ feature_dictionary <- read_csv(file.path(prep_dir, "feature_dictionary.csv"), sh
 - **Temporal lags.** The segment's own injury crashes one and two years earlier, its all-crash, KSI and vulnerable-road-user injury counts in the previous year, and its total and yearly mean of injury crashes since 2020.
 - **Spatial lags.** Injury crashes within 500 feet of the segment in the previous year, excluding the segment's own, and the mean distance from the segment midpoint to the three nearest injury crashes in the previous year.
 - **Street design.** Street class, travel direction and state responsibility from the city's street centerline (joined by `SEG_ID`), segment length, and the number of segment ends that are intersections of three or more drivable streets.
-- **Neighborhood context.** ACS 2015–2019 tract population density, median household income, and shares of renters, households without a vehicle, transit and walking commuters, residents in poverty, children and residents other than non-Hispanic White alone. Tracts with fewer than 100 residents receive pre-period citywide tract-median replacements for income and rates; their genuine low population density is retained. Missing or invalid context values are also replaced with historical medians, with separate low-population, missing-data and imputation flags. These fixed baseline characteristics were published in December 2020, before the first target year; the original 2019–2023 ACS proposal was removed because those estimates were not published until December 2024.
+- **Neighborhood context.** ACS 2015–2019 tract population density, median household income, and shares of renters, households without a vehicle, transit and walking commuters, residents in poverty, children and residents other than non-Hispanic White alone. Tracts with fewer than 100 residents receive pre-period citywide tract-median replacements for income and rates; their genuine low population density is retained. Missing or invalid context values are also replaced with historical medians, with separate low-population, missing-data and imputation flags. These fixed baseline characteristics were published in December 2020, before the first target year; the 2019–2023 release was published in December 2024, after the target years, and is not used.
 - **Transit-access proxy.** Distance to the nearest SEPTA station and the number of unique mapped station locations within a quarter mile. These do not directly measure pedestrian volumes.
 - **Grouping.** Census tract and planning district (18 districts), available for fixed effects and leave-one-district-out cross-validation.
 
@@ -231,7 +231,7 @@ abl %>%
 
 Dropping two members of the collinear block costs almost nothing (0.8037 to 0.8011), but dropping the cumulative history entirely costs 0.07 AUC: the block carries substantial signal. The full m3 is therefore the **prediction and ranking** model, while individual coefficients are interpreted from m2.
 
-**Poisson as primary: tested and rejected.** A Poisson count model on the same predictors predicts the number of injury crashes instead of the yes/no outcome. Tested as the primary ranker on the same held-out year, it underperforms the logistic m3:
+**Poisson count model as the primary ranker.** A Poisson count model on the same predictors predicts the number of injury crashes instead of the yes/no outcome. Tested as the primary ranker on the same held-out year, it underperforms the logistic m3:
 
 ```{r}
 #| label: tbl-poisson
@@ -267,7 +267,7 @@ oot %>%
 - **Out-of-time (primary).** Trained on 2021–2023, scored on 2024. The production m3 reaches AUC 0.8037, and its top-10% flag captures 47.7% of all segments with an injury crash in 2024 — about 4.8x the yield of untargeted review.
 - **Rolling origin.** Replaying the system as if deployed each year: test 2022 (trained on 2021 only) reaches AUC `r round(roll$auc[1], 4)`; test 2023 (trained on 2021–2022) reaches `r round(roll$auc[2], 4)`; test 2024 (trained on 2021–2023) reaches `r round(roll$auc[3], 4)`. Performance deepens monotonically with training history: the model is useful from its first deployable year and strengthens as data accumulate. In the first fold the cumulative-history features equal the single lag and are dropped; the script logs it.
 - **Leave-district-out.** Eighteen folds, each holding one planning district out of training entirely and scoring its 2024 rows with a model that never saw the district. Pooled m3 AUC `r round(ldo$auc[ldo$model == "m3"], 4)` is within 0.002 of the out-of-time AUC: the model ranks street segments, not memorized districts. In the North Delaware fold `acs_low_population` is constant after the holdout and is dropped for that fold only (logged).
-- **Residual Moran's I.** Residual spatial autocorrelation falls from 0.0281 (m0) to 0.0135 (m3) — roughly halved — because the time-lagged neighbor features carry the spatial dependence rather than a simultaneous SAR term. With nsim = 499 the p-value sits at the Monte-Carlo floor (0.002), so the informative comparison is the trend in magnitude; some residual clustering remains and is noted in the limitations.
+- **Residual Moran's I.** Residual spatial autocorrelation falls from 0.0281 (m0) to 0.0135 (m3) — roughly halved — because the time-lagged neighbor features carry the spatial dependence rather than a simultaneous SAR term. With nsim = 499 the p-value sits at the Monte-Carlo floor (0.002), so the trend in magnitude is the informative comparison. Some residual clustering remains.
 
 **Threshold choice.** The product is a ranking, so the operating threshold is a budget decision, not a convention. At the default 0.5 cut the logistic model is extremely conservative (m0: sensitivity 13.7%, specificity 99.0%; `baseline_results_2024.csv`), which is why capture at program-chosen capacities is the decision metric. The top-10% rule flags 4,126 segments (the percentile flag admits one more than the round k = 4,125 used for the capture metrics) and performs as follows on 2024:
 
@@ -484,14 +484,14 @@ Recommendations:
 
 ### Limitations specific to this section
 
-Activation accumulates over many years, while risk is measured for 2024–2025, so the comparison is cross-sectional. ACS values are 2015–2019 tract estimates attached by segment midpoint, and all segments in a tract share them, so the effective number of neighborhoods in the regression is closer to `r eq_sample$n_tracts` than to `r num(eq_sample$n_segments)` and the p-values overstate precision. The 2025 list is a forecast that cannot yet be checked, and many scores near 1.0 make the order among the very top segments arbitrary. Equity and fairness findings are associations, not evidence of intent or causal effects.
+Activation accumulates over many years, while risk is measured for 2024–2025, so the comparison is cross-sectional. ACS values are 2015–2019 tract estimates attached by segment midpoint, and all segments in a tract share them, so the effective number of neighborhoods in the regression is closer to `r eq_sample$n_tracts` than to `r num(eq_sample$n_segments)` and the p-values overstate precision. The 2025 list is a forecast that cannot yet be checked, and many scores near 1.0 make the order among the very top segments arbitrary. Equity and fairness findings are associations; they do not identify intent or causal effects.
 
 ## Limitations and safeguards
 
-The public status layer does not expose request IDs, submission dates, or status-change dates. Results therefore identify public workflow gaps, not proof that residents never submitted requests. Model rankings should trigger field review, not automatic construction or enforcement.
+The public status layer does not expose request IDs, submission dates, or status-change dates. Results therefore describe gaps in the public workflow record; whether residents submitted requests is not observable in these data. Model rankings should trigger field review, not automatic construction or enforcement.
 
 ## Contributions
 
-- **Frankie** built the data pipeline (`R/00`–`R/03`): the starter-data release, data cleaning, crash-to-segment linkage, the segment-year outcome panel, feature engineering, and the 23-check validation run with the feature dictionary and model specification.
-- **Qiwen** developed and validated the risk models (`R/04`–`R/05`): the m0–m3 logistic progression and collinearity ablation, the Poisson comparison and secondary ordering, out-of-time, rolling-origin and leave-district-out validation, residual Moran's I, and the 2024 and 2025 risk rankings with the review-capacity curve.
+- **Frankie Zheng** built the data pipeline (`R/00`–`R/03`): the starter-data release, data cleaning, crash-to-segment linkage, the segment-year outcome panel, feature engineering, data validation, and the feature dictionary and model specification.
+- **Qiwen Bian** developed and validated the risk models (`R/04`–`R/05`): the m0–m3 logistic progression and collinearity ablation, the Poisson comparison and secondary ordering, out-of-time, rolling-origin and leave-district-out validation, residual Moran's I, and the 2024 and 2025 risk rankings with the review-capacity curve.
 - **Manching Ho** led the policy activation and equity analysis (`R/06`–`R/08`): the activation audit by predicted-risk decile, the spatial policy-gap and eligibility analysis, the ACS-quartile equity regressions, the model-fairness audit, the screening-strategy comparison, and the capacity-tiered priority review list.
