@@ -106,11 +106,11 @@ feature_dictionary <- read_csv(file.path(prep_dir, "feature_dictionary.csv"), sh
 - **Transit-access proxy.** Distance to the nearest SEPTA station and the number of unique mapped station locations within a quarter mile. These do not directly measure pedestrian volumes.
 - **Grouping.** Census tract and planning district (18 districts), available for fixed effects and leave-one-district-out cross-validation.
 
-ACS is a fixed **pre-period** baseline, not a year-specific estimate. Current centerlines, station locations, and the current traffic-calming segment universe remain snapshot inputs; slow change does not establish that they existed in identical form in every historical year. The default historical predictor list excludes current road and station covariates. An expanded analysis may include them only with the explicit limitation that it is a retrospective comparison on today's network, not a reconstruction of real-time historical forecasts.
+ACS is a fixed **pre-period** baseline rather than a year-specific estimate. Current centerlines, station locations and the traffic-calming segment universe are snapshot inputs, so the analysis is a retrospective comparison on today's network. The default historical predictor list accordingly excludes current road and station covariates; an expanded model that includes them states this scope explicitly.
 
-`model_spec.json` lists the permitted baseline predictors, optional snapshot covariates, targets and excluded fields. Do **not** fit `n_inj ~ .`: same-year `n_crash`, `n_ksi`, `n_vru_inj`, `any_inj`, and unknown-severity counts are outcomes or audit measures, not predictors. `audit_` fields are reserved for the 2026 policy audit. `inj_lag2` is missing for 2021 because 2019 crash data are unavailable; the default predictor list omits it, and a model that uses it must start in 2022. The spatial kNN feature includes crashes assigned to the segment itself; only the 500-foot neighbor count excludes them.
+`model_spec.json` lists the permitted baseline predictors, optional snapshot covariates, targets and excluded fields. Same-year `n_crash`, `n_ksi`, `n_vru_inj`, `any_inj` and unknown-severity counts are outcomes or audit measures and are excluded from every model formula, and `audit_` fields are reserved for the 2026 policy audit. `inj_lag2` is missing for 2021 because 2019 crash data are unavailable; the default predictor list omits it, and a model that uses it must start in 2022. The spatial kNN feature includes crashes assigned to the segment itself; only the 500-foot neighbor count excludes them.
 
-Even lagged crashes are a retrospective as-of-year construct: the pinned release does not contain original record-publication dates, so it cannot prove that all prior-year records were available on January 1. Future deployment needs a reporting-lag policy. Use rolling one-year-ahead evaluation: for target 2024, the 2023 outcome can be used as history, without using any 2024 crash feature. Fit any learned preprocessing on training folds only.
+Lagged crash features are a retrospective as-of-year construct: the pinned release carries no record-publication dates, so prior-year records are not guaranteed to have been available on January 1 of the target year. Operational deployment therefore requires a reporting-lag policy. The evaluation protocol is rolling one-year-ahead: for target 2024, the 2023 outcome serves as history and no 2024 crash feature is used; learned preprocessing is fitted on training folds only.
 
 Sources for the ACS time cutoff: [2015–2019 release](https://www.census.gov/newsroom/press-kits/2020/acs-5-year.html) and [2019–2023 release](https://www.census.gov/newsroom/press-releases/2024/embargo-acs-5-year.html).
 
@@ -124,8 +124,8 @@ knitr::kable(feature_dictionary)
 
 `R/03_validate_data.R` checks the panel keys, target counts, lag years, missing values,
 predictor exclusions and dictionary coverage. It independently recalculates distances
-for sampled crash assignments and spatial features. These are data checks; they do not
-replace the team's predictive-model validation.
+for sampled crash assignments and spatial features. These checks cover data integrity;
+predictive performance is evaluated separately in the Validation section.
 
 ```{r}
 #| label: tbl-data-handoff
@@ -143,16 +143,16 @@ knitr::kable(data.frame(
 ))
 ```
 
-The modeling lead should read `model_panel.csv` together with `feature_dictionary.csv`
-and `model_spec.json`. The default list contains candidate predictors, not a prescribed
-model formula. For example, cumulative counts and their yearly means overlap strongly;
-the modeling stage should choose a defensible subset. Complete run logs and validation
-results are saved under `output/`.
+The modeling table is documented in `feature_dictionary.csv`
+and `model_spec.json`. The default list contains candidate predictors rather than a
+prescribed formula: cumulative counts and their yearly means, for example, overlap
+strongly, and the subset actually used is reported in Model development below.
+Complete run logs and validation results are saved under `output/`.
 
 ## Exploratory analysis
 
 ```{r}
-#| label: load-member2
+#| label: load-model-tables
 #| include: false
 m2_dir <- file.path("assignments", "final-project", "output", "member2")
 m2 <- function(f) read_csv(file.path(m2_dir, f), show_col_types = FALSE)
@@ -171,7 +171,7 @@ pct <- function(x, d = 1) paste0(format(round(100 * x, d), nsmall = d), "%")
 num <- function(x) format(x, big.mark = ",")
 ```
 
-All numbers in this and the two following sections are read from the committed result tables in `output/member1/` and `output/member2/`, produced by member 1's pipeline, `R/04_model.R` and `R/05_predict_2025.R`.
+All numbers in this and the two following sections are read from the committed result tables of the data pipeline (`R/01`–`R/03`) and the risk models (`R/04`–`R/05`).
 
 ```{r}
 #| label: tbl-yearly
@@ -212,9 +212,9 @@ oot %>%
   knitr::kable()
 ```
 
-Spatial lags and the own-history block each add roughly +0.07 AUC. ACS context adds only +0.009 once a segment's own history is known — an honest negative result that we keep in the report: at street-segment level, a street's own crash record and its neighbors' say almost everything the census tract adds. It also underwrites the fairness claim in the policy section, because the risk score does not depend materially on neighborhood demographics.
+Spatial lags and the own-history block each add roughly +0.07 AUC. ACS context adds +0.009 once a segment's own history is known: at street-segment level, a street's own crash record and its neighbors' account for nearly everything the census tract contributes. This result also supports the fairness analysis in the policy section, since the risk score does not depend materially on neighborhood demographics.
 
-**Collinearity, by measurement.** The four own-history predictors are highly correlated (0.75–0.91 pairwise). Rather than hide the redundancy, we measured what it costs (`collinearity_ablation_2024.csv`):
+**Collinearity.** The four own-history predictors are highly correlated (0.75–0.91 pairwise), so the cost of the redundancy is measured directly (`collinearity_ablation_2024.csv`):
 
 ```{r}
 #| label: tbl-ablation
@@ -229,9 +229,9 @@ abl %>%
   knitr::kable()
 ```
 
-Dropping two members of the collinear block costs almost nothing (0.8037 to 0.8011), but dropping the cumulative history entirely costs 0.07 AUC: the redundancy carries real signal. The full m3 is therefore kept for **prediction and ranking**, while individual coefficients are interpreted only from m2, and `target ~ .` is never fitted.
+Dropping two members of the collinear block costs almost nothing (0.8037 to 0.8011), but dropping the cumulative history entirely costs 0.07 AUC: the block carries substantial signal. The full m3 is therefore the **prediction and ranking** model, while individual coefficients are interpreted from m2.
 
-**Poisson as primary: tested and rejected.** A Poisson count model on the same predictors predicts the number of injury crashes instead of the yes/no outcome. Tested as the primary ranker on the same held-out year, it loses to the logistic m3:
+**Poisson as primary: tested and rejected.** A Poisson count model on the same predictors predicts the number of injury crashes instead of the yes/no outcome. Tested as the primary ranker on the same held-out year, it underperforms the logistic m3:
 
 ```{r}
 #| label: tbl-poisson
@@ -242,11 +242,11 @@ pois %>%
   knitr::kable()
 ```
 
-The Poisson model is kept only as a **secondary ordering** for the 2025 forward product: logistic scores saturate near 1.0 for the riskiest segments, so the expected-injury count breaks the ties *within* the already-flagged top 10% (`review_order_2025.csv`). Membership in the flagged set is decided by the validated logistic model; the Poisson ordering cannot add or remove segments, so the validation results below are untouched.
+The Poisson model serves as a **secondary ordering** for the 2025 forward product: logistic scores saturate near 1.0 for the riskiest segments, and the expected-injury count sequences reviews *within* the already-flagged top 10% (`review_order_2025.csv`). Membership in the flagged set is decided by the validated logistic model; the Poisson ordering affects review sequence only.
 
-**Leakage discipline.** Every crash-based feature uses only years before the target year. The ACS context is the 2015–2019 release, published December 2020, before any target year. Same-year outcomes, segment IDs and `audit_` fields are excluded from every formula. A simultaneous spatial lag (SAR/SEM) was considered and rejected: it requires neighbors' *same-year* outcomes, which do not exist at prediction time and would leak the answer into the predictors. Spatial dependence is carried instead by the time-lagged neighbor features, and whatever remains is measured in the validation section.
+**Temporal and leakage discipline.** Every crash-based feature uses only years before the target year, and the ACS context is the 2015–2019 release, published December 2020, before any target year. Same-year outcomes, segment IDs and `audit_` fields are excluded from every formula. A simultaneous spatial lag (SAR/SEM) requires neighbors' *same-year* outcomes, which are unavailable at prediction time; spatial dependence is therefore carried by the time-lagged neighbor features, and the remainder is measured in the validation section.
 
-**Forward product.** For the 2025 ranking the final specification is refit on all of 2021–2024, the 2024 outcomes become the 2025 lag features, and the spatial features are recomputed from 2024 crash locations. As a sanity check, the mean predicted 2025 risk (`r round(mean(rank25$risk_2025), 4)`) stays close to the observed 2024 rate (`r round(mean(rank24$any_inj), 4)`), with no missing scores.
+**Forward product.** For the 2025 ranking the final specification is refit on all of 2021–2024, the 2024 outcomes become the 2025 lag features, and the spatial features are recomputed from 2024 crash locations. The mean predicted 2025 risk (`r round(mean(rank25$risk_2025), 4)`) stays close to the observed 2024 rate (`r round(mean(rank24$any_inj), 4)`), with no missing scores.
 
 ## Validation
 
@@ -265,9 +265,9 @@ oot %>%
 ```
 
 - **Out-of-time (primary).** Trained on 2021–2023, scored on 2024. The production m3 reaches AUC 0.8037, and its top-10% flag captures 47.7% of all segments with an injury crash in 2024 — about 4.8x the yield of untargeted review.
-- **Rolling origin.** Replaying the system as if deployed each year: test 2022 (trained on 2021 only) reaches AUC `r round(roll$auc[1], 4)`; test 2023 (trained on 2021–2022) reaches `r round(roll$auc[2], 4)`; test 2024 (trained on 2021–2023) reaches `r round(roll$auc[3], 4)`. Performance deepens monotonically with training history, so the headline result is not an artifact of one lucky test year. In the first fold the cumulative-history features equal the single lag and are dropped; the script logs it.
+- **Rolling origin.** Replaying the system as if deployed each year: test 2022 (trained on 2021 only) reaches AUC `r round(roll$auc[1], 4)`; test 2023 (trained on 2021–2022) reaches `r round(roll$auc[2], 4)`; test 2024 (trained on 2021–2023) reaches `r round(roll$auc[3], 4)`. Performance deepens monotonically with training history: the model is useful from its first deployable year and strengthens as data accumulate. In the first fold the cumulative-history features equal the single lag and are dropped; the script logs it.
 - **Leave-district-out.** Eighteen folds, each holding one planning district out of training entirely and scoring its 2024 rows with a model that never saw the district. Pooled m3 AUC `r round(ldo$auc[ldo$model == "m3"], 4)` is within 0.002 of the out-of-time AUC: the model ranks street segments, not memorized districts. In the North Delaware fold `acs_low_population` is constant after the holdout and is dropped for that fold only (logged).
-- **Residual Moran's I.** Residual spatial autocorrelation falls from 0.0281 (m0) to 0.0135 (m3) — roughly halved — because the time-lagged neighbor features carry the spatial dependence rather than a simultaneous SAR term. With nsim = 499 the p-value sits at the Monte-Carlo floor (0.002), so the correct reading is the magnitude trend; some residual clustering remains and is carried into the limitations.
+- **Residual Moran's I.** Residual spatial autocorrelation falls from 0.0281 (m0) to 0.0135 (m3) — roughly halved — because the time-lagged neighbor features carry the spatial dependence rather than a simultaneous SAR term. With nsim = 499 the p-value sits at the Monte-Carlo floor (0.002), so the informative comparison is the trend in magnitude; some residual clustering remains and is noted in the limitations.
 
 **Threshold choice.** The product is a ranking, so the operating threshold is a budget decision, not a convention. At the default 0.5 cut the logistic model is extremely conservative (m0: sensitivity 13.7%, specificity 99.0%; `baseline_results_2024.csv`), which is why capture at program-chosen capacities is the decision metric. The top-10% rule flags 4,126 segments (the percentile flag admits one more than the round k = 4,125 used for the capture metrics) and performs as follows on 2024:
 
@@ -286,7 +286,7 @@ knitr::kable(data.frame(
 ))
 ```
 
-Sensitivity and specificity trade off exactly where the capacity menu says they should: every flagged segment costs one field review, and the false negatives are precisely the injury-crash streets the ranking did not surface — the same errors the policy section audits by neighborhood.
+Every flagged segment costs one field review, and the false negatives are the injury-crash streets the ranking did not surface — the same errors the policy section audits by neighborhood.
 
 ```{r}
 #| label: tbl-capacity
@@ -299,12 +299,12 @@ cap %>%
   knitr::kable()
 ```
 
-Efficiency decays past roughly 1,000–2,000 reviews, so a program with a small review capacity should not chase the full top 10%: the first 500 reviews work about 8.8 times harder than untargeted review. The 2025 forward scores are model expectations, not validated predictions — 2025 outcomes do not exist yet — and the 2024 ranking above is the validated product.
+Efficiency decays past roughly 1,000–2,000 reviews, so a program with a small review capacity should not chase the full top 10%: the first 500 reviews work about 8.8 times harder than untargeted review. The 2025 scores are model expectations; 2025 outcomes do not yet exist, so the 2024 ranking is the validated product.
 
 ## Policy activation and equity
 
 ```{r}
-#| label: load-member3
+#| label: load-policy-tables
 #| include: false
 library(dplyr)
 library(readr)
@@ -349,7 +349,7 @@ f_inc <- filter(fair, group_var == "Median household income")
 s500  <- filter(strat24, reviewed == 500)
 ```
 
-This section turns member B's risk scores into a policy audit. It uses three time references: **2024** is the held-out test year with observed outcomes, used to check the model and the screening strategies; **2025** is the forward risk ranking, used to set priorities; **2026** is the public traffic-calming status snapshot, used only to describe where segments sit in the workflow. Status groups follow `R/01_clean_data.R`. *Activated or processed* means *In Review*, *Awaiting Petition*, *In Queue*, *Scheduled*, *Complete* or *Not Warranted*; it does not mean that devices were installed. *Eligible, not activated* means *Eligible for review*. Results are produced by `R/06_policy_activation.R`, `R/07_equity_analysis.R` and `R/08_policy_recommendations.R` and read from `output/member3/`.
+This section turns our risk scores into a policy audit. It uses three time references: **2024** is the held-out test year with observed outcomes, used to check the model and the screening strategies; **2025** is the forward risk ranking, used to set priorities; **2026** is the public traffic-calming status snapshot, used only to describe where segments sit in the workflow. Status groups follow `R/01_clean_data.R`. *Activated or processed* means *In Review*, *Awaiting Petition*, *In Queue*, *Scheduled*, *Complete* or *Not Warranted*; it does not mean that devices were installed. *Eligible, not activated* means *Eligible for review*. Results are produced by `R/06_policy_activation.R`, `R/07_equity_analysis.R` and `R/08_policy_recommendations.R`.
 
 ### Policy activation by predicted risk
 
@@ -398,7 +398,7 @@ Candidates cluster in North and Lower North Philadelphia, West and University So
 
 ### Policy equity
 
-Neighborhood context comes from member A's ACS 2015–2019 tract values, joined to each segment's midpoint tract. Following member A's definitions, *median household income* is the tract median in dollars, *renter share* is renter-occupied units as a share of occupied housing units, *no-vehicle households* is households without a vehicle as a share of all households, and *non-white share* is the share of residents other than non-Hispanic White alone. Segments in tracts with imputed ACS values (`r num(41252 - sum(fair_all$n_segments))`) are excluded. Groups are quartiles of segments made with `ntile()`, so each quartile has the same number of segments.
+Neighborhood context comes from the ACS 2015–2019 tract values defined in the Features section, joined to each segment's midpoint tract: *median household income* is the tract median in dollars, *renter share* is renter-occupied units as a share of occupied housing units, *no-vehicle households* is households without a vehicle as a share of all households, and *non-white share* is the share of residents other than non-Hispanic White alone. Segments in tracts with imputed ACS values (`r num(41252 - sum(fair_all$n_segments))`) are excluded. Groups are quartiles of segments made with `ntile()`, so each quartile has the same number of segments.
 
 ```{r}
 #| label: fig-c4
@@ -426,11 +426,11 @@ eq_reg %>%
 
 In E0, each 10-percentile increase in predicted risk multiplies the odds of activation by `r round(eq_reg$odds_ratio[eq_reg$model == "E0: risk only" & eq_reg$term == "risk_decile_units"], 3)`. In E1, holding the other variables constant, each additional $10,000 of tract median income multiplies the odds of activation by `r or_of("med_inc_10k")`, about a `r round(100 * (or_of("med_inc_10k") - 1), 1)`% increase in the odds. For a typical eligible segment, moving income from its 25th to its 75th percentile raises predicted activation from `r pct(eq_prob$p_at_25th[eq_prob$term == "med_inc_10k"])` to `r pct(eq_prob$p_at_75th[eq_prob$term == "med_inc_10k"])`, a change similar in size to moving predicted risk across the same range (`r round(eq_prob$change_pp[eq_prob$term == "risk_decile_units"], 1)` points). Renter share and vehicle access show no association once income is included. Non-white share has a small positive odds ratio (`r or_of("nonwhite_10")`) only after income is controlled.
 
-Because member B's risk score already contains ACS predictors, E1 asks whether neighborhood context still matters *beyond* modeled risk. The income pattern appears in both the descriptive comparison and the model, and it is consistent with a request-driven process in which higher-income areas move more eligible streets into the pipeline.
+Because the risk score already contains ACS predictors, E1 asks whether neighborhood context still matters *beyond* modeled risk. The income pattern appears in both the descriptive comparison and the model, and it is consistent with a request-driven process in which higher-income areas move more eligible streets into the pipeline.
 
 ### Model fairness
 
-This part audits member B's m3 model, not the city's program. On the 2024 held-out year we flag the citywide top 10% of predicted risk (one rule for all groups) and compare errors by neighborhood quartile. The **false negative rate (FNR)** is the share of segments with an injury crash that were not flagged; the **false positive rate (FPR)** is the share of segments without a recorded injury crash that were flagged. The audit uses the `r num(fair_all$n_segments)` segments with non-imputed ACS data (overall TPR `r pct(fair_all$tpr)`, FNR `r pct(fair_all$fnr)`).
+This part audits our m3 model, not the city's program. On the 2024 held-out year we flag the citywide top 10% of predicted risk (one rule for all groups) and compare errors by neighborhood quartile. The **false negative rate (FNR)** is the share of segments with an injury crash that were not flagged; the **false positive rate (FPR)** is the share of segments without a recorded injury crash that were flagged. The audit uses the `r num(fair_all$n_segments)` segments with non-imputed ACS data (overall TPR `r pct(fair_all$tpr)`, FNR `r pct(fair_all$fnr)`).
 
 ```{r}
 #| label: fig-c5
@@ -492,4 +492,6 @@ The public status layer does not expose request IDs, submission dates, or status
 
 ## Contributions
 
-Frankie: data pipeline — the starter-data release, data cleaning, crash-to-segment linkage, outcome panel construction, feature engineering and data handoff, together with the 23-check validation run, the feature dictionary and the model specification (`R/00`–`R/03`, `output/member1/`). Qiwen: risk modeling and validation — the naive and m0–m3 logistic progression with the collinearity ablation, the Poisson primary test and secondary ordering, out-of-time, rolling-origin and leave-district-out validation, residual Moran's I, the 2024 and 2025 risk rankings with the review-capacity curve, and the activation premise check (`R/04`–`R/05`, `output/member2/`). Manching Ho: policy activation and equity analysis — the activation-rate audit by predicted-risk decile, the high-risk candidate and threshold comparisons, the spatial policy-gap analysis by planning district, the high-risk road-class and eligibility analysis, the ACS-quartile equity analysis with the E0/E1 activation regressions, the model-fairness audit by income, renter share and race/ethnicity (error rates across thresholds, calibration by income), the Strategy A/B screening comparison, and the capacity-tiered priority review list; author of the policy activation and equity section of this report (`R/06`–`R/08`, `output/member3/`).
+- **Frankie** built the data pipeline (`R/00`–`R/03`): the starter-data release, data cleaning, crash-to-segment linkage, the segment-year outcome panel, feature engineering, and the 23-check validation run with the feature dictionary and model specification.
+- **Qiwen** developed and validated the risk models (`R/04`–`R/05`): the m0–m3 logistic progression and collinearity ablation, the Poisson comparison and secondary ordering, out-of-time, rolling-origin and leave-district-out validation, residual Moran's I, and the 2024 and 2025 risk rankings with the review-capacity curve.
+- **Manching Ho** led the policy activation and equity analysis (`R/06`–`R/08`): the activation audit by predicted-risk decile, the spatial policy-gap and eligibility analysis, the ACS-quartile equity regressions, the model-fairness audit, the screening-strategy comparison, and the capacity-tiered priority review list.
