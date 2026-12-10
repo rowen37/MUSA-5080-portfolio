@@ -15,7 +15,7 @@ This shared project predicts future injury-crash risk at the street-segment leve
 - `R/03_validate_data.R`: checks counts, panel keys, lag dates and predictor roles, then independently verifies sampled crash assignments and spatial features.
 - `R/04_model.R`: fits the naive baseline and the m0–m3 logistic progression, out-of-time / rolling-origin / leave-district-out validation, residual Moran's I, the Poisson-as-primary test, and writes the 2024 risk ranking and review-capacity curve to `output/member2/`. Requires `pROC`, `spdep` and `purrr`.
 - `R/05_predict_2025.R`: refits on 2021–2024, rolls lag features forward, recomputes the spatial features from 2024 crash locations, and writes the 2025 forward ranking with the Poisson secondary ordering. Requires `FNN` and `purrr`.
-- `R/06_policy_activation.R`–`R/08_policy_recommendations.R`: policy activation audit, equity and model-fairness analysis, and the prioritized review list (`output/member3/`).
+- `R/06_policy_activation.R`–`R/08_policy_recommendations.R`: policy activation audit, equity and model-fairness analysis, and the prioritized review list (`output/member3/`). The full Member C report is `member3_section.qmd`; `output/member3/Member3.md` summarizes it.
 - `output/member1/`, `output/member2/`, `output/member3/`: per-member run reports, results and logs.
 - `data/README.md`: data instructions; large files are not committed.
 
