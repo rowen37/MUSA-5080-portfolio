@@ -82,4 +82,28 @@ menu <- map_dfr(c(250, 500, 1000, 2000, 4125), function(k) {
 })
 menu
 
+## Secondary ordering: expected injury counts within the flagged set
+fit_pois_2025 <- glm(n_inj ~ inj_lag1 + crash_lag1 + ksi_lag1 + vru_inj_lag1 +
+                       inj_prior_sum + inj_prior_mean + nbr_inj_500ft_lag1 +
+                       knn_inj_dist_lag1 + pop_density_sqmi + med_inc + pct_renter +
+                       pct_no_vehicle + pct_transit_walk + pct_poverty + pct_under18 +
+                       pct_nonwhite + acs_imputed + acs_low_population,
+                     family = poisson, data = panel)
+
+next_year <- next_year %>%
+  mutate(expected_injuries_2025 = predict(fit_pois_2025, ., type = "response"))
+
+ranking_2025 <- ranking_2025 %>%
+  left_join(next_year %>% select(SEG_ID, expected_injuries_2025), by = "SEG_ID") %>%
+  mutate(top10pct = pctile_2025 > 0.90)
+
+review_order <- ranking_2025 %>%
+  filter(top10pct) %>%
+  arrange(desc(expected_injuries_2025))
+
+review_order %>% slice_head(n = 10) %>%
+  select(Hundred_Block, risk_2025, expected_injuries_2025, audit_status_group)
+
+sum(review_order$expected_injuries_2025)
+
 write_csv(ranking_2025, "assignments/final-project/output/member2/risk_ranking_2025.csv")

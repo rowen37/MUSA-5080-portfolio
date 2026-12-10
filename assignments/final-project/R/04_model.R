@@ -75,6 +75,24 @@ oot_compare <- bind_rows(
 )
 oot_compare
 
+## Collinearity Check
+print(round(cor(train[, c("inj_lag1", "crash_lag1",
+                          "inj_prior_sum", "inj_prior_mean")]), 3))
+
+history_variants <- list(
+  m3_full  = preds_m3,
+  keep_sum = setdiff(preds_m3, c("crash_lag1", "inj_prior_mean")),
+  lean     = setdiff(preds_m3, c("crash_lag1", "inj_prior_sum", "inj_prior_mean"))
+)
+history_compare <- map_dfr(names(history_variants), function(v) {
+  fit <- glm(paste0("any_inj ~ ", paste0(history_variants[[v]], collapse = " + ")),
+             family = binomial, data = train)
+  score_model(test %>% mutate(pred = predict(fit, test, type = "response")) %>%
+                select(any_inj, pred), v)
+})
+history_compare
+
+
 ## Spatial Cross-Validation
 districts <- unique(panel$planning_district)
 
@@ -188,3 +206,26 @@ gain_table <- map_dfr(c(100, 250, 500, 1000, 2000, 4125, 8250, 10313, 20626), fu
   mutate(marginal = capture - lag(capture))
 
 write_csv(gain_table, "assignments/final-project/output/member2/review_capacity_curve.csv")
+
+
+## Rolling Validation
+fit_rolling <- function(vars, test_year) {
+  fold_train <- filter(panel, year < test_year)
+  fold_test  <- filter(panel, year == test_year)
+  kept <- c()
+  for (v in vars) {
+    dup <- any(sapply(kept, function(kv) all(fold_train[[v]] == fold_train[[kv]])))
+    if (!dup) kept <- c(kept, v)
+  }
+  if (length(kept) < length(vars))
+    cat("  fold", test_year, ": dropped", paste0(setdiff(vars, kept), collapse = ", "), "\n")
+  fit <- glm(paste0("any_inj ~ ", paste0(kept, collapse = " + ")),
+             family = binomial, data = fold_train)
+  fold_test %>% mutate(pred = predict(fit, fold_test, type = "response"))
+}
+
+rolling_compare <- map_dfr(list(2022, 2023, 2024), function(ty) {
+  scored <- fit_rolling(preds_m3, ty)
+  score_model(scored %>% select(any_inj, pred), paste0("train<", ty))
+})
+rolling_compare
