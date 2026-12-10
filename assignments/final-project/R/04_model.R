@@ -153,7 +153,7 @@ coords <- st_coordinates(st_point_on_surface(st_geometry(segs_resid)))
 lw <- nb2listw(knn2nb(knearneigh(coords, k = 8)), style = "W")
 set.seed(5080)
 
-bind_rows(
+moran_compare <- bind_rows(
   data.frame(model = "m0", moran_I = unname(moran.mc(segs_resid$resid_m0, lw, nsim = 499)$statistic),
              p_value = moran.mc(segs_resid$resid_m0, lw, nsim = 499)$p.value),
   data.frame(model = "m1", moran_I = unname(moran.mc(segs_resid$resid_m1, lw, nsim = 499)$statistic),
@@ -163,6 +163,8 @@ bind_rows(
   data.frame(model = "m3", moran_I = unname(moran.mc(segs_resid$resid_m3, lw, nsim = 499)$statistic),
              p_value = moran.mc(segs_resid$resid_m3, lw, nsim = 499)$p.value)
 )
+moran_compare
+write_csv(moran_compare, "assignments/final-project/output/member2/moran_residual_2024.csv")
 
 ## Risk Ranking
 segs_attr <- st_drop_geometry(segs) %>% select(SEG_ID, Hundred_Block, status_raw)

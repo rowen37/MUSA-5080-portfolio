@@ -83,5 +83,7 @@ quarto render assignments/final-project/index.qmd --to html
 `output/logs/` contains the actual run logs. Generated raw, external and derived data stay
 outside Git history according to the existing `.gitignore`; share the data handoff ZIP
 with the modeling lead or attach it to an appropriate data release. The code update ZIP
-contains source files and small logs only. No model has been trained by these two processing
-scripts; the team's modeling, validation and policy sections remain to be completed.
+contains source files and small logs only. Data processing (member 1) and modeling
+(member 2) are complete; see `output/member1/` and `output/member2/` for run
+reports and results. The shared report's equity analysis and final policy
+sections are still in progress.

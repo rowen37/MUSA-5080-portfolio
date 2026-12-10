@@ -1,5 +1,5 @@
-"model","moran_I","p_value","interpretation"
-"m0",0.0276189267268037,9.08048488250189e-34,"residual autocorrelation remains"
-"m1",0.0233098349042173,1.54397581418115e-24,"residual autocorrelation remains"
-"m2",0.0210280654120433,2.84994722787545e-20,"residual autocorrelation remains"
-"m3",0.0130855701598495,9.22755552056113e-09,"residual autocorrelation remains"
+model,moran_I,p_value
+m0,0.028109398584006767,0.002
+m1,0.023525320867066803,0.002
+m2,0.021385774172956996,0.002
+m3,0.013464967570251694,0.002

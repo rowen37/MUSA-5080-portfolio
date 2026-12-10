@@ -19,6 +19,9 @@ Topics covered so far include:
 - Regression, cross-validation, feature engineering, and residual diagnostics
 - Moran's I, LISA, and spatial patterns in model error
 - Fairness, data leakage, and responsible use of predictive models
+- Final-project predictive risk modeling: crash-risk ranking of Philadelphia
+  street segments against the traffic-calming workflow (logistic and Poisson
+  models, out-of-time, rolling-origin and leave-district-out validation)
 
 ## Repository structure
 
@@ -27,6 +30,8 @@ index.qmd          Portfolio homepage
 about.qmd          Background and contact information
 weekly-notes/      Weekly course notes
 assignments/       Course assignments and supporting data
+assignments/final-project/  Team final project: data pipeline, models and
+                   member run reports (see its README and output/)
 practice/          In-class practice files
 _quarto.yml        Quarto website configuration
 docs/              Rendered website published with GitHub Pages
