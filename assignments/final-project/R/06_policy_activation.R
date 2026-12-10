@@ -311,8 +311,8 @@ fig_c2 <- ggplot() +
   # the 2025 candidates: thick and drawn last
   geom_sf(data = filter(map_data, map_class == "High risk, eligible, not activated"),
           aes(color = map_class), linewidth = 0.9) +
-  geom_sf_label(data = district_labels, aes(label = planning_district),
-                label.size = 0, alpha = 0.8, size = 3, color = "grey15") +
+  geom_sf_text(data = district_labels, aes(label = planning_district),
+               size = 3, color = "grey20", fontface = "bold") +
   scale_color_manual(values = c("High risk, ineligible" = "grey65",
                                 "High risk, activated or processed" = "#7fa7c9",
                                 "High risk, eligible, not activated" = "#d1495b"),

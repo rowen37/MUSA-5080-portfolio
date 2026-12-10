@@ -41,8 +41,8 @@ Awaiting Petition, In Queue, Scheduled, Complete, Not Warranted; *eligible_not_a
 - `audit_status_group` is identical in the two ranking files and the segment layer.
 - ACS values do not vary across target years for any segment; 2024 `any_inj` in the
   panel matches `risk_ranking_2024.csv` for all 41,252 segments.
-- 841 segments are in tracts with imputed ACS values and are excluded from equity and
-  fairness groups (40,411 segments remain; 21,638 in the regression sample).
+- 840 segments are in tracts with imputed ACS values and are excluded from equity and
+  fairness groups (40,412 segments remain; 21,641 in the regression sample).
 - Reproduced member B's counts exactly: 2024 top 10% = 4,126 segments, 861 eligible-not-activated,
   958 activated, 2,288 ineligible, 12 missing, 7 potentially eligible.
 - `R/01_clean_data.R` was re-run on the pinned release; `cleaning_log.csv` matched member A's,
@@ -70,17 +70,17 @@ Awaiting Petition, In Queue, Scheduled, Complete, Not Warranted; *eligible_not_a
 3. **Districts.** North (147) and Lower North (138) hold 34.1% of candidates. Lower South has the
    highest unactivated share (4/5) but only five segments. Among districts with 30+ eligible-or-activated
    high-risk segments, the share is highest in Lower Southwest (41/61), South (39/66) and Lower North
-   (138/235); lowest in Upper Far Northeast (6/36) and Lower Northwest (3/18).
+   (138/235); lowest in Upper Far Northeast (6/36) and Upper Northwest (18/70).
 4. **Policy equity.** Among top-10% segments, activation generally increases with income
-   (46.9%, 46.8%, 62.0%, 72.2% from lowest to highest quartile). In E1 (21,638 segments in 374 tracts),
+   (46.8%, 46.8%, 62.6%, 71.7% from lowest to highest quartile). In E1 (21,641 segments in 374 tracts),
    +$10,000 median income → odds ratio 1.101, controlling for risk; at typical values, income at its
    25th vs 75th percentile gives 36.5% vs 44.0% predicted activation. Renter share and vehicle access
-   show no association; non-white share OR 1.024 (interpret with caution, r = -0.75 with income).
+   show no association; non-white share OR 1.023 (interpret with caution, r = -0.75 with income).
    Segments share tract ACS values, so p-values overstate certainty.
-5. **Model fairness (2024, top-10% flag, 40,411 segments with non-imputed ACS).** Overall TPR 47.0%,
+5. **Model fairness (2024, top-10% flag, 40,412 segments with non-imputed ACS).** Overall TPR 47.0%,
    FNR 53.0%, FPR 6.7% (member B's 47.7% capture uses all 41,252 segments; the gap is the sample). FNR rises from 46.6% (lowest
-   income) to 61.3% (highest); FPR falls from 9.8% to 3.4%. Same pattern by non-white and renter
-   share; holds at 5% and 20% thresholds. Base rates differ (9.1% vs 5.1%), which is important context.
+   income) to 61.0% (highest); FPR falls from 9.8% to 3.4%. Same pattern by non-white and renter
+   share; holds at 5% and 20% thresholds. Base rates differ (9.1% vs 5.0%), which is important context.
 6. **Strategy (retrospective simulation: 2024 outcomes + 2026 status).** At capacity 500, the
    eligible-first list (Strategy B) contains 188 eligible segments with a 2024 injury crash; the citywide
    top 500 (Strategy A) contains only 77 eligible segments, 46 of them with a crash; random ≈ 28.
@@ -113,27 +113,25 @@ source("assignments/final-project/R/08_policy_recommendations.R")
 ```
 
 Packages: `readr`, `dplyr`, `tidyr`, `ggplot2`, `sf`, `purrr`, `scales`. Run time is under one
-minute. Scripts were executed end-to-end with R 4.3.3 on 10 December 2026. Console logs are in
+minute. Scripts were executed end-to-end with R 4.6.1 on 10 December 2026. Console logs are in
 `logs/06_policy_activation.log`, `logs/07_equity_analysis.log`, `logs/08_policy_recommendations.log`;
 `logs/session_info.txt` records `sessionInfo()`, and `logs/input_manifest.csv` records the size and
 MD5 checksum of each input file.
 
-## Handoff notes for Member D
+## Notes for the team (Members A and B)
 
-- The Member C report section is already in `index.qmd` under *Policy activation and equity*
+- The Member C report section is in `index.qmd` under *Policy activation and equity*
   (a copy is `member3_section.qmd`). Every number in it is read from the CSVs above.
-  The section was knitted successfully with `knitr::knit()`. A full Quarto render of `index.qmd` was
-  not run in this environment (no Quarto, and member A's `segment_features.gpkg`, `feature_dictionary.csv`
-  and `model_spec.json` were not available); it must be checked on a machine with the full data.
-- Script numbering: member B's `Member2.md` mentions folding forward scoring into `R/06_*.R`;
-  if B adds a file with that number, rename Member C scripts to 07–09.
+  The full `index.qmd` was rendered with Quarto after the final run of scripts 06–08.
+- Input versions: the final run uses member B's current `risk_ranking_2024.csv` and
+  `risk_ranking_2025.csv` on `main`. The 2025 file's MD5 changed after member B added two
+  columns (`expected_injuries_2025`, `top10pct`) in commit `76ebc17`; `risk_2025` and
+  `pctile_2025` are identical for all 41,252 segments, and Member C scripts do not use the new
+  columns. `logs/input_manifest.csv` records the checksums of the files actually used.
 - Inconsistencies found in the repository (not changed by Member C):
-  `Member2.md` refers to `R/04_model_baseline.R`, `R/05_model_expanded.R` and `logs/`, but the
-  repository contains `R/04_model.R` and `R/05_predict_2025.R`; in `R/04_model.R`,
-  `history_variants` uses `preds_m3` before it is defined, so the script stops if run top to bottom.
-  `output/risk_ranking_2024.csv` duplicates `output/member2/risk_ranking_2024.csv`.
   `README.md` points to `output/validation_checks.csv` and `output/RUN_SUMMARY.md`, which are in
-  `output/member1/` or absent. `division-of-work.md` says it must not be committed but is in the repository.
+  `output/member1/` or absent. `division-of-work.md` says it must not be committed but is in the
+  repository, and it still lists a fourth member although the team has three.
 
 ## Limitations
 

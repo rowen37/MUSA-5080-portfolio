@@ -226,7 +226,7 @@ A segment is a **candidate** when it is in the citywide top 10% of 2025 predicte
 #| label: tbl-c-thresholds
 #| tbl-cap: "High-risk segments by workflow status at three risk thresholds"
 thresholds %>%
-  transmute(`Risk year` = risk_year, Threshold = threshold, `High-risk segments` = n_high_risk,
+  transmute(`Risk year` = as.character(risk_year), Threshold = threshold, `High-risk segments` = n_high_risk,
             `Eligible, not activated` = n_eligible_not_activated, Activated = n_activated,
             Ineligible = n_ineligible,
             `Unactivated share of eligible-or-activated` = pct(pct_unactivated_of_high_risk_determined)) %>%
@@ -275,7 +275,7 @@ labels <- c("(Intercept)" = "Intercept",
 eq_reg %>%
   filter(term != "(Intercept)") %>%
   transmute(Model = model, Term = labels[term], `Odds ratio` = round(odds_ratio, 3),
-            `p-value` = signif(p_value, 2)) %>%
+            `p-value` = ifelse(p_value < 0.001, "< 0.001", format(round(p_value, 3), nsmall = 3))) %>%
   knitr::kable()
 ```
 
