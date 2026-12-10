@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="MUSA 5080 Final Project Team">
+
+<title>Beyond Requests – Qiwen Bian - MUSA 5080 Portfolio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Portfolio</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../weekly-notes/index.html"> 
+<span class="menu-text">Weekly Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments/index.html"> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rowen37/MUSA-5080-portfolio"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive summary</a></li>
+  <li><a href="#decision-and-product" id="toc-decision-and-product" class="nav-link" data-scroll-target="#decision-and-product">Decision and product</a></li>
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research questions</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#outcome-and-unit-of-analysis" id="toc-outcome-and-unit-of-analysis" class="nav-link" data-scroll-target="#outcome-and-unit-of-analysis">Outcome and unit of analysis</a></li>
+  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation">Data preparation</a>
+  <ul class="collapse">
+  <li><a href="#features" id="toc-features" class="nav-link" data-scroll-target="#features">Features</a></li>
+  <li><a href="#data-validation-and-handoff" id="toc-data-validation-and-handoff" class="nav-link" data-scroll-target="#data-validation-and-handoff">Data validation and handoff</a></li>
+  </ul></li>
+  <li><a href="#exploratory-analysis" id="toc-exploratory-analysis" class="nav-link" data-scroll-target="#exploratory-analysis">Exploratory analysis</a></li>
+  <li><a href="#model-development" id="toc-model-development" class="nav-link" data-scroll-target="#model-development">Model development</a></li>
+  <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">Validation</a></li>
+  <li><a href="#policy-activation-and-equity" id="toc-policy-activation-and-equity" class="nav-link" data-scroll-target="#policy-activation-and-equity">Policy activation and equity</a>
+  <ul class="collapse">
+  <li><a href="#policy-activation-by-predicted-risk" id="toc-policy-activation-by-predicted-risk" class="nav-link" data-scroll-target="#policy-activation-by-predicted-risk">Policy activation by predicted risk</a></li>
+  <li><a href="#high-risk-unactivated-streets" id="toc-high-risk-unactivated-streets" class="nav-link" data-scroll-target="#high-risk-unactivated-streets">High-risk unactivated streets</a></li>
+  <li><a href="#spatial-policy-gaps" id="toc-spatial-policy-gaps" class="nav-link" data-scroll-target="#spatial-policy-gaps">Spatial policy gaps</a></li>
+  <li><a href="#policy-equity" id="toc-policy-equity" class="nav-link" data-scroll-target="#policy-equity">Policy equity</a></li>
+  <li><a href="#model-fairness" id="toc-model-fairness" class="nav-link" data-scroll-target="#model-fairness">Model fairness</a></li>
+  <li><a href="#policy-prioritization-and-recommendations" id="toc-policy-prioritization-and-recommendations" class="nav-link" data-scroll-target="#policy-prioritization-and-recommendations">Policy prioritization and recommendations</a></li>
+  <li><a href="#limitations-specific-to-this-section" id="toc-limitations-specific-to-this-section" class="nav-link" data-scroll-target="#limitations-specific-to-this-section">Limitations specific to this section</a></li>
+  </ul></li>
+  <li><a href="#limitations-and-safeguards" id="toc-limitations-and-safeguards" class="nav-link" data-scroll-target="#limitations-and-safeguards">Limitations and safeguards</a></li>
+  <li><a href="#contributions" id="toc-contributions" class="nav-link" data-scroll-target="#contributions">Contributions</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Beyond Requests</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<p class="subtitle lead">Predicting high-risk, traffic-calming-eligible streets outside Philadelphia’s public project pipeline</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>MUSA 5080 Final Project Team </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="executive-summary" class="level2">
+<h2 class="anchored" data-anchor-id="executive-summary">Executive summary</h2>
+<p>Philadelphia’s Traffic Calming Program publicly identifies which street segments are eligible and which have entered review, petition, scheduling, or construction stages. This project adds a proactive layer: predict future injury-crash risk, then identify officially eligible segments that remain unactivated in the public workflow snapshot.</p>
+</section>
+<section id="decision-and-product" class="level2">
+<h2 class="anchored" data-anchor-id="decision-and-product">Decision and product</h2>
+<p>The decision is which eligible street segments should receive proactive safety review in addition to the existing request-driven pipeline. The proposed product is a ranked list of high-risk, eligible segments for field review during each program cycle.</p>
+</section>
+<section id="research-questions" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions">Research questions</h2>
+<ol type="1">
+<li>Which eligible street segments face the highest future injury-crash risk?</li>
+<li>Which high-risk segments remain <code>Eligible for review</code> rather than appearing in an activated or completed workflow state?</li>
+<li>After accounting for predicted risk, are activation gaps associated with neighborhood income, renter share, vehicle access, age, or race and ethnicity?</li>
+<li>Where does the crash-risk model underpredict, and are its errors distributed equitably?</li>
+</ol>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>The pinned starter-data release contains:</p>
+<ul>
+<li>Philadelphia crash records for 2020-2024.</li>
+<li>Traffic-calming workflow status in 41,444 source records (including repeated segment IDs).</li>
+<li>Traffic-calming device locations.</li>
+<li>A status-count verification table.</li>
+</ul>
+<p>Additional model features are derived from historical ACS and public location or street-network data.</p>
+</section>
+<section id="outcome-and-unit-of-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="outcome-and-unit-of-analysis">Outcome and unit of analysis</h2>
+<p>The intended unit is the street segment-year. Candidate outcomes are the next-year injury-crash count (Poisson regression) and whether at least one injury crash occurs in the next year (logistic regression).</p>
+</section>
+<section id="data-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="data-preparation">Data preparation</h2>
+<p>All cleaning is done by <code>R/01_clean_data.R</code>, which reads the pinned starter-data release and writes cleaned layers, outcome counts and an exclusion log to <code>data/derived/</code>. Every number below is read from those files.</p>
+<p><strong>Street segments.</strong> The traffic-calming status layer has 41,444 records but only 41252 distinct <code>SEG_ID</code>s. Each repeated <code>SEG_ID</code> appears twice with the same geometry and block label, and 178 of them carry two different statuses, such as <em>Awaiting Petition</em> and <em>Not Warranted</em>. Every such pair falls within the activated group, so we keep one row per segment, store both statuses in <code>status_raw</code>, and flag the conflict. Statuses are grouped as <code>eligible_not_activated</code> (<em>Eligible for review</em>), <code>activated</code> (<em>In Review</em>, <em>Awaiting Petition</em>, <em>In Queue</em>, <em>Scheduled</em>, <em>Complete</em>, <em>Not Warranted</em>), <code>potentially_eligible</code>, <code>ineligible</code> and <code>missing</code>. Segments are projected to Pennsylvania State Plane South (EPSG:2272, feet) for all distance calculations.</p>
+<p><strong>Crashes.</strong> The crash file has 36,303 records with unique crash record numbers and coordinates for every record. We apply three rules in order:</p>
+<ol type="1">
+<li>Keep crashes PennDOT codes to Philadelphia County (<code>county == 67</code>). This removes 849 crashes coded to neighboring counties.</li>
+<li>Remove crashes whose first harmful event was outside the trafficway (<code>relation_to_road == 5</code>, private property): 1040 records. A street-segment product cannot act on them.</li>
+<li>Assign each crash to the nearest street segment within 75 feet. 87 crashes have no segment that close, including one record placed at the default coordinate (-74, 39).</li>
+</ol>
+<p>When the nearest segments are tied within one foot, usually the legs of an intersection, the crash goes to the segment with the smallest <code>SEG_ID</code> so the assignment is reproducible. 3881 crashes (11.3%) were tied; <code>n_tied_segments</code> keeps this information for sensitivity checks. <code>snap_dist_ft</code> is the distance to the selected segment; <code>nearest_dist_ft</code> separately records the closest candidate distance.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(cleaning_log, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-cleaning-log" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cleaning-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Records removed at each cleaning step
+</figcaption>
+<div aria-describedby="tbl-cleaning-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 21%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 7%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">dataset</th>
+<th style="text-align: left;">step</th>
+<th style="text-align: right;">n_in</th>
+<th style="text-align: right;">n_out</th>
+<th style="text-align: right;">n_removed</th>
+<th style="text-align: left;">rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">segments</td>
+<td style="text-align: left;">one row per SEG_ID</td>
+<td style="text-align: right;">41,444</td>
+<td style="text-align: right;">41,252</td>
+<td style="text-align: right;">192</td>
+<td style="text-align: left;">Duplicate SEG_ID records merged; statuses kept in status_raw</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">crashes</td>
+<td style="text-align: left;">Philadelphia County only</td>
+<td style="text-align: right;">36,303</td>
+<td style="text-align: right;">35,454</td>
+<td style="text-align: right;">849</td>
+<td style="text-align: left;">county == 67; drops crashes coded to Montgomery, Delaware and Bucks</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">crashes</td>
+<td style="text-align: left;">on the trafficway</td>
+<td style="text-align: right;">35,454</td>
+<td style="text-align: right;">34,414</td>
+<td style="text-align: right;">1,040</td>
+<td style="text-align: left;">relation_to_road != 5 (outside trafficway)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">crashes</td>
+<td style="text-align: left;">matched to a street segment</td>
+<td style="text-align: right;">34,414</td>
+<td style="text-align: right;">34,327</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: left;">selected segment within 75 ft; unmatched records excluded</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">devices</td>
+<td style="text-align: left;">mapped, not planned</td>
+<td style="text-align: right;">1,925</td>
+<td style="text-align: right;">1,924</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">empty geometry and TYPE == PLANNED removed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">devices</td>
+<td style="text-align: left;">matched to a street segment</td>
+<td style="text-align: right;">1,924</td>
+<td style="text-align: right;">1,922</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">nearest segment within 50 ft</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Outcome definitions.</strong> An injury crash is one PennDOT flags <code>injury_or_fatal</code>: at least one death or injury of any severity, including injuries of unknown severity (<code>max_severity_level</code> 8). Crashes whose highest severity is entirely unknown (level 9, 7.5% of kept crashes) are not counted as injury crashes, so the injury outcome is a lower bound. We use injury crashes rather than all crashes because property-damage-only crashes are reportable in Pennsylvania only when a vehicle is towed, so many are never recorded. Killed-or-seriously-injured (KSI) and vulnerable-road-user injury crashes are kept as secondary outcomes.</p>
+<p><strong>Segment-year panel.</strong> <code>segment_year_outcomes.csv</code> has one row for every segment and year from 2020 to 2024 (206,260 rows), with zeros where no retained, recorded crash was assigned to that segment-year; zero does not prove that no incident occurred. It holds counts of all crashes, injury crashes, KSI crashes, vulnerable-road-user injury crashes, pedestrian crashes and bicycle crashes. 91.6% of segment-years have no injury crash.</p>
+<p><strong>Snapshot-only fields.</strong> The workflow status and the 1922 mapped traffic-calming devices describe the 2026 snapshot and have no dates. They are used only for the policy audit, never as predictors of 2020–2024 crashes.</p>
+<section id="features" class="level3">
+<h3 class="anchored" data-anchor-id="features">Features</h3>
+<p><code>R/02_build_features.R</code> turns the segment-year counts into the modeling table <code>model_panel.csv</code>: one row per segment and target year from 2021 to 2024 (165,008 rows). 2020 serves only as the first lag year. Every crash-based feature for year <em>t</em> uses crashes from earlier years, so no information from the year being predicted enters the predictors.</p>
+<ul>
+<li><strong>Temporal lags.</strong> The segment’s own injury crashes one and two years earlier, its all-crash, KSI and vulnerable-road-user injury counts in the previous year, and its total and yearly mean of injury crashes since 2020.</li>
+<li><strong>Spatial lags.</strong> Injury crashes within 500 feet of the segment in the previous year, excluding the segment’s own, and the mean distance from the segment midpoint to the three nearest injury crashes in the previous year.</li>
+<li><strong>Street design.</strong> Street class, travel direction and state responsibility from the city’s street centerline (joined by <code>SEG_ID</code>), segment length, and the number of segment ends that are intersections of three or more drivable streets.</li>
+<li><strong>Neighborhood context.</strong> ACS 2015–2019 tract population density, median household income, and shares of renters, households without a vehicle, transit and walking commuters, residents in poverty, children and residents other than non-Hispanic White alone. Tracts with fewer than 100 residents receive pre-period citywide tract-median replacements for income and rates; their genuine low population density is retained. Missing or invalid context values are also replaced with historical medians, with separate low-population, missing-data and imputation flags. These fixed baseline characteristics were published in December 2020, before the first target year; the original 2019–2023 ACS proposal was removed because those estimates were not published until December 2024.</li>
+<li><strong>Transit-access proxy.</strong> Distance to the nearest SEPTA station and the number of unique mapped station locations within a quarter mile. These do not directly measure pedestrian volumes.</li>
+<li><strong>Grouping.</strong> Census tract and planning district (18 districts), available for fixed effects and leave-one-district-out cross-validation.</li>
+</ul>
+<p>ACS is a fixed <strong>pre-period</strong> baseline, not a year-specific estimate. Current centerlines, station locations, and the current traffic-calming segment universe remain snapshot inputs; slow change does not establish that they existed in identical form in every historical year. The default historical predictor list excludes current road and station covariates. An expanded analysis may include them only with the explicit limitation that it is a retrospective comparison on today’s network, not a reconstruction of real-time historical forecasts.</p>
+<p><code>model_spec.json</code> lists the permitted baseline predictors, optional snapshot covariates, targets and excluded fields. Do <strong>not</strong> fit <code>n_inj ~ .</code>: same-year <code>n_crash</code>, <code>n_ksi</code>, <code>n_vru_inj</code>, <code>any_inj</code>, and unknown-severity counts are outcomes or audit measures, not predictors. <code>audit_</code> fields are reserved for the 2026 policy audit. <code>inj_lag2</code> is missing for 2021 because 2019 crash data are unavailable; the default predictor list omits it, and a model that uses it must start in 2022. The spatial kNN feature includes crashes assigned to the segment itself; only the 500-foot neighbor count excludes them.</p>
+<p>Even lagged crashes are a retrospective as-of-year construct: the pinned release does not contain original record-publication dates, so it cannot prove that all prior-year records were available on January 1. Future deployment needs a reporting-lag policy. Use rolling one-year-ahead evaluation: for target 2024, the 2023 outcome can be used as history, without using any 2024 crash feature. Fit any learned preprocessing on training folds only.</p>
+<p>Sources for the ACS time cutoff: <a href="https://www.census.gov/newsroom/press-kits/2020/acs-5-year.html">2015–2019 release</a> and <a href="https://www.census.gov/newsroom/press-releases/2024/embargo-acs-5-year.html">2019–2023 release</a>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(feature_dictionary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-features" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Columns of the modeling table
+</figcaption>
+<div aria-describedby="tbl-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 16%">
+<col style="width: 6%">
+<col style="width: 19%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">column</th>
+<th style="text-align: left;">role</th>
+<th style="text-align: left;">default_predictor</th>
+<th style="text-align: left;">timing</th>
+<th style="text-align: left;">meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">SEG_ID</td>
+<td style="text-align: left;">identifier_or_grouping</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">identifier/time index</td>
+<td style="text-align: left;">Street-segment identifier; not a numeric predictor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">year</td>
+<td style="text-align: left;">identifier_or_grouping</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">identifier/time index</td>
+<td style="text-align: left;">Target calendar year; use for out-of-time splitting</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n_inj</td>
+<td style="text-align: left;">outcome</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">target year t; forbidden as predictors</td>
+<td style="text-align: left;">Injury or fatal crashes assigned to this segment in the target year</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">any_inj</td>
+<td style="text-align: left;">outcome</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">target year t; forbidden as predictors</td>
+<td style="text-align: left;">1 if target-year n_inj is positive</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n_ksi</td>
+<td style="text-align: left;">outcome</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">target year t; forbidden as predictors</td>
+<td style="text-align: left;">Target-year killed-or-seriously-injured crash count</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">n_vru_inj</td>
+<td style="text-align: left;">outcome</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">target year t; forbidden as predictors</td>
+<td style="text-align: left;">Target-year vulnerable-road-user injury crash count</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n_crash</td>
+<td style="text-align: left;">outcome</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">target year t; forbidden as predictors</td>
+<td style="text-align: left;">Target-year all-crash count</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">inj_lag1</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">year t-1</td>
+<td style="text-align: left;">This segment’s injury crashes in the previous year</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">inj_lag2</td>
+<td style="text-align: left;">optional_historical_predictor_2022_onward</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">year t-2; unavailable in 2021</td>
+<td style="text-align: left;">This segment’s injury crashes two years earlier; NA for 2021, not zero</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">crash_lag1</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">year t-1</td>
+<td style="text-align: left;">This segment’s all crashes in the previous year</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ksi_lag1</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">year t-1</td>
+<td style="text-align: left;">This segment’s KSI crashes in the previous year</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">vru_inj_lag1</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">year t-1</td>
+<td style="text-align: left;">This segment’s VRU injury crashes in the previous year</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">inj_prior_sum</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">2020 through t-1</td>
+<td style="text-align: left;">Sum of this segment’s injury crashes from 2020 through t-1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">inj_prior_mean</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">2020 through t-1</td>
+<td style="text-align: left;">Mean yearly injury crashes from 2020 through t-1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">nbr_inj_500ft_lag1</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">year t-1</td>
+<td style="text-align: left;">Previous-year injury crashes within 500 ft of the segment line, excluding this segment’s own</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">knn_inj_dist_lag1</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">year t-1</td>
+<td style="text-align: left;">Mean straight-line distance in feet from midpoint to 3 nearest prior-year injury crashes; includes this segment’s own crashes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n_severity_unknown</td>
+<td style="text-align: left;">outcome_audit</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">target year t; forbidden as predictors</td>
+<td style="text-align: left;">Target-year unknown-severity crash count; outcome audit only</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">length_ft</td>
+<td style="text-align: left;">current_snapshot_covariate</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">Current segment length in US survey feet</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">log_length</td>
+<td style="text-align: left;">current_snapshot_covariate</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">Natural logarithm of current segment length</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">road_class</td>
+<td style="text-align: left;">current_snapshot_covariate</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">Current centerline road class; Unmatched means no centerline join</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">oneway</td>
+<td style="text-align: left;">current_snapshot_covariate</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">Current centerline travel-direction code; encode as a category</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">state_road</td>
+<td style="text-align: left;">current_snapshot_covariate</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">1 if current centerline responsibility is STATE; unmatched is missing</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n_intersections</td>
+<td style="text-align: left;">current_snapshot_covariate</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">Current segment ends with 3+ drivable segment legs; unknown nodes stay missing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">centerline_matched</td>
+<td style="text-align: left;">current_snapshot_covariate</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">1 if SEG_ID matched the downloaded current centerline</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">GEOID</td>
+<td style="text-align: left;">identifier_or_grouping</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">2019 Census tract containing/nearest to segment midpoint; grouping metadata</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">planning_district</td>
+<td style="text-align: left;">identifier_or_grouping</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">Current planning district nearest to midpoint; spatial CV grouping metadata</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pop_density_sqmi</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">2015-2019 tract population per square mile of tract geometry; genuine low density retained</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">med_inc</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">2015-2019 tract median household income in 2019 inflation-adjusted dollars</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pct_renter</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">Renter-occupied units as percent of occupied housing units</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pct_no_vehicle</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">Households without a vehicle as percent of households</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pct_transit_walk</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">Public-transit plus walking commuters as percent of workers in the commute table</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pct_poverty</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">People below poverty as percent of the poverty-status universe</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pct_under18</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">People under 18 as percent of total population</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pct_nonwhite</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">Percent of population other than non-Hispanic White alone; includes Hispanic White residents</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">acs_imputed</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">1 if a historical ACS median replaced any context value; low population or invalid data</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">acs_low_population</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">1 if observed 2015-2019 tract population is below 100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">acs_missing</td>
+<td style="text-align: left;">historical_predictor</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">ACS 2015-2019 and 2019 tracts; released 2020-12-10</td>
+<td style="text-align: left;">1 if any derived ACS context value was missing, nonfinite or invalid before imputation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dist_station_ft</td>
+<td style="text-align: left;">current_snapshot_covariate</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">Shortest distance from current segment line to nearest distinct SEPTA coordinate, feet</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n_stations_qtr_mi</td>
+<td style="text-align: left;">current_snapshot_covariate</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">current snapshot; no historical vintages</td>
+<td style="text-align: left;">Number of distinct SEPTA coordinate locations within 1320 ft of current segment line</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">audit_status_group</td>
+<td style="text-align: left;">policy_audit_only</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">2026 snapshot; forbidden as predictors</td>
+<td style="text-align: left;">2026 traffic-calming workflow group; policy audit only</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">audit_n_devices_2026</td>
+<td style="text-align: left;">policy_audit_only</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">2026 snapshot; forbidden as predictors</td>
+<td style="text-align: left;">2026 mapped traffic-calming device count; policy audit only</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="data-validation-and-handoff" class="level3">
+<h3 class="anchored" data-anchor-id="data-validation-and-handoff">Data validation and handoff</h3>
+<p><code>R/03_validate_data.R</code> checks the panel keys, target counts, lag years, missing values, predictor exclusions and dictionary coverage. It independently recalculates distances for sampled crash assignments and spatial features. These are data checks; they do not replace the team’s predictive-model validation.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>spec <span class="ot">&lt;-</span> jsonlite<span class="sc">::</span><span class="fu">read_json</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"model_spec.json"</span>), <span class="at">simplifyVector =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>static <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"segment_features.gpkg"</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Item =</span> <span class="fu">c</span>(<span class="st">"Model rows"</span>, <span class="st">"Columns"</span>, <span class="st">"Unique segments"</span>, <span class="st">"Target years"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Centerline matches"</span>, <span class="st">"Default historical predictor candidates"</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Result =</span> <span class="fu">c</span>(<span class="fu">format</span>(<span class="fu">nrow</span>(model_panel), <span class="at">big.mark =</span> <span class="st">","</span>), <span class="fu">ncol</span>(model_panel),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>             <span class="fu">format</span>(<span class="fu">nrow</span>(static), <span class="at">big.mark =</span> <span class="st">","</span>), <span class="st">"2021–2024"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>             <span class="fu">sprintf</span>(<span class="st">"%s / %s (%.3f%%)"</span>, <span class="fu">format</span>(<span class="fu">sum</span>(static<span class="sc">$</span>centerline_matched), <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                     <span class="fu">format</span>(<span class="fu">nrow</span>(static), <span class="at">big.mark =</span> <span class="st">","</span>), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(static<span class="sc">$</span>centerline_matched)),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>             <span class="fu">length</span>(spec<span class="sc">$</span>default_historical_predictors))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-data-handoff" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-handoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Executed data-processing results
+</figcaption>
+<div aria-describedby="tbl-data-handoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Model rows</td>
+<td style="text-align: left;">165,008</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Columns</td>
+<td style="text-align: left;">41</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unique segments</td>
+<td style="text-align: left;">41,252</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Target years</td>
+<td style="text-align: left;">2021–2024</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Centerline matches</td>
+<td style="text-align: left;">41,213 / 41,252 (99.905%)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Default historical predictor candidates</td>
+<td style="text-align: left;">19</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The modeling lead should read <code>model_panel.csv</code> together with <code>feature_dictionary.csv</code> and <code>model_spec.json</code>. The default list contains candidate predictors, not a prescribed model formula. For example, cumulative counts and their yearly means overlap strongly; the modeling stage should choose a defensible subset. Complete run logs and validation results are saved under <code>output/</code>.</p>
+</section>
+</section>
+<section id="exploratory-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-analysis">Exploratory analysis</h2>
+<p>This section will describe the outcome distribution, spatial concentration, vulnerable road users, and variation over time.</p>
+</section>
+<section id="model-development" class="level2">
+<h2 class="anchored" data-anchor-id="model-development">Model development</h2>
+<p>This section will compare a simple baseline with models using permitted feature engineering, temporal lags, and fixed effects.</p>
+</section>
+<section id="validation" class="level2">
+<h2 class="anchored" data-anchor-id="validation">Validation</h2>
+<p>Validation will prioritize out-of-time testing and spatially grouped checks. Metrics will be selected to match the final outcome and decision threshold.</p>
+</section>
+<section id="policy-activation-and-equity" class="level2">
+<h2 class="anchored" data-anchor-id="policy-activation-and-equity">Policy activation and equity</h2>
+<p>This section turns member B’s risk scores into a policy audit. It uses three time references: <strong>2024</strong> is the held-out test year with observed outcomes, used to check the model and the screening strategies; <strong>2025</strong> is the forward risk ranking, used to set priorities; <strong>2026</strong> is the public traffic-calming status snapshot, used only to describe where segments sit in the workflow. Status groups follow <code>R/01_clean_data.R</code>. <em>Activated or processed</em> means <em>In Review</em>, <em>Awaiting Petition</em>, <em>In Queue</em>, <em>Scheduled</em>, <em>Complete</em> or <em>Not Warranted</em>; it does not mean that devices were installed. <em>Eligible, not activated</em> means <em>Eligible for review</em>. Results are produced by <code>R/06_policy_activation.R</code>, <code>R/07_equity_analysis.R</code> and <code>R/08_policy_recommendations.R</code> and read from <code>output/member3/</code>.</p>
+<section id="policy-activation-by-predicted-risk" class="level3">
+<h3 class="anchored" data-anchor-id="policy-activation-by-predicted-risk">Policy activation by predicted risk</h3>
+<p>Of the 41,252 segments, 46.3% are ineligible, 31.3% are eligible but not activated and 21.4% are activated or processed. We define the <strong>activation rate</strong> as activated segments divided by segments that are either eligible or activated, so ineligible, potentially eligible and missing-status segments never count as “unactivated”.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c1_activation_by_risk_decile.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-c1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="output/member3/figures/fig_c1_activation_by_risk_decile.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Activation rate by predicted-risk decile. Denominator: eligible-or-activated segments in each decile.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Activation is almost flat across the first eight deciles (between 35.9% and 41.0%) and rises only in the top two. The highest 2025 risk decile has an activation rate of 52.2%, compared with 35.9% in the lowest decile, a difference of 16.3 percentage points. The 2024 risk scores give almost the same pattern. Predicted risk and activation are positively associated, but weakly: even in the highest-risk decile, about half of the eligible-or-activated segments have not entered the visible pipeline. The top decile also has the smallest share of segments that are eligible or activated at all (42.4%, versus 55.8% in the lowest decile), because many of the riskiest segments are ineligible.</p>
+</section>
+<section id="high-risk-unactivated-streets" class="level3">
+<h3 class="anchored" data-anchor-id="high-risk-unactivated-streets">High-risk unactivated streets</h3>
+<p>A segment is a <strong>candidate</strong> when it is in the citywide top 10% of 2025 predicted risk, <em>Eligible for review</em>, and not activated. We also report 5% and 20% cut-offs.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>thresholds <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="st">`</span><span class="at">Risk year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">as.character</span>(risk_year), <span class="at">Threshold =</span> threshold, <span class="st">`</span><span class="at">High-risk segments</span><span class="st">`</span> <span class="ot">=</span> n_high_risk,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Eligible, not activated</span><span class="st">`</span> <span class="ot">=</span> n_eligible_not_activated, <span class="at">Activated =</span> n_activated,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">Ineligible =</span> n_ineligible,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Unactivated share of eligible-or-activated</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(pct_unactivated_of_high_risk_determined)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-c-thresholds" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-thresholds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: High-risk segments by workflow status at three risk thresholds
+</figcaption>
+<div aria-describedby="tbl-c-thresholds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Risk year</th>
+<th style="text-align: left;">Threshold</th>
+<th style="text-align: right;">High-risk segments</th>
+<th style="text-align: right;">Eligible, not activated</th>
+<th style="text-align: right;">Activated</th>
+<th style="text-align: right;">Ineligible</th>
+<th style="text-align: left;">Unactivated share of eligible-or-activated</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">Top 5%</td>
+<td style="text-align: right;">2,063</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">446</td>
+<td style="text-align: right;">1,239</td>
+<td style="text-align: left;">45.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">Top 10%</td>
+<td style="text-align: right;">4,126</td>
+<td style="text-align: right;">861</td>
+<td style="text-align: right;">958</td>
+<td style="text-align: right;">2,288</td>
+<td style="text-align: left;">47.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">Top 20%</td>
+<td style="text-align: right;">8,251</td>
+<td style="text-align: right;">2,031</td>
+<td style="text-align: right;">1,891</td>
+<td style="text-align: right;">4,273</td>
+<td style="text-align: left;">51.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">Top 5%</td>
+<td style="text-align: right;">2,063</td>
+<td style="text-align: right;">345</td>
+<td style="text-align: right;">457</td>
+<td style="text-align: right;">1,246</td>
+<td style="text-align: left;">43.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">Top 10%</td>
+<td style="text-align: right;">4,126</td>
+<td style="text-align: right;">836</td>
+<td style="text-align: right;">913</td>
+<td style="text-align: right;">2,349</td>
+<td style="text-align: left;">47.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">Top 20%</td>
+<td style="text-align: right;">8,251</td>
+<td style="text-align: right;">1,999</td>
+<td style="text-align: right;">1,804</td>
+<td style="text-align: right;">4,383</td>
+<td style="text-align: left;">52.6%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>In the 2025 top 10% (4,126 segments), 836 are candidates and 913 are activated, so 47.8% of the high-risk segments that the program could act on are not visibly activated. The 2024 test-year list has 861 candidates. The two lists share 593 segments and together contain 1,104 distinct segments. A further 2,349 top-10% segments (56.9%) are <strong>ineligible</strong> under current program rules; 79.4% of them are major or minor arterials. The traffic-calming program cannot treat them, so they raise a question about eligibility rules or other safety programs rather than about activation.</p>
+</section>
+<section id="spatial-policy-gaps" class="level3">
+<h3 class="anchored" data-anchor-id="spatial-policy-gaps">Spatial policy gaps</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c2_high_risk_unactivated_map.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-c2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="output/member3/figures/fig_c2_high_risk_unactivated_map.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Top-10% 2025 predicted-risk segments by workflow status.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c3_policy_gap_by_district.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-c3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="output/member3/figures/fig_c3_policy_gap_by_district.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Share of high-risk eligible-or-activated segments that are not activated, by planning district.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Candidates cluster in North and Lower North Philadelphia, West and University Southwest. North (147) and Lower North (138) together hold 34.1% of all candidates. Counts partly reflect how many high-risk eligible streets a district has, so we also compare the unactivated <strong>share</strong>. Lower South has the highest share, but it rests on 5 segments. Among districts with at least 30 eligible-or-activated high-risk segments, Lower Southwest has the highest share (41 of 61), and South and Lower North also sit well above the citywide 47.8%, while Upper Far Northeast and Upper Northwest sit well below it.</p>
+</section>
+<section id="policy-equity" class="level3">
+<h3 class="anchored" data-anchor-id="policy-equity">Policy equity</h3>
+<p>Neighborhood context comes from member A’s ACS 2015–2019 tract values, joined to each segment’s midpoint tract. Following member A’s definitions, <em>median household income</em> is the tract median in dollars, <em>renter share</em> is renter-occupied units as a share of occupied housing units, <em>no-vehicle households</em> is households without a vehicle as a share of all households, and <em>non-white share</em> is the share of residents other than non-Hispanic White alone. Segments in tracts with imputed ACS values (840) are excluded. Groups are quartiles of segments made with <code>ntile()</code>, so each quartile has the same number of segments.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c4_activation_by_acs_quartile.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-c4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="output/member3/figures/fig_c4_activation_by_acs_quartile.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Activation rate by neighborhood quartile, for top-10% risk segments and all other segments.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Among high-risk segments, activation generally increases with income: 46.8% and 46.8% in the two lowest-income quartiles, then 62.6% and 71.7% in the two highest. Among other segments the income gap is much smaller (37.7% versus 43.1%). The lowest-income quartile also has the most high-risk candidates: 371, against 52 in the highest-income quartile.</p>
+<p>We then fit two logistic regressions on the 21,641 eligible-or-activated segments with non-imputed ACS data, which lie in 374 tracts. The outcome is 1 if a segment is activated or processed and 0 if it is <em>Eligible for review</em>. Model E0 uses only predicted 2025 risk, expressed in 10-percentile steps. Model E1 adds median household income, renter share, no-vehicle household share and non-white share. Poverty rate is left out because it is strongly correlated with income (r = -0.80).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"(Intercept)"</span> <span class="ot">=</span> <span class="st">"Intercept"</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">risk_decile_units =</span> <span class="st">"Predicted risk (+10 percentile points)"</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">med_inc_10k =</span> <span class="st">"Median income (+$10,000)"</span>, <span class="at">renter_10 =</span> <span class="st">"Renter share (+10 pp)"</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">no_vehicle_10 =</span> <span class="st">"No-vehicle households (+10 pp)"</span>, <span class="at">nonwhite_10 =</span> <span class="st">"Non-white share (+10 pp)"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>eq_reg <span class="sc">%&gt;%</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Model =</span> model, <span class="at">Term =</span> labels[term], <span class="st">`</span><span class="at">Odds ratio</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(odds_ratio, <span class="dv">3</span>),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">p-value</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ifelse</span>(p_value <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu">format</span>(<span class="fu">round</span>(p_value, <span class="dv">3</span>), <span class="at">nsmall =</span> <span class="dv">3</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-c-equity" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-equity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Logistic regression of policy activation: odds ratios, exp(coef)
+</figcaption>
+<div aria-describedby="tbl-c-equity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 53%">
+<col style="width: 15%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Term</th>
+<th style="text-align: right;">Odds ratio</th>
+<th style="text-align: left;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">E0: risk only</td>
+<td style="text-align: left;">Predicted risk (+10 percentile points)</td>
+<td style="text-align: right;">1.048</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E1: risk + ACS</td>
+<td style="text-align: left;">Predicted risk (+10 percentile points)</td>
+<td style="text-align: right;">1.077</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E1: risk + ACS</td>
+<td style="text-align: left;">Median income (+$10,000)</td>
+<td style="text-align: right;">1.101</td>
+<td style="text-align: left;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E1: risk + ACS</td>
+<td style="text-align: left;">Renter share (+10 pp)</td>
+<td style="text-align: right;">1.003</td>
+<td style="text-align: left;">0.770</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E1: risk + ACS</td>
+<td style="text-align: left;">No-vehicle households (+10 pp)</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: left;">0.990</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E1: risk + ACS</td>
+<td style="text-align: left;">Non-white share (+10 pp)</td>
+<td style="text-align: right;">1.023</td>
+<td style="text-align: left;">0.002</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>In E0, each 10-percentile increase in predicted risk multiplies the odds of activation by 1.048. In E1, holding the other variables constant, each additional $10,000 of tract median income multiplies the odds of activation by 1.101, about a 10.1% increase in the odds. For a typical eligible segment, moving income from its 25th to its 75th percentile raises predicted activation from 36.5% to 44.0%, a change similar in size to moving predicted risk across the same range (8.5 points). Renter share and vehicle access show no association once income is included. Non-white share has a small positive odds ratio (1.023) only after income is controlled.</p>
+<p>Because member B’s risk score already contains ACS predictors, E1 asks whether neighborhood context still matters <em>beyond</em> modeled risk. The income pattern appears in both the descriptive comparison and the model, and it is consistent with a request-driven process in which higher-income areas move more eligible streets into the pipeline.</p>
+</section>
+<section id="model-fairness" class="level3">
+<h3 class="anchored" data-anchor-id="model-fairness">Model fairness</h3>
+<p>This part audits member B’s m3 model, not the city’s program. On the 2024 held-out year we flag the citywide top 10% of predicted risk (one rule for all groups) and compare errors by neighborhood quartile. The <strong>false negative rate (FNR)</strong> is the share of segments with an injury crash that were not flagged; the <strong>false positive rate (FPR)</strong> is the share of segments without a recorded injury crash that were flagged. The audit uses the 40,412 segments with non-imputed ACS data (overall TPR 47.0%, FNR 53.0%).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c5_model_fairness.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-c5" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="output/member3/figures/fig_c5_model_fairness.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: False negative and false positive rates of the m3 model by neighborhood quartile, 2024.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>f_inc <span class="sc">%&gt;%</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="st">`</span><span class="at">Income quartile</span><span class="st">`</span> <span class="ot">=</span> quartile, <span class="at">Segments =</span> n_segments, <span class="st">`</span><span class="at">Actual injury rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(actual_rate),</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Flagged</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(flag_rate), <span class="at">TP =</span> tp, <span class="at">FP =</span> fp, <span class="at">FN =</span> fn, <span class="at">TN =</span> tn,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">TPR =</span> <span class="fu">pct</span>(tpr), <span class="at">FNR =</span> <span class="fu">pct</span>(fnr), <span class="at">FPR =</span> <span class="fu">pct</span>(fpr)) <span class="sc">%&gt;%</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-c-fairness" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-fairness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Model errors by income quartile, 2024 test year, top-10% flag
+</figcaption>
+<div aria-describedby="tbl-c-fairness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 10%">
+<col style="width: 21%">
+<col style="width: 9%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 5%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Income quartile</th>
+<th style="text-align: right;">Segments</th>
+<th style="text-align: left;">Actual injury rate</th>
+<th style="text-align: left;">Flagged</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">FN</th>
+<th style="text-align: right;">TN</th>
+<th style="text-align: left;">TPR</th>
+<th style="text-align: left;">FNR</th>
+<th style="text-align: left;">FPR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10,103</td>
+<td style="text-align: left;">9.1%</td>
+<td style="text-align: left;">13.7%</td>
+<td style="text-align: right;">493</td>
+<td style="text-align: right;">895</td>
+<td style="text-align: right;">430</td>
+<td style="text-align: right;">8,285</td>
+<td style="text-align: left;">53.4%</td>
+<td style="text-align: left;">46.6%</td>
+<td style="text-align: left;">9.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10,103</td>
+<td style="text-align: left;">8.8%</td>
+<td style="text-align: left;">11.7%</td>
+<td style="text-align: right;">417</td>
+<td style="text-align: right;">761</td>
+<td style="text-align: right;">473</td>
+<td style="text-align: right;">8,452</td>
+<td style="text-align: left;">46.9%</td>
+<td style="text-align: left;">53.1%</td>
+<td style="text-align: left;">8.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10,103</td>
+<td style="text-align: left;">6.8%</td>
+<td style="text-align: left;">8.2%</td>
+<td style="text-align: right;">303</td>
+<td style="text-align: right;">526</td>
+<td style="text-align: right;">382</td>
+<td style="text-align: right;">8,892</td>
+<td style="text-align: left;">44.2%</td>
+<td style="text-align: left;">55.8%</td>
+<td style="text-align: left;">5.6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10,103</td>
+<td style="text-align: left;">5.0%</td>
+<td style="text-align: left;">5.1%</td>
+<td style="text-align: right;">197</td>
+<td style="text-align: right;">322</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">9,276</td>
+<td style="text-align: left;">39.0%</td>
+<td style="text-align: left;">61.0%</td>
+<td style="text-align: left;">3.4%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Errors are not evenly distributed. Overall FNR is 53.0%, but it rises from 46.6% in the lowest-income quartile to 61.0% in the highest, while FPR falls from 9.7% to 3.4%. The same direction appears for low non-white share and low renter share. In other words, injury-crash segments in higher-income, whiter areas are more likely to be <strong>missed</strong>, and segments without a recorded injury crash in lower-income areas are more likely to be <strong>flagged</strong>. The ordering holds at the 5% and 20% thresholds (<code>model_fairness_thresholds_2024.csv</code>). Base rates differ (9.1% vs 5.0% of segments had an injury crash), and when base rates differ a model cannot have both equal error rates and equal calibration across groups. A calibration check by income (<code>model_calibration_by_income_2024.csv</code>) shows that in the middle predicted-risk bins, observed crash rates in high-income areas are higher than predicted. For a proactive review program, these misses mean that relying only on the ranking would overlook some streets with injury crashes in places the model scores as low risk.</p>
+</section>
+<section id="policy-prioritization-and-recommendations" class="level3">
+<h3 class="anchored" data-anchor-id="policy-prioritization-and-recommendations">Policy prioritization and recommendations</h3>
+<p>We compare two simple ways to build a review list with capacity <em>k</em> (the number of segments the program could review). <strong>Strategy A</strong> ranks all segments citywide, takes the top <em>k</em>, and then keeps the ones that are <em>Eligible for review</em>; its final list is usually much shorter than <em>k</em>. <strong>Strategy B</strong> first keeps only <em>Eligible for review</em> segments and then takes the <em>k</em> with the highest predicted risk. A targets the riskiest streets in the city; B targets the riskiest streets the current program can act on. The 2024 comparison is a <strong>retrospective simulation</strong> that combines 2024 outcomes with the 2026 status snapshot.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c6_strategy_comparison_2024.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-c6" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="output/member3/figures/fig_c6_strategy_comparison_2024.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Retrospective simulation: eligible, unactivated segments with an observed 2024 injury crash on each strategy’s list.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>strat24 <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="st">`</span><span class="at">Capacity k</span><span class="st">`</span> <span class="ot">=</span> reviewed, <span class="at">Strategy =</span> strategy,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Eligible segments on list</span><span class="st">`</span> <span class="ot">=</span> n_actionable_eligible,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Of which had a 2024 injury crash</span><span class="st">`</span> <span class="ot">=</span> n_actionable_hits,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Expected if k random eligible</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(random_eligible_expected_hits, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-c-strategy" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-strategy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Screening strategies, retrospective simulation on 2024 outcomes
+</figcaption>
+<div aria-describedby="tbl-c-strategy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 19%">
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Capacity k</th>
+<th style="text-align: left;">Strategy</th>
+<th style="text-align: right;">Eligible segments on list</th>
+<th style="text-align: right;">Of which had a 2024 injury crash</th>
+<th style="text-align: right;">Expected if k random eligible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: left;">A: citywide top-k</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100</td>
+<td style="text-align: left;">B: eligible-first top-k</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">5.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">250</td>
+<td style="text-align: left;">A: citywide top-k</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">13.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">250</td>
+<td style="text-align: left;">B: eligible-first top-k</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">13.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">A: citywide top-k</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">27.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">B: eligible-first top-k</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">188</td>
+<td style="text-align: right;">27.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: left;">A: citywide top-k</td>
+<td style="text-align: right;">164</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">55.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: left;">B: eligible-first top-k</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">55.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>At <em>k</em> = 500, only 77 of Strategy A’s top 500 are eligible and unactivated; the rest are already activated or ineligible. Its list contains 46 eligible segments that had a 2024 injury crash, compared with 188 for Strategy B and about 28 for <em>k</em> random eligible segments. Screening for eligibility before ranking therefore produces a more actionable review list under current program rules.</p>
+<p>The <strong>priority review list</strong> (<code>priority_review_list_2025.csv</code>) is a demonstration list built with Strategy B from the 2025 risk forecast and the 2026 status snapshot. It contains the top 1,000 eligible, unactivated segments with street block, planning district, predicted risk, citywide rank and current status, split into capacity tiers of 100, 250, 500 and 1,000. In the first 500 segments, 46.8% come from the lowest-income quartile, compared with 25.7% of the eligible pool; these are the places where high-risk activation is lowest.</p>
+<p>Recommendations:</p>
+<ol type="1">
+<li><strong>Add a proactive review track</strong> next to the resident request process, using Strategy B: rank eligible, unactivated segments by predicted risk and review as many as staff capacity allows. The ranking decides which streets get a field review, not what is built.</li>
+<li><strong>Report activation gaps by neighborhood each cycle.</strong> At similar predicted risk, activation is generally higher in higher-income tracts, so the program should track who enters the pipeline, not only how many streets.</li>
+<li><strong>Do not rely on the ranking alone.</strong> The model misses more injury-crash streets in higher-income and whiter tracts. Keep resident requests open everywhere and treat the list as a supplement, not a replacement.</li>
+<li><strong>Review eligibility rules separately.</strong> More than half of the riskiest segments are ineligible for traffic calming; they need a different program, not a place on this list.</li>
+</ol>
+</section>
+<section id="limitations-specific-to-this-section" class="level3">
+<h3 class="anchored" data-anchor-id="limitations-specific-to-this-section">Limitations specific to this section</h3>
+<p>Activation accumulates over many years, while risk is measured for 2024–2025, so the comparison is cross-sectional. ACS values are 2015–2019 tract estimates attached by segment midpoint, and all segments in a tract share them, so the effective number of neighborhoods in the regression is closer to 374 than to 21,641 and the p-values overstate precision. The 2025 list is a forecast that cannot yet be checked, and many scores near 1.0 make the order among the very top segments arbitrary. Equity and fairness findings are associations, not evidence of intent or causal effects.</p>
+</section>
+</section>
+<section id="limitations-and-safeguards" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-safeguards">Limitations and safeguards</h2>
+<p>The public status layer does not expose request IDs, submission dates, or status-change dates. Results therefore identify public workflow gaps, not proof that residents never submitted requests. Model rankings should trigger field review, not automatic construction or enforcement.</p>
+</section>
+<section id="contributions" class="level2">
+<h2 class="anchored" data-anchor-id="contributions">Contributions</h2>
+<p>Frankie: data cleaning, crash-to-segment linkage, outcome panel construction, feature engineering and data handoff. Manching: policy activation audit, spatial policy gaps, policy equity and model fairness analysis, and priority review list (<code>R/06</code>–<code>R/08</code>, <code>output/member3/</code>). Modeling, validation and other team contributions will be completed by the group.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Beyond Requests"</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Predicting high-risk, traffic-calming-eligible streets outside Philadelphia's public project pipeline"</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "MUSA 5080 Final Project Team"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: true</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: true</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Executive summary</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>Philadelphia's Traffic Calming Program publicly identifies which street segments are eligible and which have entered review, petition, scheduling, or construction stages. This project adds a proactive layer: predict future injury-crash risk, then identify officially eligible segments that remain unactivated in the public workflow snapshot.</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Decision and product</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>The decision is which eligible street segments should receive proactive safety review in addition to the existing request-driven pipeline. The proposed product is a ranked list of high-risk, eligible segments for field review during each program cycle.</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Research questions</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Which eligible street segments face the highest future injury-crash risk?</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Which high-risk segments remain <span class="in">`Eligible for review`</span> rather than appearing in an activated or completed workflow state?</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>After accounting for predicted risk, are activation gaps associated with neighborhood income, renter share, vehicle access, age, or race and ethnicity?</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Where does the crash-risk model underpredict, and are its errors distributed equitably?</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>The pinned starter-data release contains:</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Philadelphia crash records for 2020-2024.</span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Traffic-calming workflow status in 41,444 source records (including repeated segment IDs).</span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Traffic-calming device locations.</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A status-count verification table.</span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>Additional model features are derived from historical ACS and public location or street-network data.</span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## Outcome and unit of analysis</span></span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>The intended unit is the street segment-year. Candidate outcomes are the next-year injury-crash count (Poisson regression) and whether at least one injury crash occurs in the next year (logistic regression).</span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data preparation</span></span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: load-cleaning</span></span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>prep_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"assignments"</span>, <span class="st">"final-project"</span>, <span class="st">"data"</span>, <span class="st">"derived"</span>)</span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"cleaning_log.csv"</span>)))</span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="fu">file.path</span>(<span class="st">"assignments"</span>, <span class="st">"final-project"</span>, <span class="st">"R"</span>, <span class="st">"01_clean_data.R"</span>))</span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a>cleaning_log <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"cleaning_log.csv"</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a>panel <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"segment_year_outcomes.csv"</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a>crashes <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"crashes_clean.gpkg"</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a>segments <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"segments_clean.gpkg"</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a>step <span class="ot">&lt;-</span> <span class="cf">function</span>(ds, name) cleaning_log[cleaning_log<span class="sc">$</span>dataset <span class="sc">==</span> ds <span class="sc">&amp;</span> cleaning_log<span class="sc">$</span>step <span class="sc">==</span> name, ]</span>
+<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a>All cleaning is done by <span class="in">`R/01_clean_data.R`</span>, which reads the pinned starter-data release and writes cleaned layers, outcome counts and an exclusion log to <span class="in">`data/derived/`</span>. Every number below is read from those files.</span>
+<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a>**Street segments.** The traffic-calming status layer has 41,444 records but only <span class="in">`r nrow(segments)`</span> distinct <span class="in">`SEG_ID`</span>s. Each repeated <span class="in">`SEG_ID`</span> appears twice with the same geometry and block label, and <span class="in">`r sum(segments$status_conflict)`</span> of them carry two different statuses, such as *Awaiting Petition* and *Not Warranted*. Every such pair falls within the activated group, so we keep one row per segment, store both statuses in `status_raw`, and flag the conflict. Statuses are grouped as `eligible_not_activated` (*Eligible for review*), `activated` (*In Review*, *Awaiting Petition*, *In Queue*, *Scheduled*, *Complete*, *Not Warranted*), <span class="in">`potentially_eligible`</span>, <span class="in">`ineligible`</span> and <span class="in">`missing`</span>. Segments are projected to Pennsylvania State Plane South (EPSG:2272, feet) for all distance calculations.</span>
+<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a>**Crashes.** The crash file has 36,303 records with unique crash record numbers and coordinates for every record. We apply three rules in order:</span>
+<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Keep crashes PennDOT codes to Philadelphia County (<span class="in">`county == 67`</span>). This removes <span class="in">`r step("crashes", "Philadelphia County only")$n_removed`</span> crashes coded to neighboring counties.</span>
+<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Remove crashes whose first harmful event was outside the trafficway (<span class="in">`relation_to_road == 5`</span>, private property): <span class="in">`r step("crashes", "on the trafficway")$n_removed`</span> records. A street-segment product cannot act on them.</span>
+<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Assign each crash to the nearest street segment within 75 feet. <span class="in">`r step("crashes", "matched to a street segment")$n_removed`</span> crashes have no segment that close, including one record placed at the default coordinate (-74, 39).</span>
+<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a>When the nearest segments are tied within one foot, usually the legs of an intersection, the crash goes to the segment with the smallest <span class="in">`SEG_ID`</span> so the assignment is reproducible. <span class="in">`r sum(crashes$n_tied_segments &gt; 1)`</span> crashes (<span class="in">`r round(mean(crashes$n_tied_segments &gt; 1) * 100, 1)`</span>%) were tied; <span class="in">`n_tied_segments`</span> keeps this information for sensitivity checks. <span class="in">`snap_dist_ft`</span> is the distance to the selected segment; <span class="in">`nearest_dist_ft`</span> separately records the closest candidate distance.</span>
+<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cleaning-log</span></span>
+<span id="cb14-80"><a href="#cb14-80" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Records removed at each cleaning step"</span></span>
+<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(cleaning_log, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span>
+<span id="cb14-82"><a href="#cb14-82" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-83"><a href="#cb14-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-84"><a href="#cb14-84" aria-hidden="true" tabindex="-1"></a>**Outcome definitions.** An injury crash is one PennDOT flags <span class="in">`injury_or_fatal`</span>: at least one death or injury of any severity, including injuries of unknown severity (<span class="in">`max_severity_level`</span> 8). Crashes whose highest severity is entirely unknown (level 9, <span class="in">`r round(mean(crashes$severity_unknown) * 100, 1)`</span>% of kept crashes) are not counted as injury crashes, so the injury outcome is a lower bound. We use injury crashes rather than all crashes because property-damage-only crashes are reportable in Pennsylvania only when a vehicle is towed, so many are never recorded. Killed-or-seriously-injured (KSI) and vulnerable-road-user injury crashes are kept as secondary outcomes.</span>
+<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-86"><a href="#cb14-86" aria-hidden="true" tabindex="-1"></a>**Segment-year panel.** <span class="in">`segment_year_outcomes.csv`</span> has one row for every segment and year from 2020 to 2024 (<span class="in">`r format(nrow(panel), big.mark = ",")`</span> rows), with zeros where no retained, recorded crash was assigned to that segment-year; zero does not prove that no incident occurred. It holds counts of all crashes, injury crashes, KSI crashes, vulnerable-road-user injury crashes, pedestrian crashes and bicycle crashes. <span class="in">`r round(mean(panel$n_inj == 0) * 100, 1)`</span>% of segment-years have no injury crash.</span>
+<span id="cb14-87"><a href="#cb14-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-88"><a href="#cb14-88" aria-hidden="true" tabindex="-1"></a>**Snapshot-only fields.** The workflow status and the <span class="in">`r sum(segments$n_devices_2026)`</span> mapped traffic-calming devices describe the 2026 snapshot and have no dates. They are used only for the policy audit, never as predictors of 2020–2024 crashes.</span>
+<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a><span class="fu">### Features</span></span>
+<span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-94"><a href="#cb14-94" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: load-features</span></span>
+<span id="cb14-96"><a href="#cb14-96" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"model_panel.csv"</span>)))</span>
+<span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="fu">file.path</span>(<span class="st">"assignments"</span>, <span class="st">"final-project"</span>, <span class="st">"R"</span>, <span class="st">"02_build_features.R"</span>))</span>
+<span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a>model_panel <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"model_panel.csv"</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a>feature_dictionary <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"feature_dictionary.csv"</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a><span class="in">`R/02_build_features.R`</span> turns the segment-year counts into the modeling table <span class="in">`model_panel.csv`</span>: one row per segment and target year from 2021 to 2024 (<span class="in">`r format(nrow(model_panel), big.mark = ",")`</span> rows). 2020 serves only as the first lag year. Every crash-based feature for year *t* uses crashes from earlier years, so no information from the year being predicted enters the predictors.</span>
+<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Temporal lags.** The segment's own injury crashes one and two years earlier, its all-crash, KSI and vulnerable-road-user injury counts in the previous year, and its total and yearly mean of injury crashes since 2020.</span>
+<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Spatial lags.** Injury crashes within 500 feet of the segment in the previous year, excluding the segment's own, and the mean distance from the segment midpoint to the three nearest injury crashes in the previous year.</span>
+<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Street design.** Street class, travel direction and state responsibility from the city's street centerline (joined by <span class="in">`SEG_ID`</span>), segment length, and the number of segment ends that are intersections of three or more drivable streets.</span>
+<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Neighborhood context.** ACS 2015–2019 tract population density, median household income, and shares of renters, households without a vehicle, transit and walking commuters, residents in poverty, children and residents other than non-Hispanic White alone. Tracts with fewer than 100 residents receive pre-period citywide tract-median replacements for income and rates; their genuine low population density is retained. Missing or invalid context values are also replaced with historical medians, with separate low-population, missing-data and imputation flags. These fixed baseline characteristics were published in December 2020, before the first target year; the original 2019–2023 ACS proposal was removed because those estimates were not published until December 2024.</span>
+<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Transit-access proxy.** Distance to the nearest SEPTA station and the number of unique mapped station locations within a quarter mile. These do not directly measure pedestrian volumes.</span>
+<span id="cb14-110"><a href="#cb14-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grouping.** Census tract and planning district (18 districts), available for fixed effects and leave-one-district-out cross-validation.</span>
+<span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-112"><a href="#cb14-112" aria-hidden="true" tabindex="-1"></a>ACS is a fixed **pre-period** baseline, not a year-specific estimate. Current centerlines, station locations, and the current traffic-calming segment universe remain snapshot inputs; slow change does not establish that they existed in identical form in every historical year. The default historical predictor list excludes current road and station covariates. An expanded analysis may include them only with the explicit limitation that it is a retrospective comparison on today's network, not a reconstruction of real-time historical forecasts.</span>
+<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-114"><a href="#cb14-114" aria-hidden="true" tabindex="-1"></a><span class="in">`model_spec.json`</span> lists the permitted baseline predictors, optional snapshot covariates, targets and excluded fields. Do **not** fit <span class="in">`n_inj ~ .`</span>: same-year <span class="in">`n_crash`</span>, <span class="in">`n_ksi`</span>, <span class="in">`n_vru_inj`</span>, <span class="in">`any_inj`</span>, and unknown-severity counts are outcomes or audit measures, not predictors. <span class="in">`audit_`</span> fields are reserved for the 2026 policy audit. <span class="in">`inj_lag2`</span> is missing for 2021 because 2019 crash data are unavailable; the default predictor list omits it, and a model that uses it must start in 2022. The spatial kNN feature includes crashes assigned to the segment itself; only the 500-foot neighbor count excludes them.</span>
+<span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-116"><a href="#cb14-116" aria-hidden="true" tabindex="-1"></a>Even lagged crashes are a retrospective as-of-year construct: the pinned release does not contain original record-publication dates, so it cannot prove that all prior-year records were available on January 1. Future deployment needs a reporting-lag policy. Use rolling one-year-ahead evaluation: for target 2024, the 2023 outcome can be used as history, without using any 2024 crash feature. Fit any learned preprocessing on training folds only.</span>
+<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-118"><a href="#cb14-118" aria-hidden="true" tabindex="-1"></a>Sources for the ACS time cutoff: <span class="co">[</span><span class="ot">2015–2019 release</span><span class="co">](https://www.census.gov/newsroom/press-kits/2020/acs-5-year.html)</span> and <span class="co">[</span><span class="ot">2019–2023 release</span><span class="co">](https://www.census.gov/newsroom/press-releases/2024/embargo-acs-5-year.html)</span>.</span>
+<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-122"><a href="#cb14-122" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-features</span></span>
+<span id="cb14-124"><a href="#cb14-124" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Columns of the modeling table"</span></span>
+<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(feature_dictionary)</span>
+<span id="cb14-126"><a href="#cb14-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a><span class="fu">### Data validation and handoff</span></span>
+<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-130"><a href="#cb14-130" aria-hidden="true" tabindex="-1"></a><span class="in">`R/03_validate_data.R`</span> checks the panel keys, target counts, lag years, missing values,</span>
+<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a>predictor exclusions and dictionary coverage. It independently recalculates distances</span>
+<span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a>for sampled crash assignments and spatial features. These are data checks; they do not</span>
+<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a>replace the team's predictive-model validation.</span>
+<span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-138"><a href="#cb14-138" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-data-handoff</span></span>
+<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Executed data-processing results"</span></span>
+<span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a>spec <span class="ot">&lt;-</span> jsonlite<span class="sc">::</span><span class="fu">read_json</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"model_spec.json"</span>), <span class="at">simplifyVector =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a>static <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">file.path</span>(prep_dir, <span class="st">"segment_features.gpkg"</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a>  <span class="at">Item =</span> <span class="fu">c</span>(<span class="st">"Model rows"</span>, <span class="st">"Columns"</span>, <span class="st">"Unique segments"</span>, <span class="st">"Target years"</span>,</span>
+<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Centerline matches"</span>, <span class="st">"Default historical predictor candidates"</span>),</span>
+<span id="cb14-145"><a href="#cb14-145" aria-hidden="true" tabindex="-1"></a>  <span class="at">Result =</span> <span class="fu">c</span>(<span class="fu">format</span>(<span class="fu">nrow</span>(model_panel), <span class="at">big.mark =</span> <span class="st">","</span>), <span class="fu">ncol</span>(model_panel),</span>
+<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a>             <span class="fu">format</span>(<span class="fu">nrow</span>(static), <span class="at">big.mark =</span> <span class="st">","</span>), <span class="st">"2021–2024"</span>,</span>
+<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a>             <span class="fu">sprintf</span>(<span class="st">"%s / %s (%.3f%%)"</span>, <span class="fu">format</span>(<span class="fu">sum</span>(static<span class="sc">$</span>centerline_matched), <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a>                     <span class="fu">format</span>(<span class="fu">nrow</span>(static), <span class="at">big.mark =</span> <span class="st">","</span>), <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(static<span class="sc">$</span>centerline_matched)),</span>
+<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a>             <span class="fu">length</span>(spec<span class="sc">$</span>default_historical_predictors))</span>
+<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a>The modeling lead should read <span class="in">`model_panel.csv`</span> together with <span class="in">`feature_dictionary.csv`</span></span>
+<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a>and <span class="in">`model_spec.json`</span>. The default list contains candidate predictors, not a prescribed</span>
+<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a>model formula. For example, cumulative counts and their yearly means overlap strongly;</span>
+<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a>the modeling stage should choose a defensible subset. Complete run logs and validation</span>
+<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a>results are saved under <span class="in">`output/`</span>.</span>
+<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a><span class="fu">## Exploratory analysis</span></span>
+<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a>This section will describe the outcome distribution, spatial concentration, vulnerable road users, and variation over time.</span>
+<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a><span class="fu">## Model development</span></span>
+<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a>This section will compare a simple baseline with models using permitted feature engineering, temporal lags, and fixed effects.</span>
+<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a><span class="fu">## Validation</span></span>
+<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a>Validation will prioritize out-of-time testing and spatially grouped checks. Metrics will be selected to match the final outcome and decision threshold.</span>
+<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a><span class="fu">## Policy activation and equity</span></span>
+<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: load-member3</span></span>
+<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a>m3_dir  <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"assignments"</span>, <span class="st">"final-project"</span>, <span class="st">"output"</span>, <span class="st">"member3"</span>)</span>
+<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a>m3_fig  <span class="ot">&lt;-</span> <span class="fu">file.path</span>(m3_dir, <span class="st">"figures"</span>)</span>
+<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="cf">function</span>(f) <span class="fu">read_csv</span>(<span class="fu">file.path</span>(m3_dir, f), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-183"><a href="#cb14-183" aria-hidden="true" tabindex="-1"></a>pct <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">d =</span> <span class="dv">1</span>) <span class="fu">paste0</span>(<span class="fu">format</span>(<span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> x, d), <span class="at">nsmall =</span> d), <span class="st">"%"</span>)</span>
+<span id="cb14-184"><a href="#cb14-184" aria-hidden="true" tabindex="-1"></a>num <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">format</span>(x, <span class="at">big.mark =</span> <span class="st">","</span>)</span>
+<span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a>status_sum  <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"policy_status_summary.csv"</span>)</span>
+<span id="cb14-187"><a href="#cb14-187" aria-hidden="true" tabindex="-1"></a>act_decile  <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"activation_by_risk_decile.csv"</span>) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(risk_year <span class="sc">==</span> <span class="dv">2025</span>)</span>
+<span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a>top_bottom  <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"activation_top_vs_bottom_decile.csv"</span>)</span>
+<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a>thresholds  <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"risk_threshold_comparison.csv"</span>)</span>
+<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a>overlap     <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"candidate_overlap_2024_2025.csv"</span>)</span>
+<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a>district    <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"district_policy_gap_2025.csv"</span>)</span>
+<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a>eq_desc     <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"equity_descriptive_by_quartile.csv"</span>)</span>
+<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a>eq_reg      <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"equity_regression_results.csv"</span>)</span>
+<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a>eq_sample   <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"equity_regression_sample.csv"</span>)</span>
+<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a>eq_prob     <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"equity_regression_probability_change.csv"</span>)</span>
+<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a>fair        <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"model_fairness_by_quartile_2024.csv"</span>)</span>
+<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a>fair_all    <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"model_fairness_overall_2024.csv"</span>)</span>
+<span id="cb14-198"><a href="#cb14-198" aria-hidden="true" tabindex="-1"></a>fair_thr    <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"model_fairness_thresholds_2024.csv"</span>)</span>
+<span id="cb14-199"><a href="#cb14-199" aria-hidden="true" tabindex="-1"></a>calib       <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"model_calibration_by_income_2024.csv"</span>)</span>
+<span id="cb14-200"><a href="#cb14-200" aria-hidden="true" tabindex="-1"></a>strat24     <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"review_strategy_comparison_2024.csv"</span>)</span>
+<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a>pool_a      <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"strategy_a_pool_2024.csv"</span>)</span>
+<span id="cb14-202"><a href="#cb14-202" aria-hidden="true" tabindex="-1"></a>cap25       <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"review_capacity_comparison_2025.csv"</span>)</span>
+<span id="cb14-203"><a href="#cb14-203" aria-hidden="true" tabindex="-1"></a>prio        <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"priority_review_list_2025.csv"</span>)</span>
+<span id="cb14-204"><a href="#cb14-204" aria-hidden="true" tabindex="-1"></a>prio_inc    <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"priority_top500_by_income_2025.csv"</span>)</span>
+<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a>road_cls    <span class="ot">&lt;-</span> <span class="fu">m3</span>(<span class="st">"high_risk_road_class_2025.csv"</span>)</span>
+<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a>inelig_art  <span class="ot">&lt;-</span> <span class="fu">with</span>(<span class="fu">filter</span>(road_cls, audit_status_group <span class="sc">==</span> <span class="st">"ineligible"</span>),</span>
+<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">sum</span>(n_segments[road_class <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Major arterial"</span>, <span class="st">"Minor arterial"</span>)]) <span class="sc">/</span> <span class="fu">sum</span>(n_segments))</span>
+<span id="cb14-208"><a href="#cb14-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-209"><a href="#cb14-209" aria-hidden="true" tabindex="-1"></a>tb25  <span class="ot">&lt;-</span> <span class="fu">filter</span>(top_bottom, risk_year <span class="sc">==</span> <span class="dv">2025</span>)</span>
+<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a>thr25 <span class="ot">&lt;-</span> <span class="fu">filter</span>(thresholds, risk_year <span class="sc">==</span> <span class="dv">2025</span>, threshold <span class="sc">==</span> <span class="st">"Top 10%"</span>)</span>
+<span id="cb14-211"><a href="#cb14-211" aria-hidden="true" tabindex="-1"></a>thr24 <span class="ot">&lt;-</span> <span class="fu">filter</span>(thresholds, risk_year <span class="sc">==</span> <span class="dv">2024</span>, threshold <span class="sc">==</span> <span class="st">"Top 10%"</span>)</span>
+<span id="cb14-212"><a href="#cb14-212" aria-hidden="true" tabindex="-1"></a>inc   <span class="ot">&lt;-</span> <span class="fu">filter</span>(eq_desc, group_var <span class="sc">==</span> <span class="st">"Median household income"</span>)</span>
+<span id="cb14-213"><a href="#cb14-213" aria-hidden="true" tabindex="-1"></a>or_e1 <span class="ot">&lt;-</span> <span class="fu">filter</span>(eq_reg, model <span class="sc">==</span> <span class="st">"E1: risk + ACS"</span>)</span>
+<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a>or_of <span class="ot">&lt;-</span> <span class="cf">function</span>(t, <span class="at">col =</span> <span class="st">"odds_ratio"</span>) <span class="fu">round</span>(or_e1[[col]][or_e1<span class="sc">$</span>term <span class="sc">==</span> t], <span class="dv">3</span>)</span>
+<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a>f_inc <span class="ot">&lt;-</span> <span class="fu">filter</span>(fair, group_var <span class="sc">==</span> <span class="st">"Median household income"</span>)</span>
+<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a>s500  <span class="ot">&lt;-</span> <span class="fu">filter</span>(strat24, reviewed <span class="sc">==</span> <span class="dv">500</span>)</span>
+<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a>This section turns member B's risk scores into a policy audit. It uses three time references: **2024** is the held-out test year with observed outcomes, used to check the model and the screening strategies; **2025** is the forward risk ranking, used to set priorities; **2026** is the public traffic-calming status snapshot, used only to describe where segments sit in the workflow. Status groups follow <span class="in">`R/01_clean_data.R`</span>. *Activated or processed* means *In Review*, *Awaiting Petition*, *In Queue*, *Scheduled*, *Complete* or *Not Warranted*; it does not mean that devices were installed. *Eligible, not activated* means *Eligible for review*. Results are produced by <span class="in">`R/06_policy_activation.R`</span>, <span class="in">`R/07_equity_analysis.R`</span> and <span class="in">`R/08_policy_recommendations.R`</span> and read from <span class="in">`output/member3/`</span>.</span>
+<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a><span class="fu">### Policy activation by predicted risk</span></span>
+<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a>Of the <span class="in">`r num(sum(status_sum$n_segments))`</span> segments, <span class="in">`r pct(status_sum$share_of_all_segments[status_sum$status == "Ineligible"])`</span> are ineligible, <span class="in">`r pct(status_sum$share_of_all_segments[status_sum$status == "Eligible, not activated"])`</span> are eligible but not activated and <span class="in">`r pct(status_sum$share_of_all_segments[status_sum$status == "Activated or processed"])`</span> are activated or processed. We define the **activation rate** as activated segments divided by segments that are either eligible or activated, so ineligible, potentially eligible and missing-status segments never count as "unactivated".</span>
+<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-c1</span></span>
+<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Activation rate by predicted-risk decile. Denominator: eligible-or-activated segments in each decile."</span></span>
+<span id="cb14-230"><a href="#cb14-230" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c1_activation_by_risk_decile.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-231"><a href="#cb14-231" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-232"><a href="#cb14-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a>Activation is almost flat across the first eight deciles (between <span class="in">`r pct(min(act_decile$activation_rate[act_decile$risk_decile &lt;= 8]))`</span> and <span class="in">`r pct(max(act_decile$activation_rate[act_decile$risk_decile &lt;= 8]))`</span>) and rises only in the top two. The highest 2025 risk decile has an activation rate of <span class="in">`r pct(tb25$act_rate_highest)`</span>, compared with <span class="in">`r pct(tb25$act_rate_lowest)`</span> in the lowest decile, a difference of <span class="in">`r round(tb25$difference_pp, 1)`</span> percentage points. The 2024 risk scores give almost the same pattern. Predicted risk and activation are positively associated, but weakly: even in the highest-risk decile, about half of the eligible-or-activated segments have not entered the visible pipeline. The top decile also has the smallest share of segments that are eligible or activated at all (<span class="in">`r pct(act_decile$eligible_or_activated_share[act_decile$risk_decile == 10])`</span>, versus <span class="in">`r pct(act_decile$eligible_or_activated_share[act_decile$risk_decile == 1])`</span> in the lowest decile), because many of the riskiest segments are ineligible.</span>
+<span id="cb14-234"><a href="#cb14-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-235"><a href="#cb14-235" aria-hidden="true" tabindex="-1"></a><span class="fu">### High-risk unactivated streets</span></span>
+<span id="cb14-236"><a href="#cb14-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a>A segment is a **candidate** when it is in the citywide top 10% of 2025 predicted risk, *Eligible for review*, and not activated. We also report 5% and 20% cut-offs.</span>
+<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-c-thresholds</span></span>
+<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "High-risk segments by workflow status at three risk thresholds"</span></span>
+<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a>thresholds <span class="sc">%&gt;%</span></span>
+<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="st">`</span><span class="at">Risk year</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">as.character</span>(risk_year), <span class="at">Threshold =</span> threshold, <span class="st">`</span><span class="at">High-risk segments</span><span class="st">`</span> <span class="ot">=</span> n_high_risk,</span>
+<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Eligible, not activated</span><span class="st">`</span> <span class="ot">=</span> n_eligible_not_activated, <span class="at">Activated =</span> n_activated,</span>
+<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a>            <span class="at">Ineligible =</span> n_ineligible,</span>
+<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Unactivated share of eligible-or-activated</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(pct_unactivated_of_high_risk_determined)) <span class="sc">%&gt;%</span></span>
+<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span>
+<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a>In the 2025 top 10% (<span class="in">`r num(thr25$n_high_risk)`</span> segments), <span class="in">`r num(thr25$n_eligible_not_activated)`</span> are candidates and <span class="in">`r num(thr25$n_activated)`</span> are activated, so <span class="in">`r pct(thr25$pct_unactivated_of_high_risk_determined)`</span> of the high-risk segments that the program could act on are not visibly activated. The 2024 test-year list has <span class="in">`r num(thr24$n_eligible_not_activated)`</span> candidates. The two lists share <span class="in">`r num(overlap$n_in_both_years)`</span> segments and together contain <span class="in">`r num(overlap$n_unique_either_year)`</span> distinct segments. A further <span class="in">`r num(thr25$n_ineligible)`</span> top-10% segments (<span class="in">`r pct(thr25$pct_ineligible_of_high_risk)`</span>) are **ineligible** under current program rules; <span class="in">`r pct(inelig_art)`</span> of them are major or minor arterials. The traffic-calming program cannot treat them, so they raise a question about eligibility rules or other safety programs rather than about activation.</span>
+<span id="cb14-253"><a href="#cb14-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-254"><a href="#cb14-254" aria-hidden="true" tabindex="-1"></a><span class="fu">### Spatial policy gaps</span></span>
+<span id="cb14-255"><a href="#cb14-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-258"><a href="#cb14-258" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-259"><a href="#cb14-259" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-c2</span></span>
+<span id="cb14-260"><a href="#cb14-260" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Top-10% 2025 predicted-risk segments by workflow status."</span></span>
+<span id="cb14-261"><a href="#cb14-261" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c2_high_risk_unactivated_map.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-262"><a href="#cb14-262" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-263"><a href="#cb14-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-266"><a href="#cb14-266" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-267"><a href="#cb14-267" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-c3</span></span>
+<span id="cb14-268"><a href="#cb14-268" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Share of high-risk eligible-or-activated segments that are not activated, by planning district."</span></span>
+<span id="cb14-269"><a href="#cb14-269" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c3_policy_gap_by_district.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-270"><a href="#cb14-270" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-271"><a href="#cb14-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-272"><a href="#cb14-272" aria-hidden="true" tabindex="-1"></a>Candidates cluster in North and Lower North Philadelphia, West and University Southwest. North (<span class="in">`r district$n_high_risk_unactivated[district$planning_district == "North"]`</span>) and Lower North (<span class="in">`r district$n_high_risk_unactivated[district$planning_district == "Lower North"]`</span>) together hold <span class="in">`r pct(sum(district$share_of_all_candidates[district$planning_district %in% c("North", "Lower North")]))`</span> of all candidates. Counts partly reflect how many high-risk eligible streets a district has, so we also compare the unactivated **share**. Lower South has the highest share, but it rests on <span class="in">`r district$n_high_risk_determined[district$planning_district == "Lower South"]`</span> segments. Among districts with at least 30 eligible-or-activated high-risk segments, Lower Southwest has the highest share (<span class="in">`r district$n_high_risk_unactivated[district$planning_district == "Lower Southwest"]`</span> of <span class="in">`r district$n_high_risk_determined[district$planning_district == "Lower Southwest"]`</span>), and South and Lower North also sit well above the citywide <span class="in">`r pct(sum(district$n_high_risk_unactivated) / sum(district$n_high_risk_determined))`</span>, while Upper Far Northeast and Upper Northwest sit well below it.</span>
+<span id="cb14-273"><a href="#cb14-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-274"><a href="#cb14-274" aria-hidden="true" tabindex="-1"></a><span class="fu">### Policy equity</span></span>
+<span id="cb14-275"><a href="#cb14-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-276"><a href="#cb14-276" aria-hidden="true" tabindex="-1"></a>Neighborhood context comes from member A's ACS 2015–2019 tract values, joined to each segment's midpoint tract. Following member A's definitions, *median household income* is the tract median in dollars, *renter share* is renter-occupied units as a share of occupied housing units, *no-vehicle households* is households without a vehicle as a share of all households, and *non-white share* is the share of residents other than non-Hispanic White alone. Segments in tracts with imputed ACS values (<span class="in">`r num(41252 - sum(fair_all$n_segments))`</span>) are excluded. Groups are quartiles of segments made with <span class="in">`ntile()`</span>, so each quartile has the same number of segments.</span>
+<span id="cb14-277"><a href="#cb14-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-280"><a href="#cb14-280" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-281"><a href="#cb14-281" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-c4</span></span>
+<span id="cb14-282"><a href="#cb14-282" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Activation rate by neighborhood quartile, for top-10% risk segments and all other segments."</span></span>
+<span id="cb14-283"><a href="#cb14-283" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c4_activation_by_acs_quartile.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-284"><a href="#cb14-284" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-285"><a href="#cb14-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-286"><a href="#cb14-286" aria-hidden="true" tabindex="-1"></a>Among high-risk segments, activation generally increases with income: <span class="in">`r pct(inc$activation_rate_high_risk[inc$quartile == 1])`</span> and <span class="in">`r pct(inc$activation_rate_high_risk[inc$quartile == 2])`</span> in the two lowest-income quartiles, then <span class="in">`r pct(inc$activation_rate_high_risk[inc$quartile == 3])`</span> and <span class="in">`r pct(inc$activation_rate_high_risk[inc$quartile == 4])`</span> in the two highest. Among other segments the income gap is much smaller (<span class="in">`r pct(inc$activation_rate_other[inc$quartile == 1])`</span> versus <span class="in">`r pct(inc$activation_rate_other[inc$quartile == 4])`</span>). The lowest-income quartile also has the most high-risk candidates: <span class="in">`r num(inc$n_high_risk_unactivated[inc$quartile == 1])`</span>, against <span class="in">`r num(inc$n_high_risk_unactivated[inc$quartile == 4])`</span> in the highest-income quartile.</span>
+<span id="cb14-287"><a href="#cb14-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-288"><a href="#cb14-288" aria-hidden="true" tabindex="-1"></a>We then fit two logistic regressions on the <span class="in">`r num(eq_sample$n_segments)`</span> eligible-or-activated segments with non-imputed ACS data, which lie in <span class="in">`r eq_sample$n_tracts`</span> tracts. The outcome is 1 if a segment is activated or processed and 0 if it is *Eligible for review*. Model E0 uses only predicted 2025 risk, expressed in 10-percentile steps. Model E1 adds median household income, renter share, no-vehicle household share and non-white share. Poverty rate is left out because it is strongly correlated with income (r = -0.80).</span>
+<span id="cb14-289"><a href="#cb14-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-292"><a href="#cb14-292" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-293"><a href="#cb14-293" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-c-equity</span></span>
+<span id="cb14-294"><a href="#cb14-294" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Logistic regression of policy activation: odds ratios, exp(coef)"</span></span>
+<span id="cb14-295"><a href="#cb14-295" aria-hidden="true" tabindex="-1"></a>labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"(Intercept)"</span> <span class="ot">=</span> <span class="st">"Intercept"</span>,</span>
+<span id="cb14-296"><a href="#cb14-296" aria-hidden="true" tabindex="-1"></a>            <span class="at">risk_decile_units =</span> <span class="st">"Predicted risk (+10 percentile points)"</span>,</span>
+<span id="cb14-297"><a href="#cb14-297" aria-hidden="true" tabindex="-1"></a>            <span class="at">med_inc_10k =</span> <span class="st">"Median income (+$10,000)"</span>, <span class="at">renter_10 =</span> <span class="st">"Renter share (+10 pp)"</span>,</span>
+<span id="cb14-298"><a href="#cb14-298" aria-hidden="true" tabindex="-1"></a>            <span class="at">no_vehicle_10 =</span> <span class="st">"No-vehicle households (+10 pp)"</span>, <span class="at">nonwhite_10 =</span> <span class="st">"Non-white share (+10 pp)"</span>)</span>
+<span id="cb14-299"><a href="#cb14-299" aria-hidden="true" tabindex="-1"></a>eq_reg <span class="sc">%&gt;%</span></span>
+<span id="cb14-300"><a href="#cb14-300" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb14-301"><a href="#cb14-301" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Model =</span> model, <span class="at">Term =</span> labels[term], <span class="st">`</span><span class="at">Odds ratio</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(odds_ratio, <span class="dv">3</span>),</span>
+<span id="cb14-302"><a href="#cb14-302" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">p-value</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ifelse</span>(p_value <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu">format</span>(<span class="fu">round</span>(p_value, <span class="dv">3</span>), <span class="at">nsmall =</span> <span class="dv">3</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb14-303"><a href="#cb14-303" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span>
+<span id="cb14-304"><a href="#cb14-304" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-305"><a href="#cb14-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-306"><a href="#cb14-306" aria-hidden="true" tabindex="-1"></a>In E0, each 10-percentile increase in predicted risk multiplies the odds of activation by <span class="in">`r round(eq_reg$odds_ratio[eq_reg$model == "E0: risk only" &amp; eq_reg$term == "risk_decile_units"], 3)`</span>. In E1, holding the other variables constant, each additional $10,000 of tract median income multiplies the odds of activation by <span class="in">`r or_of("med_inc_10k")`</span>, about a <span class="in">`r round(100 * (or_of("med_inc_10k") - 1), 1)`</span>% increase in the odds. For a typical eligible segment, moving income from its 25th to its 75th percentile raises predicted activation from <span class="in">`r pct(eq_prob$p_at_25th[eq_prob$term == "med_inc_10k"])`</span> to <span class="in">`r pct(eq_prob$p_at_75th[eq_prob$term == "med_inc_10k"])`</span>, a change similar in size to moving predicted risk across the same range (<span class="in">`r round(eq_prob$change_pp[eq_prob$term == "risk_decile_units"], 1)`</span> points). Renter share and vehicle access show no association once income is included. Non-white share has a small positive odds ratio (<span class="in">`r or_of("nonwhite_10")`</span>) only after income is controlled.</span>
+<span id="cb14-307"><a href="#cb14-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-308"><a href="#cb14-308" aria-hidden="true" tabindex="-1"></a>Because member B's risk score already contains ACS predictors, E1 asks whether neighborhood context still matters *beyond* modeled risk. The income pattern appears in both the descriptive comparison and the model, and it is consistent with a request-driven process in which higher-income areas move more eligible streets into the pipeline.</span>
+<span id="cb14-309"><a href="#cb14-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-310"><a href="#cb14-310" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model fairness</span></span>
+<span id="cb14-311"><a href="#cb14-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-312"><a href="#cb14-312" aria-hidden="true" tabindex="-1"></a>This part audits member B's m3 model, not the city's program. On the 2024 held-out year we flag the citywide top 10% of predicted risk (one rule for all groups) and compare errors by neighborhood quartile. The **false negative rate (FNR)** is the share of segments with an injury crash that were not flagged; the **false positive rate (FPR)** is the share of segments without a recorded injury crash that were flagged. The audit uses the <span class="in">`r num(fair_all$n_segments)`</span> segments with non-imputed ACS data (overall TPR <span class="in">`r pct(fair_all$tpr)`</span>, FNR <span class="in">`r pct(fair_all$fnr)`</span>).</span>
+<span id="cb14-313"><a href="#cb14-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-316"><a href="#cb14-316" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-317"><a href="#cb14-317" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-c5</span></span>
+<span id="cb14-318"><a href="#cb14-318" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "False negative and false positive rates of the m3 model by neighborhood quartile, 2024."</span></span>
+<span id="cb14-319"><a href="#cb14-319" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c5_model_fairness.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-320"><a href="#cb14-320" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-321"><a href="#cb14-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-324"><a href="#cb14-324" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-325"><a href="#cb14-325" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-c-fairness</span></span>
+<span id="cb14-326"><a href="#cb14-326" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Model errors by income quartile, 2024 test year, top-10% flag"</span></span>
+<span id="cb14-327"><a href="#cb14-327" aria-hidden="true" tabindex="-1"></a>f_inc <span class="sc">%&gt;%</span></span>
+<span id="cb14-328"><a href="#cb14-328" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="st">`</span><span class="at">Income quartile</span><span class="st">`</span> <span class="ot">=</span> quartile, <span class="at">Segments =</span> n_segments, <span class="st">`</span><span class="at">Actual injury rate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(actual_rate),</span>
+<span id="cb14-329"><a href="#cb14-329" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Flagged</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(flag_rate), <span class="at">TP =</span> tp, <span class="at">FP =</span> fp, <span class="at">FN =</span> fn, <span class="at">TN =</span> tn,</span>
+<span id="cb14-330"><a href="#cb14-330" aria-hidden="true" tabindex="-1"></a>            <span class="at">TPR =</span> <span class="fu">pct</span>(tpr), <span class="at">FNR =</span> <span class="fu">pct</span>(fnr), <span class="at">FPR =</span> <span class="fu">pct</span>(fpr)) <span class="sc">%&gt;%</span></span>
+<span id="cb14-331"><a href="#cb14-331" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span>
+<span id="cb14-332"><a href="#cb14-332" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-333"><a href="#cb14-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-334"><a href="#cb14-334" aria-hidden="true" tabindex="-1"></a>Errors are not evenly distributed. Overall FNR is <span class="in">`r pct(fair_all$fnr)`</span>, but it rises from <span class="in">`r pct(f_inc$fnr[1])`</span> in the lowest-income quartile to <span class="in">`r pct(f_inc$fnr[4])`</span> in the highest, while FPR falls from <span class="in">`r pct(f_inc$fpr[1])`</span> to <span class="in">`r pct(f_inc$fpr[4])`</span>. The same direction appears for low non-white share and low renter share. In other words, injury-crash segments in higher-income, whiter areas are more likely to be **missed**, and segments without a recorded injury crash in lower-income areas are more likely to be **flagged**. The ordering holds at the 5% and 20% thresholds (<span class="in">`model_fairness_thresholds_2024.csv`</span>). Base rates differ (<span class="in">`r pct(f_inc$actual_rate[1])`</span> vs <span class="in">`r pct(f_inc$actual_rate[4])`</span> of segments had an injury crash), and when base rates differ a model cannot have both equal error rates and equal calibration across groups. A calibration check by income (<span class="in">`model_calibration_by_income_2024.csv`</span>) shows that in the middle predicted-risk bins, observed crash rates in high-income areas are higher than predicted. For a proactive review program, these misses mean that relying only on the ranking would overlook some streets with injury crashes in places the model scores as low risk.</span>
+<span id="cb14-335"><a href="#cb14-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-336"><a href="#cb14-336" aria-hidden="true" tabindex="-1"></a><span class="fu">### Policy prioritization and recommendations</span></span>
+<span id="cb14-337"><a href="#cb14-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-338"><a href="#cb14-338" aria-hidden="true" tabindex="-1"></a>We compare two simple ways to build a review list with capacity *k* (the number of segments the program could review). **Strategy A** ranks all segments citywide, takes the top *k*, and then keeps the ones that are *Eligible for review*; its final list is usually much shorter than *k*. **Strategy B** first keeps only *Eligible for review* segments and then takes the *k* with the highest predicted risk. A targets the riskiest streets in the city; B targets the riskiest streets the current program can act on. The 2024 comparison is a **retrospective simulation** that combines 2024 outcomes with the 2026 status snapshot.</span>
+<span id="cb14-339"><a href="#cb14-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-342"><a href="#cb14-342" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-343"><a href="#cb14-343" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-c6</span></span>
+<span id="cb14-344"><a href="#cb14-344" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Retrospective simulation: eligible, unactivated segments with an observed 2024 injury crash on each strategy's list."</span></span>
+<span id="cb14-345"><a href="#cb14-345" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="fu">file.path</span>(<span class="st">"output/member3/figures"</span>, <span class="st">"fig_c6_strategy_comparison_2024.png"</span>), <span class="at">error =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-346"><a href="#cb14-346" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-347"><a href="#cb14-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-350"><a href="#cb14-350" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-351"><a href="#cb14-351" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-c-strategy</span></span>
+<span id="cb14-352"><a href="#cb14-352" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Screening strategies, retrospective simulation on 2024 outcomes"</span></span>
+<span id="cb14-353"><a href="#cb14-353" aria-hidden="true" tabindex="-1"></a>strat24 <span class="sc">%&gt;%</span></span>
+<span id="cb14-354"><a href="#cb14-354" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="st">`</span><span class="at">Capacity k</span><span class="st">`</span> <span class="ot">=</span> reviewed, <span class="at">Strategy =</span> strategy,</span>
+<span id="cb14-355"><a href="#cb14-355" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Eligible segments on list</span><span class="st">`</span> <span class="ot">=</span> n_actionable_eligible,</span>
+<span id="cb14-356"><a href="#cb14-356" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Of which had a 2024 injury crash</span><span class="st">`</span> <span class="ot">=</span> n_actionable_hits,</span>
+<span id="cb14-357"><a href="#cb14-357" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Expected if k random eligible</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(random_eligible_expected_hits, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb14-358"><a href="#cb14-358" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span>
+<span id="cb14-359"><a href="#cb14-359" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-360"><a href="#cb14-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-361"><a href="#cb14-361" aria-hidden="true" tabindex="-1"></a>At *k* = 500, only `r s500$n_actionable_eligible[1]` of Strategy A's top 500 are eligible and unactivated; the rest are already activated or ineligible. Its list contains `r s500$n_actionable_hits[1]` eligible segments that had a 2024 injury crash, compared with `r s500$n_actionable_hits[2]` for Strategy B and about `r round(s500$random_eligible_expected_hits[1])` for *k* random eligible segments. Screening for eligibility before ranking therefore produces a more actionable review list under current program rules.</span>
+<span id="cb14-362"><a href="#cb14-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-363"><a href="#cb14-363" aria-hidden="true" tabindex="-1"></a>The **priority review list** (<span class="in">`priority_review_list_2025.csv`</span>) is a demonstration list built with Strategy B from the 2025 risk forecast and the 2026 status snapshot. It contains the top <span class="in">`r num(nrow(prio))`</span> eligible, unactivated segments with street block, planning district, predicted risk, citywide rank and current status, split into capacity tiers of 100, 250, 500 and 1,000. In the first 500 segments, <span class="in">`r pct(prio_inc$share_of_top500[prio_inc$income_q == "1"])`</span> come from the lowest-income quartile, compared with <span class="in">`r pct(prio_inc$share_of_pool[prio_inc$income_q == "1"])`</span> of the eligible pool; these are the places where high-risk activation is lowest.</span>
+<span id="cb14-364"><a href="#cb14-364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-365"><a href="#cb14-365" aria-hidden="true" tabindex="-1"></a>Recommendations:</span>
+<span id="cb14-366"><a href="#cb14-366" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-367"><a href="#cb14-367" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Add a proactive review track** next to the resident request process, using Strategy B: rank eligible, unactivated segments by predicted risk and review as many as staff capacity allows. The ranking decides which streets get a field review, not what is built.</span>
+<span id="cb14-368"><a href="#cb14-368" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Report activation gaps by neighborhood each cycle.** At similar predicted risk, activation is generally higher in higher-income tracts, so the program should track who enters the pipeline, not only how many streets.</span>
+<span id="cb14-369"><a href="#cb14-369" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Do not rely on the ranking alone.** The model misses more injury-crash streets in higher-income and whiter tracts. Keep resident requests open everywhere and treat the list as a supplement, not a replacement.</span>
+<span id="cb14-370"><a href="#cb14-370" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Review eligibility rules separately.** More than half of the riskiest segments are ineligible for traffic calming; they need a different program, not a place on this list.</span>
+<span id="cb14-371"><a href="#cb14-371" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-372"><a href="#cb14-372" aria-hidden="true" tabindex="-1"></a><span class="fu">### Limitations specific to this section</span></span>
+<span id="cb14-373"><a href="#cb14-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-374"><a href="#cb14-374" aria-hidden="true" tabindex="-1"></a>Activation accumulates over many years, while risk is measured for 2024–2025, so the comparison is cross-sectional. ACS values are 2015–2019 tract estimates attached by segment midpoint, and all segments in a tract share them, so the effective number of neighborhoods in the regression is closer to <span class="in">`r eq_sample$n_tracts`</span> than to <span class="in">`r num(eq_sample$n_segments)`</span> and the p-values overstate precision. The 2025 list is a forecast that cannot yet be checked, and many scores near 1.0 make the order among the very top segments arbitrary. Equity and fairness findings are associations, not evidence of intent or causal effects.</span>
+<span id="cb14-375"><a href="#cb14-375" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-376"><a href="#cb14-376" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations and safeguards</span></span>
+<span id="cb14-377"><a href="#cb14-377" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-378"><a href="#cb14-378" aria-hidden="true" tabindex="-1"></a>The public status layer does not expose request IDs, submission dates, or status-change dates. Results therefore identify public workflow gaps, not proof that residents never submitted requests. Model rankings should trigger field review, not automatic construction or enforcement.</span>
+<span id="cb14-379"><a href="#cb14-379" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-380"><a href="#cb14-380" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contributions</span></span>
+<span id="cb14-381"><a href="#cb14-381" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-382"><a href="#cb14-382" aria-hidden="true" tabindex="-1"></a>Frankie: data cleaning, crash-to-segment linkage, outcome panel construction, feature engineering and data handoff. Manching: policy activation audit, spatial policy gaps, policy equity and model fairness analysis, and priority review list (<span class="in">`R/06`</span>–<span class="in">`R/08`</span>, <span class="in">`output/member3/`</span>). Modeling, validation and other team contributions will be completed by the group.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

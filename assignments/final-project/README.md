@@ -13,6 +13,7 @@ This shared project predicts future injury-crash risk at the street-segment leve
 - `R/01_clean_data.R`: cleans crashes and segments, assigns crashes to segments, and writes the segment-year outcome panel to `data/derived/`.
 - `R/02_build_features.R`: adds temporal and spatial lags, street-centerline, ACS, SEPTA-station and planning-district features, and writes `data/derived/model_panel.csv` with `feature_dictionary.csv`. Requires a Census API key and the `tidycensus` and `FNN` packages; downloaded layers are cached in `data/external/`.
 - `R/03_validate_data.R`: checks counts, panel keys, lag dates and predictor roles, then independently verifies sampled crash assignments and spatial features.
+- `R/06_policy_activation.R`, `R/07_equity_analysis.R`, `R/08_policy_recommendations.R` (member C): policy activation audit, spatial policy gaps, policy equity, model fairness and the priority review list. They read member B's rankings in `output/member2/` and write to `output/member3/`; see `output/member3/Member3.md`.
 - `data/README.md`: data instructions; large files are not committed.
 
 ## Data
@@ -83,7 +84,13 @@ quarto render assignments/final-project/index.qmd --to html
 `output/logs/` contains the actual run logs. Generated raw, external and derived data stay
 outside Git history according to the existing `.gitignore`; share the data handoff ZIP
 with the modeling lead or attach it to an appropriate data release. The code update ZIP
-contains source files and small logs only. Data processing (member 1) and modeling
-(member 2) are complete; see `output/member1/` and `output/member2/` for run
-reports and results. The shared report's equity analysis and final policy
-sections are still in progress.
+contains source files and small logs only. Data processing (member 1), modeling
+(member 2) and the policy activation and equity analysis (member 3) are complete;
+see `output/member1/`, `output/member2/` and `output/member3/` for run reports and results.
+Member 3's scripts run after member 2's rankings:
+
+```r
+source("assignments/final-project/R/06_policy_activation.R")
+source("assignments/final-project/R/07_equity_analysis.R")
+source("assignments/final-project/R/08_policy_recommendations.R")
+```

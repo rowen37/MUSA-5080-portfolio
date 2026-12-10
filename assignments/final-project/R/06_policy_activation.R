@@ -262,9 +262,9 @@ fig_c3 <- ggplot(fig_c3_data, aes(y = planning_district)) +
   geom_vline(xintercept = sum(district_gap$n_high_risk_unactivated) /
                sum(district_gap$n_high_risk_determined),
              linetype = "dashed", color = "grey40") +
-  geom_text(aes(x = high_risk_unactivated_share,
-                label = paste0(n_high_risk_unactivated, " / ", n_high_risk_determined)),
-            hjust = -0.1, size = 3) +
+  # labels sit inside the bars so the dashed citywide line does not cross them
+  geom_text(aes(x = 0, label = paste0(n_high_risk_unactivated, " / ", n_high_risk_determined)),
+            hjust = -0.15, size = 3, color = "white", fontface = "bold") +
   scale_x_continuous(labels = percent_format(accuracy = 1), limits = c(0, 1),
                      expand = expansion(mult = c(0, 0.05))) +
   labs(title = "Policy gap among high-risk segments, by planning district",
