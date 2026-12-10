@@ -1,0 +1,6 @@
+"","med_inc","pct_renter","pct_no_vehicle","pct_nonwhite","pct_poverty"
+"med_inc",1,-0.3,-0.6,-0.75,-0.8
+"pct_renter",-0.3,1,0.62,0.25,0.49
+"pct_no_vehicle",-0.6,0.62,1,0.57,0.69
+"pct_nonwhite",-0.75,0.25,0.57,1,0.67
+"pct_poverty",-0.8,0.49,0.69,0.67,1

@@ -1,0 +1,24 @@
+audit_status_group,road_class,n_segments,share_within_status
+activated,Collector,336,0.36801752464403065
+activated,Local,77,0.08433734939759036
+activated,Major arterial,273,0.29901423877327493
+activated,Minor arterial,227,0.24863088718510407
+eligible_not_activated,Collector,498,0.5956937799043063
+eligible_not_activated,Local,91,0.10885167464114832
+eligible_not_activated,Major arterial,18,0.0215311004784689
+eligible_not_activated,Minor arterial,229,0.27392344497607657
+ineligible,Collector,214,0.09110259684972329
+ineligible,Expressway,88,0.037462750106428265
+ineligible,Local,141,0.06002554278416347
+ineligible,Major arterial,1407,0.598978288633461
+ineligible,Minor arterial,459,0.19540229885057472
+ineligible,Other,40,0.017028522775649212
+missing,Collector,1,0.0625
+missing,Local,1,0.0625
+missing,Major arterial,4,0.25
+missing,Minor arterial,3,0.1875
+missing,Other,1,0.0625
+missing,Unmatched,6,0.375
+potentially_eligible,Collector,3,0.25
+potentially_eligible,Local,7,0.5833333333333334
+potentially_eligible,Minor arterial,2,0.16666666666666666
