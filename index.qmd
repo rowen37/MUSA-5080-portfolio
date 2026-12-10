@@ -24,6 +24,7 @@ analysis to urban policy questions.
 
 - **[Weekly Notes](weekly-notes/index.qmd)** — what I'm learning each week
 - **[Assignments](assignments/index.qmd)** — analyses completed for the course
+- **[Final Project: Beyond Requests](assignments/final-project/index.qmd)** — team write-up: predicting high-risk Philadelphia streets left outside the traffic-calming pipeline
 - **[About](about.qmd)** — more background and how to reach me
 
 ## Get in Touch

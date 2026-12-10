@@ -6,6 +6,9 @@ format:
   html:
     toc: true
     code-fold: true
+    embed-resources: true
+resources:
+  - output/member3/figures/*.png
 execute:
   echo: true
   warning: false
@@ -306,7 +309,9 @@ Efficiency decays past roughly 1,000–2,000 reviews, so a program with a small 
 library(dplyr)
 library(readr)
 m3_dir  <- file.path("assignments", "final-project", "output", "member3")
-m3_fig  <- file.path(m3_dir, "figures")
+# CSVs are read relative to the project root (render CWD); figure srcs must
+# be relative to the rendered HTML so embed-resources can inline them.
+m3_fig  <- file.path("output", "member3", "figures")
 m3 <- function(f) read_csv(file.path(m3_dir, f), show_col_types = FALSE)
 pct <- function(x, d = 1) paste0(format(round(100 * x, d), nsmall = d), "%")
 num <- function(x) format(x, big.mark = ",")
