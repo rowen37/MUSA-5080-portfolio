@@ -75,6 +75,17 @@ oot_compare <- bind_rows(
 )
 oot_compare
 
+## Predictor sets used by the collinearity ablation, LDO folds and rolling folds
+preds_m1 <- c("inj_lag1", "nbr_inj_500ft_lag1", "knn_inj_dist_lag1")
+preds_m2 <- c(preds_m1, "pop_density_sqmi", "med_inc", "pct_renter",
+              "pct_no_vehicle", "pct_transit_walk", "pct_poverty",
+              "pct_under18", "pct_nonwhite", "acs_imputed", "acs_low_population")
+preds_m3 <- c("inj_lag1", "crash_lag1", "ksi_lag1", "vru_inj_lag1",
+              "inj_prior_sum", "inj_prior_mean", "nbr_inj_500ft_lag1",
+              "knn_inj_dist_lag1", "pop_density_sqmi", "med_inc", "pct_renter",
+              "pct_no_vehicle", "pct_transit_walk", "pct_poverty", "pct_under18",
+              "pct_nonwhite", "acs_imputed", "acs_low_population")
+
 ## Collinearity Check
 print(round(cor(train[, c("inj_lag1", "crash_lag1",
                           "inj_prior_sum", "inj_prior_mean")]), 3))
@@ -91,6 +102,7 @@ history_compare <- map_dfr(names(history_variants), function(v) {
                 select(any_inj, pred), v)
 })
 history_compare
+write_csv(history_compare, "assignments/final-project/output/member2/collinearity_ablation_2024.csv")
 
 
 ## Spatial Cross-Validation
@@ -110,16 +122,6 @@ fold_fit_predict <- function(fold_train, fold_test, vars){
              family = binomial, data = fold_train)
   fold_test %>% mutate(pred = predict(fit, fold_test, type = "response"))
 }
-
-preds_m1 <- c("inj_lag1", "nbr_inj_500ft_lag1", "knn_inj_dist_lag1")
-preds_m2 <- c(preds_m1, "pop_density_sqmi", "med_inc", "pct_renter",
-              "pct_no_vehicle", "pct_transit_walk", "pct_poverty",
-              "pct_under18", "pct_nonwhite", "acs_imputed", "acs_low_population")
-preds_m3 <- c("inj_lag1", "crash_lag1", "ksi_lag1", "vru_inj_lag1",
-              "inj_prior_sum", "inj_prior_mean", "nbr_inj_500ft_lag1",
-              "knn_inj_dist_lag1", "pop_density_sqmi", "med_inc", "pct_renter",
-              "pct_no_vehicle", "pct_transit_walk", "pct_poverty", "pct_under18",
-              "pct_nonwhite", "acs_imputed", "acs_low_population")
 
 run_ldo <- function(vars) map_dfr(districts, function(d){
   fold_train <- filter(train, planning_district != d)
@@ -229,3 +231,4 @@ rolling_compare <- map_dfr(list(2022, 2023, 2024), function(ty) {
   score_model(scored %>% select(any_inj, pred), paste0("train<", ty))
 })
 rolling_compare
+write_csv(rolling_compare, "assignments/final-project/output/member2/rolling_validation.csv")

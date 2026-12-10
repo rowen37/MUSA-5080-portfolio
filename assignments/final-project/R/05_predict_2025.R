@@ -106,4 +106,5 @@ review_order %>% slice_head(n = 10) %>%
 
 sum(review_order$expected_injuries_2025)
 
+write_csv(review_order, "assignments/final-project/output/member2/review_order_2025.csv")
 write_csv(ranking_2025, "assignments/final-project/output/member2/risk_ranking_2025.csv")
