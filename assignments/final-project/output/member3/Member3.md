@@ -1,8 +1,9 @@
 # Member C: Policy Activation and Equity Analysis
 
 Manching (GitHub: Manching220). Scripts `R/06_policy_activation.R`, `R/07_equity_analysis.R`
-and `R/08_policy_recommendations.R`; outputs in `output/member3/`; report section
-*Policy activation and equity* in `index.qmd`.
+and `R/08_policy_recommendations.R`; outputs in `output/member3/`. The full analysis report is
+`member3_section.qmd` (rendered to `docs/assignments/final-project/member3_section.html`); the
+same results appear in the team report `index.qmd` under *Policy activation and equity*.
 
 ## 1. Research objective
 
@@ -90,9 +91,9 @@ All numbers are from the CSVs produced by the final run.
 | `policy_status_summary.csv`, `activation_by_risk_decile.csv`, `status_by_risk_decile.csv`, `activation_top_vs_bottom_decile.csv` | 06 | Fig C1, text |
 | `risk_threshold_comparison.csv`, `candidate_overlap_2024_2025.csv`, `high_risk_unactivated_2025_top10.csv`, `high_risk_ineligible_by_district_2025.csv` | 06 | threshold table, text |
 | `district_policy_gap_2025.csv` | 06 | Fig C3, text |
-| `figures/fig_c1_*`, `fig_c1b_*` (supplementary), `fig_c2_*`, `fig_c3_*` | 06 | Figs C1–C3 |
+| `figures/fig_c1_*`, `fig_c1b_*`, `fig_c2_*`, `fig_c3_*` | 06 | Figs C1–C3 |
 | `acs_quartile_ranges.csv`, `acs_correlations.csv`, `equity_descriptive_by_quartile.csv`, `figures/fig_c4_*` | 07 | Fig C4, text |
-| `equity_regression_results.csv`, `equity_regression_sample.csv`, `equity_regression_probability_change.csv`, `figures/fig_c4b_*` (supplementary) | 07 | regression table, text |
+| `equity_regression_results.csv`, `equity_regression_sample.csv`, `equity_regression_probability_change.csv`, `figures/fig_c4b_*` | 07 | regression table, text |
 | `model_fairness_by_quartile_2024.csv`, `model_fairness_overall_2024.csv`, `model_fairness_thresholds_2024.csv`, `model_calibration_by_income_2024.csv`, `figures/fig_c5_*` | 07 | Fig C5, fairness table |
 | `priority_top500_by_income_2025.csv`, `high_risk_road_class_2025.csv` | 07 | text |
 | `review_strategy_comparison_2024.csv`, `strategy_a_pool_2024.csv`, `review_capacity_comparison_2025.csv`, `priority_review_list_2025.csv`, `priority_top500_by_district_2025.csv`, `figures/fig_c6_*` | 08 | Fig C6, strategy table, text |
@@ -109,9 +110,10 @@ source("assignments/final-project/R/07_equity_analysis.R")
 source("assignments/final-project/R/08_policy_recommendations.R")
 ```
 
-Then render the report with `quarto render assignments/final-project/index.qmd`.
+Then render the report with `quarto render assignments/final-project/member3_section.qmd`
+(or `index.qmd` for the team report).
 Packages: `readr`, `dplyr`, `tidyr`, `ggplot2`, `sf`, `purrr`, `scales`. The final run used
-R 4.6.1 on 10 December 2026; all three scripts completed and `index.qmd` rendered without errors.
+R 4.6.1 on 10 December 2026; all three scripts completed, and `member3_section.qmd` and `index.qmd` rendered without errors.
 `logs/input_manifest.csv` records the size and MD5 checksum of each input file. The 2025 ranking
 in member B's commit `76ebc17` added two columns (`expected_injuries_2025`, `top10pct`); the
 risk scores themselves are unchanged and the Member C scripts do not use the new columns.
