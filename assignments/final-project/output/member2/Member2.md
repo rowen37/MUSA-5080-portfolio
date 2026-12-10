@@ -1,23 +1,25 @@
-# Completed modeling run — 8 December 2026
+# Completed modeling run — 10 December 2026
 
 The risk models were built and evaluated on the handoff panel
 `data/derived/model_panel.csv` (165,008 rows, 41 columns) produced by member 1's
 pipeline (see `member1/Member1.md`). All modeling used only course-taught
-functions. Evaluation is out-of-time (train 2021–2023, test 2024) plus
-leave-district-out cross-validation; spatial dependence is handled through
-time-lagged spatial features rather than a simultaneous SAR term, and the
-remaining dependence is measured with residual Moran's I. No results in this
-folder were fitted, tuned or selected on the test year.
+functions. Evaluation is out-of-time (train 2021–2023, test 2024), rolling-origin
+(2022/2023/2024 folds), and leave-district-out cross-validation; spatial
+dependence is handled through time-lagged spatial features rather than a
+simultaneous SAR term, and the remaining dependence is measured with residual
+Moran's I. No results in this folder were fitted, tuned or selected on a test
+year.
 
 ## Deliverable and executed results
 
-Three scripts, each run end-to-end from the repository root:
+Two scripts, each run end-to-end from the repository root (fresh R process):
 
 | Script | What it does | Key outputs |
 |---|---|---|
-| `R/04_model_baseline.R` | Naive persistence rule and one-variable logistic baseline | `baseline_results_2024.csv` |
-| `R/05_model_expanded.R` | m0→m3 predictor progression, out-of-time + leave-district-out validation, residual Moran's I | `model_comparison_2024.csv`, `ldo_cv_results.csv`, `moran_residual_2024.csv` |
-| Forward scoring (course-style blocks 8–9, to be folded into `R/06_*.R`) | Full-data refit, 2025 risk scores, review-capacity curve | `risk_ranking_2025.csv`, `review_capacity_curve.csv` |
+| `R/04_model.R` | Naive rule + m0–m3 progression, out-of-time and leave-district-out validation, residual Moran's I, collinearity ablation, rolling-origin validation, 2024 risk ranking, review-capacity curve | `model_comparison_2024.csv`, `ldo_cv_results.csv`, `moran_residual_2024.csv`, `collinearity_ablation_2024.csv`, `rolling_validation.csv`, `risk_ranking_2024.csv`, `review_capacity_curve.csv` |
+| `R/05_predict_2025.R` | Full-data refit, 2025 forward scores with spatial features recomputed from 2024 crash locations, capacity menu, Poisson secondary ordering of the flagged set | `risk_ranking_2025.csv`, `review_order_2025.csv` |
+
+(`baseline_results_2024.csv` records the earlier standalone baseline run.)
 
 ### Model progression, held-out year 2024
 
@@ -43,14 +45,21 @@ Three scripts, each run end-to-end from the repository root:
 | Check | m0 | m1 | m2 | m3 |
 |---|---:|---:|---:|---:|
 | Out-of-time AUC (test 2024) | 0.6551 | 0.7245 | 0.7334 | 0.8037 |
+| Rolling-origin AUC (2022 / 2023 / 2024 folds) | — | — | — | 0.7519 / 0.7827 / 0.8037 |
 | Leave-district-out AUC | 0.6196 | 0.7223 | 0.7307 | 0.8019 |
 | Residual Moran's I (nsim = 499) | 0.0281 | 0.0235 | 0.0214 | 0.0135 |
 
+- **Temporal robustness (rolling origin)**: AUC improves monotonically as training
+  history deepens — 0.7519 with only 2021 data, 0.7827 with 2021–2022, 0.8037
+  with 2021–2023 (`rolling_validation.csv`). Even the earliest deployable model
+  would have been useful, and performance is not an artifact of one lucky test
+  year. In the first fold `inj_prior_sum`/`inj_prior_mean` are algebraically
+  identical to `inj_lag1` (single prior year) and are explicitly dropped; the
+  script logs this.
 - **Spatial generalisation holds**: leave-district-out AUC (0.8019) is within
   0.002 of the out-of-time AUC, so the model is not memorising districts. In the
   `North Delaware` fold `acs_low_population` becomes constant after the district
-  is held out and is dropped for that fold only (logged in
-  `logs/06_model_expanded.log`).
+  is held out and is dropped for that fold only (logged in `logs/`).
 - **Spatial dependence is substantially absorbed by features**: residual Moran's I
   falls from 0.0281 (baseline) to 0.0135 (m3) — cut roughly in half — because the
   spatial lag is carried by time-lagged neighbour features rather than a
@@ -60,6 +69,23 @@ Three scripts, each run end-to-end from the repository root:
 - Fitting a SAR/SEM was considered and rejected: both require neighbours'
   **same-year** outcomes, which are unavailable at prediction time and would leak
   the answer into the predictors.
+
+### Collinearity: evidence, not a defect to hide
+
+The four own-history predictors are highly correlated (pairwise 0.75–0.91). The
+ablation (`collinearity_ablation_2024.csv`) shows the redundancy carries real
+signal, not noise:
+
+| Variant | Predictors | AUC | Top-10% capture |
+|---|---|---:|---:|
+| m3 full | 18 | 0.8037 | 0.4773 |
+| keep_sum (drop `crash_lag1`, `inj_prior_mean`) | 16 | 0.8011 | 0.4754 |
+| lean (also drop `inj_prior_sum`) | 15 | 0.7334 | 0.3865 |
+
+Removing the whole redundant block costs **0.07 AUC**, so m3 keeps it for
+prediction; removing just two members costs 0.003. The m3 model is for
+**prediction and ranking only** — individual coefficients are interpreted from
+m2, never from m3, and `target ~ .` is never fitted.
 
 ### Policy product
 
@@ -72,11 +98,29 @@ Three scripts, each run end-to-end from the repository root:
   rolled forward one year and spatial features recomputed from 2024 crash
   locations (verified: mean predicted 2025 risk 0.0843 vs actual 2024 rate 0.0753;
   4,212 injury crashes in the spatial features; all neighbour counts non-negative).
+- `review_order_2025.csv`: the flagged top-10% re-ordered by a Poisson count
+  model's expected 2025 injuries, which resolves the logistic score's saturation
+  ties at the top (risk ≈ 1.0). Within the top 10%, total expected injuries are
+  **~1,216** — a conservative (lower-bound, see below) statement of the injury
+  burden concentrated in the flagged set. Highest-priority eligible streets
+  include W Ontario St and Woodland Ave.
 - `review_capacity_curve.csv`: the 10% threshold is **not fixed a priori**. The
   public layer exposes no request dates or status-change dates, so no official
   annual review capacity can be estimated; the curve lets the program choose k by
   budget: top 500 → 10.7% capture (8.8× random), top 1,000 → 19.2% (7.9×),
   top 2,000 → 31.4% (6.5×). Efficiency decays past ~1,000–2,000 reviews.
+
+### Poisson count model: secondary role, by measurement
+
+A Poisson model on the same predictors was tested as the **primary** ranker and
+rejected by measurement: AUC 0.7499 and top-10% capture 0.388 on `any_inj` —
+worse than the logistic m3 (0.8037 / 0.4773). It is retained only as a
+**secondary** ordering inside the already-flagged set, where its continuous
+expected-count output breaks the logistic ties. Two calibration notes: the model
+is well calibrated overall (2024 predicted 4,458 injuries vs 4,212 actual) but
+**under-predicts the extreme top end** (top-1,000 predicted 632 vs 1,037 actual —
+a fat-tail effect), so expected-injury figures are reported as conservative
+lower bounds, not point forecasts.
 
 ### Premise check (motivates the project)
 
@@ -101,14 +145,13 @@ themselves — not only activation — deserve review.
 
 ## Limits to carry into the group report
 
-- Single test year (2024). A rolling-origin check (train 2021–2022, test 2023)
-  would strengthen the temporal claim.
-- The m3 coefficients are highly collinear (own-history correlations 0.75–0.91)
-  and the m3 model is for **prediction and ranking only**; interpret individual
-  coefficients from m2, never from m3, and never fit `target ~ .`.
-- Binary-any-injury models saturate near the top of the ranking (many segments at
-  score ≈ 1.0), so ordering among the very highest-risk segments is arbitrary; a
-  Poisson count model would break ties with expected injury counts.
+- The m3 coefficients are highly collinear (own-history correlations 0.75–0.91);
+  the model is for **prediction and ranking only**. The rolling-origin folds are
+  the temporal check (see above); a wider grid of test years is not possible with
+  2020 available only as lag history.
+- Binary-any-injury scores saturate near the top of the ranking; the Poisson
+  expected-count column provides the tie-breaking within the flagged set, and is
+  reported as a conservative lower bound due to top-end under-prediction.
 - Intersection crashes were assigned to the smallest `SEG_ID` by member 1's tie
   rule; the ranking inherits that convention and its sensitivity was not re-tested.
 - The 2025 forward scores are model expectations, not validated predictions
