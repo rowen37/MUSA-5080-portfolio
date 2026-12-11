@@ -85,6 +85,18 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .zoom button+button{border-top:1px solid var(--line)}
 .zoom button:hover{background:var(--muted);color:var(--ink)}
 .legend{max-width:calc(100% - 88px)}
+.layers{position:absolute;left:14px;bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;display:flex;flex-direction:column;gap:2px;min-width:236px;max-width:calc(100% - 88px);box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.layh{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink);padding:0 2px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.layers button{display:flex;align-items:center;gap:9px;border:0;background:transparent;font-size:13px;padding:7px 4px;border-radius:8px;color:var(--ink);text-align:left;min-height:40px}
+.layers button:hover{background:var(--muted)}
+.layers .lt{flex:1}
+.layers .num{color:var(--ink2);font-size:12.5px}
+.tg{flex:none;width:32px;height:18px;border-radius:9px;background:var(--line2);position:relative;transition:background .2s}
+.tg::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.layers button[aria-checked=true] .tg{background:var(--teal)}
+.layers button[aria-checked=true] .tg::after{transform:translateX(14px)}
+.layers button[aria-checked=false] .sw,.layers button[aria-checked=false] .lt,.layers button[aria-checked=false] .num{opacity:.45}
+@media(max-width:600px){.layers{min-width:0;right:72px}}
 .fig{position:relative;flex:1;min-height:220px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--panel);font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .12s}
@@ -155,10 +167,11 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
     <div class="seg" id="yearSeg"><button aria-pressed="true" data-y="2025">2025</button><button aria-pressed="false" data-y="2024">2024</button></div>
    </div>
    <div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="home" aria-label="Reset view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
-   <div class="legend" id="legend1">
-    <button aria-pressed="true" data-l="elig"><i class="sw" style="background:var(--orange)"></i>Not activated <span class="num" data-n="elig"></span></button>
-    <button aria-pressed="true" data-l="act"><i class="sw" style="background:var(--teal)"></i>Activated <span class="num" data-n="act"></span></button>
-    <button aria-pressed="true" data-l="inel"><i class="sw" style="background:var(--slate)"></i>Ineligible/other <span class="num" data-n="inel"></span></button>
+   <div class="layers" id="legend1" role="group" aria-label="Map layers">
+    <p class="layh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5M2 18l10 5 10-5" stroke-linejoin="round"/></svg>Layers</p>
+    <button role="switch" aria-checked="true" data-l="elig"><span class="tg"></span><i class="sw" style="background:var(--orange)"></i><span class="lt">Not activated</span><span class="num" data-n="elig"></span></button>
+    <button role="switch" aria-checked="true" data-l="act"><span class="tg"></span><i class="sw" style="background:var(--teal)"></i><span class="lt">Activated</span><span class="num" data-n="act"></span></button>
+    <button role="switch" aria-checked="true" data-l="inel"><span class="tg"></span><i class="sw" style="background:var(--slate)"></i><span class="lt">Ineligible/other</span><span class="num" data-n="inel"></span></button>
    </div>
   </div>
 
@@ -474,7 +487,7 @@ const drawMap1=()=>{const L=k=>on[k]?`<path d="${M.layers[year+'_'+k]}" fill="no
  mapShell(map1,L('inel')+L('act')+L('elig'));$('#map1title').textContent=`Top 10% risk, ${year}`;
  $$('#legend1 [data-n]').forEach(s=>s.textContent=fmt(TOP[year][s.dataset.n]));drawStack()};
 $$('#yearSeg button').forEach(b=>b.onclick=()=>{year=b.dataset.y;$$('#yearSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap1();drawDec()});
-$$('#legend1 button').forEach(b=>b.onclick=()=>{on[b.dataset.l]=!on[b.dataset.l];b.setAttribute('aria-pressed',on[b.dataset.l]);drawMap1()});
+$$('#legend1 button').forEach(b=>b.onclick=()=>{on[b.dataset.l]=!on[b.dataset.l];b.setAttribute('aria-checked',on[b.dataset.l]);drawMap1()});
 const map2=$('#map2');let K=500;
 const drawMap2=()=>{mapShell(map2,`<path d="${M.prio.slice(0,K).join('')}" fill="none" stroke="var(--orange)" stroke-width="3.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`);
  $('#map2title').textContent=`Top ${fmt(K)} to review, 2025`};
