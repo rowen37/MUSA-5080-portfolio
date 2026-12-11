@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond Requests pitch</title>
-<meta name="claude:search" content="A five-slide interactive pitch deck about prioritizing Philadelphia street segments for traffic-calming review. It moves like a slide show with arrow keys and a countdown timer, and shows mostly charts and maps: high-risk segments by status, a model ladder, a review-budget slider and equity bars. Light civic-analytics styling with teal and orange accents.">
+<meta name="claude:search" content="A five-slide interactive pitch deck about prioritizing Philadelphia street segments for traffic-calming review. It moves like a slide show with arrow keys and a countdown timer, and shows mostly charts and zoomable maps: high-risk segments by status, a model ladder, a review-budget slider and equity bars. Light civic-analytics styling with teal and orange accents.">
 <style>
 /* VOICE work: a 5-minute live pitch to city transportation staff, dense but calm
    IDEA the team's PICK deck and map tool: white slide stage, mono kickers, a control pill at the foot
@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .seg button{border:0;background:transparent;border-radius:8px;padding:8px 12px;font-size:13px;color:var(--ink2);min-height:36px}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--teal);font-weight:650;box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .mapwrap{position:relative;padding:0;background:var(--muted);min-height:520px}
-.mapwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.mapwrap>svg{position:absolute;inset:0;width:100%;height:100%}
 .maphead{position:absolute;left:14px;top:14px;right:14px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;pointer-events:none}
 .maphead>*{pointer-events:auto}
 @media(max-width:600px){.maphead{flex-direction:column}.mapcard{max-width:none}.dist{display:none}}
@@ -77,7 +77,14 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .legend button{display:flex;align-items:center;gap:7px;border:0;background:transparent;font-size:12.5px;padding:5px 7px;border-radius:7px;color:var(--ink)}
 .legend button[aria-pressed=false]{opacity:.4;text-decoration:line-through}
 .sw{width:16px;height:4px;border-radius:2px;display:inline-block}
-.dist{font:600 10.5px var(--mono);fill:var(--ink3);paint-order:stroke;stroke:var(--muted);stroke-width:3px;text-transform:uppercase;letter-spacing:.04em}
+.dist{font-family:var(--mono);font-weight:600;fill:var(--ink3);paint-order:stroke;stroke:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mapwrap>svg.mapsvg{cursor:grab;touch-action:none}
+.mapwrap>svg.mapsvg.drag{cursor:grabbing}
+.zoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.zoom button{width:44px;height:44px;border:0;background:transparent;font-size:20px;color:var(--ink2);display:grid;place-items:center}
+.zoom button+button{border-top:1px solid var(--line)}
+.zoom button:hover{background:var(--muted);color:var(--ink)}
+.legend{max-width:calc(100% - 88px)}
 .fig{position:relative;flex:1;min-height:220px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--panel);font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .12s}
@@ -142,11 +149,12 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
   </div>
 
   <div class="pn mapwrap wide" id="map1box">
-   <svg id="map1" role="img" aria-label="Map of the top 10 percent risk segments by workflow status"></svg>
+   <svg id="map1" class="mapsvg" role="img" aria-label="Map of the top 10 percent risk segments by workflow status"></svg>
    <div class="maphead">
     <div class="mapcard"><h3 id="map1title">Top 10% risk, 2025</h3></div>
     <div class="seg" id="yearSeg"><button aria-pressed="true" data-y="2025">2025</button><button aria-pressed="false" data-y="2024">2024</button></div>
    </div>
+   <div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="home" aria-label="Reset view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
    <div class="legend" id="legend1">
     <button aria-pressed="true" data-l="elig"><i class="sw" style="background:var(--orange)"></i>Not activated <span class="num" data-n="elig"></span></button>
     <button aria-pressed="true" data-l="act"><i class="sw" style="background:var(--teal)"></i>Activated <span class="num" data-n="act"></span></button>
@@ -238,8 +246,9 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
    <div class="cmp" id="kcmp"></div>
   </div>
   <div class="pn mapwrap wide">
-   <svg id="map2" role="img" aria-label="Map of the Strategy B priority review list"></svg>
+   <svg id="map2" class="mapsvg" role="img" aria-label="Map of the Strategy B priority review list"></svg>
    <div class="maphead"><div class="mapcard"><h3 id="map2title">Top 500 to review, 2025</h3></div></div>
+   <div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="home" aria-label="Reset view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
   </div>
   <div class="pn">
    <p class="k">Candidates by district</p>
@@ -430,9 +439,34 @@ $('#tgo').onclick=()=>{if(run){clearInterval(run);run=null;$('#tgo').textContent
 $('#treset').onclick=()=>{clearInterval(run);run=null;left=300;paint();$('#tgo').textContent='Start'};
 
 /* maps */
-const mapShell=(svg,extra)=>{svg.setAttribute('viewBox',`-20 -20 ${M.vw+40} ${M.vh+40}`);svg.setAttribute('preserveAspectRatio','xMidYMid meet');
- svg.innerHTML=`<path d="${M.base}" fill="none" stroke="var(--net)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>${extra}`+
- M.dists.map(([n,x,y])=>`<text class="dist" x="${x}" y="${y}" text-anchor="middle">${esc(n)}</text>`).join('')};
+/* zoomable maps: the view box is the camera; line widths stay fixed, labels keep their screen size */
+const FULL={x:-20,y:-20,w:M.vw+40,h:M.vh+40},views=new Map();
+const upp=(svg,v)=>Math.max(v.w/(svg.clientWidth||800),v.h/(svg.clientHeight||600));
+const applyView=svg=>{const v=views.get(svg)||FULL;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
+ const g=svg.querySelector('.labels');if(g){const u=upp(svg,v);g.style.fontSize=(10.5*u)+'px';g.style.strokeWidth=(3*u)+'px'}};
+const setView=(svg,x,y,w)=>{w=Math.min(FULL.w,Math.max(FULL.w/8,w));const h=w*FULL.h/FULL.w;
+ x=Math.min(FULL.x+FULL.w-w,Math.max(FULL.x,x));y=Math.min(FULL.y+FULL.h-h,Math.max(FULL.y,y));views.set(svg,{x,y,w,h});applyView(svg)};
+const zoomAt=(svg,f,cx,cy)=>{const v=views.get(svg)||FULL;if(cx==null){cx=v.x+v.w/2;cy=v.y+v.h/2}const w=Math.min(FULL.w,Math.max(FULL.w/8,v.w*f)),k=w/v.w;setView(svg,cx-(cx-v.x)*k,cy-(cy-v.y)*k,w)};
+const toUser=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:null,y:null}};
+const mapShell=(svg,extra)=>{svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+ svg.innerHTML=`<path d="${M.base}" fill="none" stroke="var(--net)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>${extra}<g class="labels">`+
+ M.dists.map(([n,x,y])=>`<text class="dist" x="${x}" y="${y}" text-anchor="middle">${esc(n)}</text>`).join('')+'</g>';applyView(svg)};
+$$('.mapsvg').forEach(svg=>{
+ const box=svg.parentElement;
+ box.querySelectorAll('.zoom button').forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==='home'){views.delete(svg);applyView(svg)}else zoomAt(svg,z==='in'?.6:1/.6)});
+ svg.addEventListener('wheel',e=>{e.preventDefault();const p=toUser(svg,e);zoomAt(svg,Math.exp(e.deltaY*.0015),p.x,p.y)},{passive:false});
+ const pts=new Map();let last=null;
+ svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});svg.classList.add('drag')});
+ svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId),v=views.get(svg)||FULL,u=upp(svg,v);
+  if(pts.size===1){setView(svg,v.x-(e.clientX-prev.x)*u,v.y-(e.clientY-prev.y)*u,v.w)}
+  else{const o=[...pts.entries()].find(([id])=>id!==e.pointerId)[1];const d0=Math.hypot(prev.x-o.x,prev.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);
+   if(d0>0&&d1>0){const p=toUser(svg,{clientX:(e.clientX+o.x)/2,clientY:(e.clientY+o.y)/2});zoomAt(svg,d0/d1,p.x,p.y)}}
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+ const up=e=>{pts.delete(e.pointerId);if(!pts.size)svg.classList.remove('drag')};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ svg.addEventListener('dblclick',e=>{const p=toUser(svg,e);zoomAt(svg,.5,p.x,p.y)});
+ watch(svg,()=>applyView(svg));
+});
 const map1=$('#map1');let year='2025';const on={elig:true,act:true,inel:true};
 const COL={elig:'var(--orange)',act:'var(--teal)',inel:'var(--slate)'};
 const drawStack=()=>{const t=TOP[year],n=t.elig+t.act+t.inel;$('#stk').innerHTML=['elig','act','inel'].map(k=>`<i style="flex-grow:${t[k]};background:${COL[k]}" title="${fmt(t[k])}">${t[k]/n>.12?fmt(t[k]):''}</i>`).join('')};
