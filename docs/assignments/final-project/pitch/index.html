@@ -85,7 +85,10 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .zoom button+button{border-top:1px solid var(--line)}
 .zoom button:hover{background:var(--muted);color:var(--ink)}
 .legend{max-width:calc(100% - 88px)}
-.layers{position:absolute;right:70px;bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 6px 4px;display:flex;flex-direction:column;gap:0;width:178px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+.laybtn{position:absolute;right:14px;top:70px;display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;font-weight:650;color:var(--ink);box-shadow:0 6px 18px rgba(15,23,42,.08)}
+.laybtn[aria-expanded=true]{border-color:var(--teal);color:var(--teal)}
+.layers[hidden]{display:none!important}
+.layers{position:absolute;right:14px;top:116px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 6px 4px;display:flex;flex-direction:column;gap:0;width:178px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
 .layh{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink2);padding:2px 6px 5px;border-bottom:1px solid var(--line);margin-bottom:2px}
 .layers button{display:flex;align-items:center;gap:7px;border:0;background:transparent;font-size:12px;padding:4px 6px;border-radius:7px;color:var(--ink);text-align:left;min-height:30px}
 .layers button:hover{background:var(--muted)}
@@ -97,7 +100,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .layers button[aria-checked=true] .tg{background:var(--teal)}
 .layers button[aria-checked=true] .tg::after{transform:translateX(10px)}
 .layers button[aria-checked=false] .sw,.layers button[aria-checked=false] .lt,.layers button[aria-checked=false] .num{opacity:.45}
-@media(max-width:600px){.layers{right:68px}}
+@media(max-width:600px){.laybtn,.layers{top:auto}.laybtn{bottom:14px;right:70px}.layers{bottom:60px;right:70px}}
 .fig{position:relative;flex:1;min-height:220px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--panel);font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .12s}
@@ -168,7 +171,8 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
     <div class="seg" id="yearSeg"><button aria-pressed="true" data-y="2025">2025</button><button aria-pressed="false" data-y="2024">2024</button></div>
    </div>
    <div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="home" aria-label="Reset view"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button></div>
-   <div class="layers" id="legend1" role="group" aria-label="Map layers">
+   <button class="laybtn" id="laybtn" aria-expanded="false" aria-controls="legend1" aria-label="Map layers"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5M2 18l10 5 10-5" stroke-linejoin="round"/></svg><span>Layers</span></button>
+   <div class="layers" id="legend1" role="group" aria-label="Map layers" hidden>
     <p class="layh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5M2 18l10 5 10-5" stroke-linejoin="round"/></svg>Layers</p>
     <button role="switch" aria-checked="true" data-l="elig"><span class="tg"></span><i class="sw" style="background:var(--orange)"></i><span class="lt">Not activated</span><span class="num" data-n="elig"></span></button>
     <button role="switch" aria-checked="true" data-l="act"><span class="tg"></span><i class="sw" style="background:var(--teal)"></i><span class="lt">Activated</span><span class="num" data-n="act"></span></button>
@@ -489,6 +493,12 @@ const drawMap1=()=>{const L=k=>on[k]?`<path d="${M.layers[year+'_'+k]}" fill="no
  $$('#legend1 [data-n]').forEach(s=>s.textContent=fmt(TOP[year][s.dataset.n]));drawStack()};
 $$('#yearSeg button').forEach(b=>b.onclick=()=>{year=b.dataset.y;$$('#yearSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap1();drawDec()});
 $$('#legend1 button').forEach(b=>b.onclick=()=>{on[b.dataset.l]=!on[b.dataset.l];b.setAttribute('aria-checked',on[b.dataset.l]);drawMap1()});
+const layBtn=$('#laybtn'),layPanel=$('#legend1');
+const setLay=open=>{layPanel.hidden=!open;layBtn.setAttribute('aria-expanded',open)};
+layBtn.onclick=e=>{e.stopPropagation();setLay(layPanel.hidden)};
+layPanel.addEventListener('click',e=>e.stopPropagation());
+document.addEventListener('click',()=>setLay(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setLay(false)});
 const map2=$('#map2');let K=500;
 const drawMap2=()=>{mapShell(map2,`<path d="${M.prio.slice(0,K).join('')}" fill="none" stroke="var(--orange)" stroke-width="3.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`);
  $('#map2title').textContent=`Top ${fmt(K)} to review, 2025`};
