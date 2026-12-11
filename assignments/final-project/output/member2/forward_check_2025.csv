@@ -1,0 +1,3 @@
+model,auc,capture_top10,capture_500,capture_1000,capture_2000,brier
+persistence: 2024 injury count,0.6107,0.2761,0.0861,0.1457,0.229,NA
+forward 2025 risk ranking,0.7669,0.4027,0.0928,0.1589,0.2598,0.0651
